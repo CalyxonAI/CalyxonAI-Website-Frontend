@@ -2044,27 +2044,27 @@
         }
       });
 
-      document
-        .getElementById("hero-main-h1")
-        .addEventListener("mousemove", (event) => {
-          const rootElement = document.documentElement;
-          const elementRect = document
-            .getElementById("hero-main-h1")
-            .getBoundingClientRect();
+      // document
+      //   .getElementById("hero-main-h1")
+      //   .addEventListener("mousemove", (event) => {
+      //     const rootElement = document.documentElement;
+      //     const elementRect = document
+      //       .getElementById("hero-main-h1")
+      //       .getBoundingClientRect();
 
-          // Calculate mouse position relative to the element
-          const relativeX = event.clientX - elementRect.left;
-          const relativeY = event.clientY - elementRect.top;
+      //     // Calculate mouse position relative to the element
+      //     const relativeX = event.clientX - elementRect.left;
+      //     const relativeY = event.clientY - elementRect.top;
 
-          rootElement.style.setProperty(
-            "--hero-main-h1-grad-pos-x",
-            `${relativeX}px`
-          );
-          rootElement.style.setProperty(
-            "--hero-main-h1-grad-pos-y",
-            `${relativeY}px`
-          );
-        });
+      //     rootElement.style.setProperty(
+      //       "--hero-main-h1-grad-pos-x",
+      //       `${relativeX}px`
+      //     );
+      //     rootElement.style.setProperty(
+      //       "--hero-main-h1-grad-pos-y",
+      //       `${relativeY}px`
+      //     );
+      //   });
 
       // ========== FORM SUBMISSION ==========
       signupForm.addEventListener("submit", (e) => {
