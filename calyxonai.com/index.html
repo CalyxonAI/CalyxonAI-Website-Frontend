@@ -263,6 +263,7 @@
 
       /* Hero card float animation */
       .hero-card-float {
+        display: none;
         animation: heroFloat 4.5s ease-in-out infinite;
       }
 
@@ -283,6 +284,9 @@
         }
       }
       @media (min-width: 1024px) {
+        .hero-card-float {
+          display: block;
+        }
         @keyframes heroFloat {
           0%,
           100% {
