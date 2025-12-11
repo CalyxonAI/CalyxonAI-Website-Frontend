@@ -241,12 +241,12 @@
         box-shadow: 0 20px 60px rgba(107, 90, 255, 0.3);
       }
 
-      #how-it-works .glass:hover {
-        transform: translateZ(0) perspective(800px) rotateX(var(--tilt-x, 0deg))
-          rotateY(var(--tilt-y, 0deg));
+      #how-it-works .card-lift:hover {
+        transform: scale(1.1) translateY(-40px) translateZ(0) perspective(800px)
+          rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) !important;
         transform-style: preserve-3d;
         will-change: transform;
-        transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1); /* smooth reset */
+        transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
       }
 
       #services .card-lift:hover {
@@ -463,6 +463,10 @@
         accent-color: #6b5aff;
       }
 
+      .pipeline-step {
+        transition: all 0.1s ease-out;
+      }
+
       /* Pipeline Flow */
       .pipeline-step::after {
         content: "→";
@@ -477,6 +481,20 @@
 
       .pipeline-step:last-child::after {
         content: "";
+      }
+
+      .pipeline-step:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+
+      .pipeline-step p {
+        z-index: 1000;
+      }
+
+      .hidden-content span,
+      p {
+        color: transparent;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
       }
 
       /* Success Toast */
@@ -1056,7 +1074,35 @@
         </div>
 
         <!-- Pipeline Visualization -->
-        <div class="glass-strong p-8 rounded-2xl max-w-4xl mx-auto">
+        <div
+          class="glass-strong p-8 rounded-2xl max-w-4xl mx-auto relative overflow-hidden"
+        >
+          <div
+            class="absolute w-full h-full top-0 right-0 z-[100]"
+            id="pipeline-hover-gradient"
+          >
+            <div
+              class="relative w-[100px] h-[100px] rounded-full bg-[radial-gradient(circle_at_center,_#A2FFDC_25%,_rgba(42,43,95,0)_60%)] hidden"
+            ></div>
+            <script>
+              let pl_hov_grad = document.getElementById(
+                "pipeline-hover-gradient"
+              );
+              let child = pl_hov_grad.children[0];
+              pl_hov_grad.onmousemove = (e) => {
+                child.classList.remove("hidden");
+                const parentRect = pl_hov_grad.getBoundingClientRect();
+                const childRect = child.getBoundingClientRect();
+                const mouseX = e.clientX - parentRect.left;
+                const mouseY = e.clientY - parentRect.top;
+                child.style.top = mouseY - childRect.height / 2 + "px";
+                child.style.left = mouseX - childRect.width / 2 + "px";
+              };
+              pl_hov_grad.onmouseleave = (e) => {
+                child.classList.add("hidden");
+              };
+            </script>
+          </div>
           <h3 class="text-2xl font-sora font-bold text-center text-cloud mb-8">
             Our Intelligence Pipeline
           </h3>
@@ -1324,7 +1370,7 @@
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto relative">
           <!-- Starter -->
           <div class="glass card-lift p-8 rounded-2xl fade-in">
             <h3 class="text-2xl font-sora font-bold text-cloud mb-2">
@@ -1334,8 +1380,8 @@
               Perfect for small teams getting started
             </p>
             <div class="mb-6">
-              <span class="text-5xl font-bold text-cloud">$299</span>
-              <span class="text-warm-gray">/month</span>
+              <span class="text-5xl font-bold text-cloud">Free</span>
+              <span class="text-warm-gray"></span>
             </div>
             <ul class="space-y-3 mb-8">
               <li class="flex items-start">
@@ -1368,7 +1414,7 @@
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                <span class="text-cloud">Up to 50 opportunities/week</span>
+                <span class="text-cloud">Up to 5 opportunities/week</span>
               </li>
               <li class="flex items-start">
                 <svg
@@ -1384,7 +1430,7 @@
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                <span class="text-cloud">3 custom watchlists</span>
+                <span class="text-cloud">Basic Opportunity Scanning</span>
               </li>
               <li class="flex items-start">
                 <svg
@@ -1404,7 +1450,7 @@
               </li>
             </ul>
             <button onclick="openModal()" class="w-full btn-primary">
-              Start Free Trial
+              Join Alpha
             </button>
           </div>
 
@@ -1416,85 +1462,90 @@
             <div
               class="absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-electric-violet rounded-full text-xs font-bold text-white"
             >
-              MOST POPULAR
+              Coming Soon
             </div>
             <h3 class="text-2xl font-sora font-bold text-cloud mb-2">Pro</h3>
             <p class="text-warm-gray mb-6">
               For growing teams scaling their BD efforts
             </p>
-            <div class="mb-6">
-              <span class="text-5xl font-bold text-cloud">$799</span>
-              <span class="text-warm-gray">/month</span>
+            <div
+              class="absolute w-[90%] h-[70%] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-32%] rounded-xl backdrop-blur-[10px] bg-[rgba(0,0,0,0.55)]"
+            ></div>
+            <div class="hidden-content">
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-cloud">$XXX</span>
+                <span class="text-warm-gray">/month</span>
+              </div>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Daily opportunity updates</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Unlimited opportunities</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">10 custom watchlists</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Priority support & onboarding</span>
+                </li>
+              </ul>
+              <button onclick="openModal()" class="w-full btn-primary">
+                Start Free Trial
+              </button>
             </div>
-            <ul class="space-y-3 mb-8">
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Daily opportunity updates</span>
-              </li>
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Unlimited opportunities</span>
-              </li>
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">10 custom watchlists</span>
-              </li>
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Priority support & onboarding</span>
-              </li>
-            </ul>
-            <button onclick="openModal()" class="w-full btn-primary">
-              Start Free Trial
-            </button>
           </div>
 
           <!-- Team -->
@@ -1505,84 +1556,91 @@
             <div
               class="absolute -top-3 right-4 px-3 py-1 bg-sun-glow/20 border border-sun-glow rounded-full text-xs font-bold text-sun-glow"
             >
-              ENTERPRISE
+              Coming Soon
             </div>
-            <h3 class="text-2xl font-sora font-bold text-cloud mb-2">Team</h3>
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-2">
+              Enterprise
+            </h3>
             <p class="text-warm-gray mb-6">
               For organizations with complex needs
             </p>
-            <div class="mb-6">
-              <span class="text-5xl font-bold text-cloud">Custom</span>
+            <div
+              class="absolute w-[90%] h-[70%] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-32%] rounded-xl backdrop-blur-[10px] bg-[rgba(0,0,0,0.7)]"
+            ></div>
+            <div class="hidden-content">
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-cloud">$XXX</span>
+              </div>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Real-time opportunity alerts</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Custom AI model training</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Unlimited watchlists & users</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Dedicated success manager</span>
+                </li>
+              </ul>
+              <button onclick="openModal()" class="w-full btn-primary">
+                Start Free Trial
+              </button>
             </div>
-            <ul class="space-y-3 mb-8">
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Real-time opportunity alerts</span>
-              </li>
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Custom AI model training</span>
-              </li>
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Unlimited watchlists & users</span>
-              </li>
-              <li class="flex items-start">
-                <svg
-                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span class="text-cloud">Dedicated success manager</span>
-              </li>
-            </ul>
-            <button onclick="openModal()" class="w-full btn-primary">
-              Start Free Trial
-            </button>
           </div>
         </div>
 
