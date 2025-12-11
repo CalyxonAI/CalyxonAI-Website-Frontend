@@ -1,0 +1,137 @@
+<!-- ========================================
+         HOME / HERO SECTION
+    ========================================= -->
+<section
+  id="home"
+  class="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4 overflow-hidden"
+>
+  <!-- Animated Background -->
+  <div class="hero-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <!-- Radar SVG Animation -->
+    <svg
+      class="absolute top-1/4 right-1/4 w-64 h-64 opacity-20"
+      viewBox="0 0 200 200"
+    >
+      <circle
+        class="radar-wave"
+        cx="100"
+        cy="100"
+        r="30"
+        style="animation-delay: 0s"
+      />
+      <circle
+        class="radar-wave"
+        cx="100"
+        cy="100"
+        r="30"
+        style="animation-delay: 1s"
+      />
+      <circle
+        class="radar-wave"
+        cx="100"
+        cy="100"
+        r="30"
+        style="animation-delay: 2s"
+      />
+    </svg>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="container mx-auto relative z-10 py-20 px-4">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left Column: Text -->
+      <div class="text-center lg:text-left">
+        <h1
+          class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-sora font-bold mb-6 leading-tight"
+        >
+          <span class="text-cloud">Calyxon</span>
+          <br />
+          <span
+            class="bg-gradient-to-r from-electric-violet to-neo-mint bg-clip-text text-transparent"
+            >Your Web3 Opportunity Engine</span
+          >
+        </h1>
+
+        <p
+          class="text-xl sm:text-2xl bg-gradient-to-r from-neo-mint via-sun-glow to-neo-mint bg-clip-text text-transparent font-semibold mb-4 hero-tagline-anim"
+        >
+          We track the industry — so you don't have to.
+        </p>
+
+        <p class="text-lg text-warm-gray mb-3 italic">
+          Always searching for opportunities.
+        </p>
+
+        <p
+          class="text-base sm:text-lg text-cloud/80 mb-8 max-w-xl mx-auto lg:mx-0"
+        >
+          The intelligence engine for Web3 companies, helping Business
+          Development, partnerships, and growth teams discover integrations,
+          customers, and ecosystem opportunities before competitors.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div
+          class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+        >
+          <button onclick="openModal()" class="btn-primary">
+            Get Private Beta
+          </button>
+          <a href="#how-it-works" class="btn-secondary">See How it Works</a>
+        </div>
+      </div>
+
+      <!-- Right Column: Animated Opportunity Card -->
+      <div class="flex justify-center lg:justify-end">
+        <div class="glass card-lift float p-6 rounded-2xl max-w-md w-full">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center space-x-3">
+              <div
+                class="w-12 h-12 rounded-full bg-gradient-to-br from-electric-violet to-neo-mint flex items-center justify-center text-2xl font-bold"
+              >
+                A
+              </div>
+              <div>
+                <h3 class="text-lg font-sora font-bold text-cloud">
+                  Acme Protocol
+                </h3>
+                <p class="text-sm text-warm-gray">DeFi Infrastructure</p>
+              </div>
+            </div>
+            <div class="badge badge-glow">94</div>
+          </div>
+
+          <div class="mb-4">
+            <span
+              class="inline-block px-3 py-1 bg-neo-mint/20 text-neo-mint text-xs font-semibold rounded-full border border-neo-mint/30 mb-2"
+            >
+              High Priority
+            </span>
+            <span
+              class="inline-block px-3 py-1 bg-sun-glow/20 text-sun-glow text-xs font-semibold rounded-full border border-sun-glow/30 mb-2 ml-2"
+            >
+              Partnership
+            </span>
+          </div>
+
+          <p class="text-sm text-cloud/90 mb-4">
+            Launched new SDK targeting multi-chain integrations. Public roadmap
+            shows compatibility layer release in Q1. Engineering team actively
+            hiring integration specialists.
+          </p>
+
+          <div class="flex items-center justify-between text-xs text-warm-gray">
+            <span>3 signals detected</span>
+            <a href="#" class="text-electric-violet hover:underline"
+              >View Details →</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,241 @@
+<!-- component: email-signup-modal -->
+<div
+      id="signup-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4"
+      role="dialog"
+      aria-labelledby="modal-title"
+      aria-modal="true"
+    >
+      <div
+        class="glass-strong rounded-2xl max-w-2xl w-full modal-content p-8 relative"
+      >
+        <!-- Close Button -->
+        <button
+          onclick="closeModal()"
+          class="absolute top-4 right-4 text-warm-gray hover:text-cloud transition-colors focus:outline-none focus:ring-2 focus:ring-electric-violet rounded"
+          aria-label="Close modal"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <!-- Modal Content -->
+        <div id="signup-form-container">
+          <h2
+            id="modal-title"
+            class="text-3xl font-sora font-bold text-cloud mb-2"
+          >
+            Join the Calyxon Beta
+          </h2>
+          <p class="text-warm-gray mb-6">
+            Get early access to the Web3 opportunity engine
+          </p>
+
+          <form id="signup-form" class="space-y-4">
+            <!-- Email -->
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Email Address *</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="you@company.com"
+                class="w-full"
+              />
+            </div>
+
+            <!-- Company Name -->
+            <div>
+              <label
+                for="company"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Company Name *</label
+              >
+              <input
+                type="text"
+                id="company"
+                name="company"
+                required
+                placeholder="Your Company"
+                class="w-full"
+              />
+            </div>
+
+            <!-- Role/Title -->
+            <div>
+              <label
+                for="role"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Role / Title *</label
+              >
+              <input
+                type="text"
+                id="role"
+                name="role"
+                required
+                placeholder="e.g., Head of BD, Partner Manager"
+                class="w-full"
+              />
+            </div>
+
+            <!-- Company Size -->
+            <div>
+              <label
+                for="company-size"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Company Size</label
+              >
+              <select id="company-size" name="company-size" class="w-full">
+                <option value="">Select size</option>
+                <option value="1-10">1-10 employees</option>
+                <option value="11-50">11-50 employees</option>
+                <option value="51-200">51-200 employees</option>
+                <option value="201-1000">201-1000 employees</option>
+                <option value="1000+">1000+ employees</option>
+              </select>
+            </div>
+
+            <!-- Main Interest (Checkboxes) -->
+            <div>
+              <label class="block text-sm font-semibold text-cloud mb-2"
+                >Main Interest (select all that apply)</label
+              >
+              <div class="space-y-2">
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="partnerships"
+                    class="mr-2"
+                  />
+                  <span>Partnerships</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="integrations"
+                    class="mr-2"
+                  />
+                  <span>Integrations</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="developer-tools"
+                    class="mr-2"
+                  />
+                  <span>Developer Tools</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="defi-leads"
+                    class="mr-2"
+                  />
+                  <span>DeFi Leads</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="other"
+                    class="mr-2"
+                  />
+                  <span>Other</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- GDPR Consent -->
+            <div>
+              <label class="flex items-start text-cloud cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="gdpr-consent"
+                  name="gdpr-consent"
+                  required
+                  class="mr-2 mt-1"
+                />
+                <span class="text-sm"
+                  >I agree to receive communications from Calyxon and understand
+                  that I can unsubscribe at any time. *</span
+                >
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full btn-primary mt-6">
+              Join the Waitlist
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Message (Hidden by Default) -->
+        <div id="success-message" class="hidden">
+          <div class="text-center">
+            <div
+              class="w-20 h-20 mx-auto rounded-full bg-neo-mint/20 flex items-center justify-center mb-6"
+            >
+              <svg
+                class="w-10 h-10 text-neo-mint"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 class="text-3xl font-sora font-bold text-cloud mb-4">
+              You're on the Waitlist!
+            </h3>
+            <div
+              class="inline-block px-6 py-2 bg-neo-mint/20 text-neo-mint font-semibold rounded-full border border-neo-mint/30 mb-6"
+            >
+              Beta Access Pending
+            </div>
+            <p class="text-warm-gray mb-6">
+              Thank you for your interest in Calyxon. We'll be in touch soon
+              with your early access credentials.
+            </p>
+
+            <!-- Weekly Email Preview -->
+            <div class="glass p-6 rounded-xl text-left mt-6">
+              <h4 class="text-xl font-sora font-bold text-cloud mb-4">
+                Here's a preview of your weekly digest:
+              </h4>
+              <div id="email-preview" class="space-y-3">
+                <!-- Opportunities will be injected by JS -->
+              </div>
+            </div>
+
+            <button onclick="closeModal()" class="mt-6 btn-primary">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>

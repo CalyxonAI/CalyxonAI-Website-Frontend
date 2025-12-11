@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -34,7 +34,7 @@
               cloud: "#F7F7FC",
             },
             fontFamily: {
-              heading: ["Space Grotesk", "sans-serif"],
+              heading: ["Sora", "sans-serif"],
               body: ["Inter", "sans-serif"],
             },
           },
@@ -470,6 +470,235 @@
       .toast.show {
         opacity: 1;
         transform: translateY(0);
+      }
+
+      /* ========= Handcrafted Dark Mode (paste at end of your <style>) ========= */
+
+      /* Base page */
+      :root {
+        --dark-bg: #030307; /* main background */
+        --panel-bg: rgba(18, 18, 24, 0.55);
+        --panel-border: rgba(255, 255, 255, 0.06);
+        --muted-text: #bfc7d9;
+        --body-text: #e9eef8;
+        --accent-strong: #6b5aff; /* reuse existing accent */
+      }
+
+      /* page background & default text */
+      body {
+        background-color: var(--dark-bg) !important;
+        color: var(--body-text) !important;
+      }
+
+      /* keep hero image/grad but add a subtle, non-destructive overlay for contrast */
+      .hero-gradient {
+        /* keep background-image (existing) */
+        position: relative;
+        background-color: #020114; /* fallback */
+      }
+      .hero-gradient::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(3, 6, 12, 0.55) 0%,
+          rgba(3, 6, 12, 0.6) 40%,
+          rgba(3, 6, 12, 0.75) 100%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* keep your radial ::before float effect — ensure it blends well on dark */
+      .hero-gradient::before {
+        /* slightly stronger on dark so it reads but remains subtle */
+        background: radial-gradient(
+          circle,
+          rgba(107, 90, 255, 0.14) 0%,
+          transparent 70%
+        );
+      }
+
+      /* Glass panels — dark glass while preserving blur + border + glow */
+      .glass {
+        background: rgba(
+          18,
+          18,
+          24,
+          0.42
+        ) !important; /* dark, semi-transparent */
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--panel-border) !important;
+        box-shadow: 0 10px 40px rgba(2, 6, 20, 0.6) !important;
+        color: var(--muted-text) !important;
+      }
+
+      /* Slightly different stronger glass for .glass-dark (preserve intent) */
+      .glass-dark {
+        background: rgba(12, 13, 28, 0.7) !important;
+        border: 1px solid rgba(255, 255, 255, 0.04) !important;
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.7) !important;
+        color: var(--muted-text) !important;
+      }
+
+      /* Navbar glass adjustments (transparent but readable) */
+      .navbarGlass {
+        background: linear-gradient(
+          180deg,
+          rgba(2, 2, 6, 0.36),
+          rgba(2, 2, 6, 0.18)
+        ) !important;
+        border-color: rgba(255, 255, 255, 0.04) !important;
+        backdrop-filter: blur(6px) !important;
+      }
+
+      /* Preserve neon/brand gradients — don't remove them */
+      .text-neo-mint,
+      .from-neo-mint,
+      .to-neo-mint,
+      .from-electric-violet,
+      .text-electric-violet,
+      .bg-gradient-to-r,
+      .bg-gradient-to-br {
+        /* keep original styles — we only ensure they are visible on dark */
+        color: inherit;
+        background-clip: text;
+        -webkit-background-clip: text;
+      }
+
+      /* Typography: headings brighter, body slightly muted */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: #ffffff !important;
+      }
+      p,
+      li,
+      span,
+      label,
+      small {
+        color: var(--muted-text) !important;
+      }
+
+      /* Specific fixes for classes in your file so they read on dark (non-destructive) */
+      .text-soft-black {
+        color: var(--body-text) !important;
+      } /* you used this for some text */
+      .text-deep-indigo {
+        color: #bfc7ff !important;
+      } /* keep indigo but readable */
+      .text-gray-200,
+      .text-gray-300,
+      .text-gray-600,
+      .text-gray-700 {
+        color: var(--muted-text) !important;
+      }
+
+      /* Buttons — keep your purple primary, but ensure contrast and subtle dark outline */
+      .btn-primary {
+        background: var(--accent-strong) !important;
+        color: #fff !important;
+        box-shadow: 0 8px 28px rgba(91, 75, 255, 0.18);
+        border: none !important;
+      }
+      .btn-primary:hover {
+        background: #5547cc !important;
+        box-shadow: 0 14px 40px rgba(67, 53, 162, 0.28);
+      }
+
+      /* Secondary button — invert for dark theme */
+      .btn-secondary {
+        color: #cfc8ff !important;
+        border-color: rgba(107, 90, 255, 0.22) !important;
+        background: rgba(107, 90, 255, 0.04) !important;
+      }
+      .btn-secondary:hover {
+        background: rgba(107, 90, 255, 0.08) !important;
+      }
+
+      /* Badges — keep their bright colors but adjust text contrast */
+      .badge-hot {
+        color: #0b0b0b !important;
+      } /* sun-glow (remains warm) */
+      .badge-positive {
+        color: #062017 !important;
+      } /* neo-mint text stays dark for contrast */
+
+      /* Cards hover shadow tweak for dark */
+      .card-hover:hover {
+        box-shadow: 0 28px 80px rgba(91, 75, 255, 0.12) !important;
+      }
+
+      /* Inputs / textarea (dark backgrounds with subtle border) */
+      input,
+      textarea {
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        color: var(--body-text) !important;
+      }
+      input::placeholder {
+        color: rgba(200, 210, 228, 0.45) !important;
+      }
+
+      /* Footer: keep deep indigo feel but darker */
+      footer {
+        background: linear-gradient(
+          180deg,
+          #0a0a0f 0%,
+          #07070b 100%
+        ) !important;
+        color: var(--muted-text) !important;
+      }
+
+      /* Scrollers / masks — ensure masks use transparent->dark instead of transparent->white */
+      .scroller {
+        -webkit-mask: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.85) 10%,
+          rgba(255, 255, 255, 0.85) 90%,
+          transparent
+        );
+        mask: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.85) 10%,
+          rgba(255, 255, 255, 0.85) 90%,
+          transparent
+        );
+      }
+
+      /* Keep scan-line neon visible on dark */
+      .scan-line {
+        stroke: #a2ffdc !important;
+        opacity: 0.12;
+      }
+
+      /* small helper: keep any lingering white backgrounds dark */
+      .bg-white,
+      .bg-cloud,
+      .from-cloud,
+      .to-cloud {
+        background: transparent !important;
+      }
+
+      /* Preserve performance hint */
+      body,
+      .glass,
+      .glass-dark {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Optional small transition for theme-friendly tweaks */
+      *:not(.no-theme-transition) {
+        transition: color 160ms ease, background-color 160ms ease,
+          border-color 160ms ease;
       }
     </style>
   </head>
@@ -1394,7 +1623,7 @@
     </section>
 
     <!-- ========== ABOUT US / TEAM SECTION ========== -->
-    <section id="about-us" class="py-20 bg-cloud">
+    <section id="about-us" class="py-20 bg-cloud hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 fade-in">
           <h2
