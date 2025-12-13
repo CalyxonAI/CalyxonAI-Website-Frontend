@@ -1056,7 +1056,7 @@
                 <!-- Checkboxes Grid -->
                 <div
                   class="grid grid-cols-1 md:grid-cols-2 gap-3"
-                  id="opportunities"
+                  id="availOpportunities"
                 >
                   <label class="flex items-start gap-3 cursor-pointer group">
                     <input
@@ -1657,13 +1657,28 @@ Email: info@calyxonai.com</textarea
         });
       });
 
+      opportunitiesDiv = document.getElementById("availOpportunities");
+
       fetch("/api/private/get_avail_oppor_sect")
         .then((res) => res.json())
-        .then((data) => console.log("Opportunities: ", data))
+        .then((data) => {
+          console.log("Opportunities: ", data);
+          data.opportunities.forEach((oppor) => {
+            opportunitiesDiv.innerHTML += `<label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="${oppor.opportunity_id}"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >${oppor.opportunity_name}</span
+                    >
+                  </label>`;
+          });
+        })
         .catch((err) => console.error(err));
-
-      opportunitiesDiv = document.getElementById("opportunities");
-      console.log(opportunitiesDiv);
     </script>
   </body>
 </html>
