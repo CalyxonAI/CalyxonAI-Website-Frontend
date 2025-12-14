@@ -1,23 +1,24 @@
 //////
 
-const getAvailOpporEndpoint = "[[get_avail_oppor_endpoint]]";
-const signupEndpoint = "[[signup_endpoint]]";
+// const getAvailOpporEndpoint = "[[get_avail_oppor_endpoint]]";
+// const signupEndpoint = "[[signup_endpoint]]";
+const authRedirectSignup = "[[signup_url]]";
+const authRedirectLogin = "[[login_url]]";
 
 //////
 
 // Modal functions
-function openModal() {
-  const modal = document.getElementById("signupModal");
-  modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-
-  // Focus first input for accessibility
-  setTimeout(() => {
-    document.getElementById("name").focus();
-  }, 100);
-
-  // Trap focus within modal
-  trapFocus(modal);
+function openModal(login = 0) {
+  window.location.href = login == 0 ? authRedirectSignup : authRedirectLogin;
+  // const modal = document.getElementById("signupModal");
+  // modal.classList.remove("hidden");
+  // document.body.style.overflow = "hidden";
+  // // Focus first input for accessibility
+  // setTimeout(() => {
+  //   document.getElementById("name").focus();
+  // }, 100);
+  // // Trap focus within modal
+  // trapFocus(modal);
 }
 
 function closeModal() {
