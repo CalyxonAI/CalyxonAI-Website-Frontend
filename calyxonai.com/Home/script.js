@@ -1,3 +1,10 @@
+//////
+
+const getAvailOpporEndpoint = "[[get_avail_oppor_endpoint]]";
+const signupEndpoint = "[[signup_endpoint]]";
+
+//////
+
 // Modal functions
 function openModal() {
   const modal = document.getElementById("signupModal");
@@ -234,10 +241,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 opportunitiesDiv = document.getElementById("availOpportunities");
 
-fetch("/api/private/get_avail_oppor_sect")
+fetch(getAvailOpporEndpoint)
   .then((res) => res.json())
   .then((data) => {
-    console.log("Opportunities: ", data);
     data.opportunities.forEach((oppor) => {
       opportunitiesDiv.innerHTML += `<label class="flex items-start gap-3 cursor-pointer group">
                     <input
