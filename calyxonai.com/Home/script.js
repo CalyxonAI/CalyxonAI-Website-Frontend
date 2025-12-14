@@ -125,23 +125,19 @@ function handleSignupSubmit(event) {
     categories,
   };
 
-  // Log to console (for demonstration)
-  console.log("Signup form submitted:", signupData);
-
-  // TODO: Send data to API endpoint
-  // Example:
-  // fetch('/api/signup', {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(signupData)
-  // })
-  // .then(response => response.json())
-  // .then(data => {
-  //     // Handle success
-  // })
-  // .catch(error => {
-  //     // Handle error
-  // });
+  // Send data to API endpoint
+  fetch(signupEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(signupData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log("Success:", data);
+    })
+    .catch((error) => {
+      console.log("Error:", error);
+    });
 
   // Show success message
   document.getElementById("successMessage").classList.remove("hidden");
