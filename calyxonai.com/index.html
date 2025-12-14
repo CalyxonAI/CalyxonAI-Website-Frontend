@@ -2565,6 +2565,29 @@ Email: info@calyxonai.com</textarea
           }
         });
       });
+
+      opportunitiesDiv = document.getElementById("availOpportunities");
+
+      fetch("api/private/getAvailiableOpportunities")
+        .then((res) => res.json())
+        .then((data) => {
+          console.log("Opportunities: ", data);
+          data.opportunities.forEach((oppor) => {
+            opportunitiesDiv.innerHTML += `<label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="${oppor.opportunity_id}"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >${oppor.opportunity_name}</span
+                    >
+                  </label>`;
+          });
+        })
+        .catch((err) => console.error(err));
     </script>
   </body>
 </html>

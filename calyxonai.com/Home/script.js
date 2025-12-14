@@ -123,18 +123,18 @@ function handleSignupSubmit(event) {
 
   // TODO: Send data to API endpoint
   // Example:
-  fetch("/api/private/sign_up_user", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(signupData),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      console.log("Signup response:", data);
-    })
-    .catch((error) => {
-      // Handle error
-    });
+  // fetch('/api/signup', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(signupData)
+  // })
+  // .then(response => response.json())
+  // .then(data => {
+  //     // Handle success
+  // })
+  // .catch(error => {
+  //     // Handle error
+  // });
 
   // Show success message
   document.getElementById("successMessage").classList.remove("hidden");
