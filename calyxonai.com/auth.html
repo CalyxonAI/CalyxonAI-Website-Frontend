@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authentication - Calyxon AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [[style]]
+    </style>
+  </head>
+  <body class="flex items-center justify-center p-4">
+    <div class="auth-card w-full max-w-md rounded-2xl shadow-2xl p-8">
+      <!-- Header -->
+      <div class="auth-header text-center mb-8">
+        <h1 class="text-3xl font-bold mb-2" style="color: var(--neo-mint)">
+          Calyxon AI
+        </h1>
+        <p class="text-gray-400">Welcome back to the future of AI</p>
+      </div>
+
+      <!-- Toggle Between Login/Signup -->
+      <div
+        id="modeToggle"
+        class="flex gap-8 mb-8 border-b border-gray-700 pb-4 justify-center"
+      >
+        <button
+          onclick="switchMode('login')"
+          class="toggle-btn active text-lg font-semibold pb-2"
+          id="loginToggle"
+        >
+          Login
+        </button>
+        <button
+          onclick="switchMode('signup')"
+          class="toggle-btn text-lg font-semibold pb-2"
+          id="signupToggle"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Alert Messages -->
+      <div id="alertContainer" class="mb-4"></div>
+
+      <!-- Step 1: Credentials Form -->
+      <div id="step1" class="fade-in">
+        <form id="credentialsForm" onsubmit="handleSendOTP(event)">
+          <!-- Login Fields -->
+          <div id="loginFields">
+            <div class="form-group mb-5">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="input-field w-full px-4 py-3 rounded-lg border"
+                placeholder="you@company.com"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Signup Fields -->
+          <div id="signupFields" class="hidden">
+            <div class="form-group mb-5">
+              <label for="signupName" class="form-label">Name *</label>
+              <input
+                type="text"
+                id="signupName"
+                class="input-field w-full px-4 py-3 rounded-lg border"
+                placeholder="Your full name"
+              />
+            </div>
+
+            <div class="form-group mb-5">
+              <label for="signupEmail" class="form-label">Work Email *</label>
+              <input
+                type="email"
+                id="signupEmail"
+                class="input-field w-full px-4 py-3 rounded-lg border"
+                placeholder="you@company.com"
+              />
+            </div>
+
+            <div class="form-group mb-5">
+              <label for="signupCompany" class="form-label"
+                >Company Name *</label
+              >
+              <input
+                type="text"
+                id="signupCompany"
+                class="input-field w-full px-4 py-3 rounded-lg border"
+                placeholder="Your company"
+              />
+            </div>
+
+            <div class="form-group mb-5">
+              <label for="signupWebsite" class="form-label"
+                >Website URL *</label
+              >
+              <input
+                type="url"
+                id="signupWebsite"
+                class="input-field w-full px-4 py-3 rounded-lg border"
+                placeholder="https://yourcompany.com"
+                pattern="https?://.*"
+              />
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-sm font-medium mb-3"
+                >What type of opportunities matter to you? *</label
+              >
+
+              <div class="flex gap-2 mb-4">
+                <button
+                  type="button"
+                  onclick="selectAllOpportunities()"
+                  class="text-xs px-3 py-1 rounded-md border transition-colors"
+                  style="
+                    border-color: var(--electric-violet);
+                    color: var(--electric-violet);
+                  "
+                >
+                  Select All
+                </button>
+                <button
+                  type="button"
+                  onclick="clearAllOpportunities()"
+                  class="text-xs px-3 py-1 rounded-md border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+                >
+                  Clear All
+                </button>
+              </div>
+
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-3"
+                id="opportunitiesGrid"
+              ></div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-primary w-full text-base font-semibold px-8 py-4 rounded-full flex items-center justify-center gap-2"
+          >
+            <span>Send OTP</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: OTP Verification -->
+      <div id="step2" class="hidden">
+        <div class="text-center mb-6">
+          <div
+            class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-500/20 mb-4"
+          >
+            <i data-lucide="mail" class="w-8 h-8 text-purple-400"></i>
+          </div>
+          <h2 class="text-xl font-semibold mb-2">Enter OTP Code</h2>
+          <p class="text-sm text-gray-400">
+            We've sent a 6-digit code to
+            <span id="sentToEmail" class="text-purple-400 font-medium"></span>
+          </p>
+        </div>
+
+        <form id="otpForm" onsubmit="handleVerifyOTP(event)">
+          <div class="flex justify-center gap-2 mb-6">
+            <input
+              type="text"
+              maxlength="1"
+              class="input-field otp-input rounded-lg border"
+              id="otp1"
+              oninput="handleOTPInput(event, 1)"
+              onkeydown="handleOTPKeydown(event, 1)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="input-field otp-input rounded-lg border"
+              id="otp2"
+              oninput="handleOTPInput(event, 2)"
+              onkeydown="handleOTPKeydown(event, 2)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="input-field otp-input rounded-lg border"
+              id="otp3"
+              oninput="handleOTPInput(event, 3)"
+              onkeydown="handleOTPKeydown(event, 3)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="input-field otp-input rounded-lg border"
+              id="otp4"
+              oninput="handleOTPInput(event, 4)"
+              onkeydown="handleOTPKeydown(event, 4)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="input-field otp-input rounded-lg border"
+              id="otp5"
+              oninput="handleOTPInput(event, 5)"
+              onkeydown="handleOTPKeydown(event, 5)"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="input-field otp-input rounded-lg border"
+              id="otp6"
+              oninput="handleOTPInput(event, 6)"
+              onkeydown="handleOTPKeydown(event, 6)"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn-primary w-full text-base font-semibold px-8 py-4 rounded-full flex items-center justify-center gap-2 mb-4"
+            id="verifyButton"
+          >
+            <span id="verifyButtonText">Login</span>
+            <i data-lucide="log-in" class="w-5 h-5"></i>
+          </button>
+
+          <button
+            type="button"
+            onclick="resendOTP()"
+            class="btn-secondary w-full text-sm font-medium px-6 py-3 rounded-full flex items-center justify-center gap-2"
+          >
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Resend OTP</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="backToStep1()"
+            class="w-full text-sm text-gray-400 hover:text-white mt-4 flex items-center justify-center gap-2"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to email</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      [[script]]
+    </script>
+  </body>
+</html>
