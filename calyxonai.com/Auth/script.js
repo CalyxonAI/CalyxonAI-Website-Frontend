@@ -1,20 +1,14 @@
+let getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
+
 let currentMode = "[[currentMode]]";
 let userEmail = "";
 
-switchMode(currentMode);
+let loadedOpportunities = [];
 
-const opportunityCategories = [
-  "M&A Opportunities",
-  "Partnership Opportunities",
-  "Investment Opportunities",
-  "Technology Integration",
-  "Consulting Services",
-  "Training & Education",
-];
+switchMode(currentMode);
 
 // Initialize on page load
 document.addEventListener("DOMContentLoaded", function () {
-  initializeOpportunities();
   lucide.createIcons();
 });
 
@@ -26,24 +20,26 @@ switchMode = function (mode) {
 };
 
 // Initialize opportunities grid
-function initializeOpportunities() {
+function initOpportunities(opportunities) {
+  loadedOpportunities = opportunities;
+  opportunities.forEach((oppor) => {
+    initializeOpportunity(oppor[0], oppor[1]);
+  });
+}
+function initializeOpportunity(opportunity, opportunityID) {
   const grid = document.getElementById("opportunitiesGrid");
-  grid.innerHTML = opportunityCategories
-    .map(
-      (category) => `
+  grid.innerHTML += `
         <div class="opportunity-item">
           <label class="opportunity-label">
             <input
               type="checkbox"
-              value="${category}"
+              value="${opportunityID}"
               class="opportunity-checkbox"
             />
-            <span class="opportunity-text">${category}</span>
+            <span class="opportunity-text">${opportunity}</span>
           </label>
         </div>
-      `
-    )
-    .join("");
+      `;
 }
 
 // Select all opportunities
@@ -94,7 +90,7 @@ function switchMode(mode) {
     document.getElementById("signupWebsite").required = true;
 
     // Initialize opportunities if in signup mode
-    initializeOpportunities();
+    initOpportunities(loadedOpportunities);
   }
 
   clearAlert();
@@ -253,4 +249,20 @@ function showAlert(message, type) {
 // Clear alert message
 function clearAlert() {
   document.getElementById("alertContainer").innerHTML = "";
+}
+
+function getOpportunityFromBackend() {
+  fetch(getAvailOpporEndpoint)
+    .then((res) => res.json())
+    .then((data) => {
+      data.opportunities.forEach((oppor) => {
+        loadedOpportunities.push([
+          oppor.opportunity_name,
+          oppor.opportunity_id,
+        ]);
+      });
+    })
+    .catch((err) => console.error(err));
+
+  initOpportunities(loadedOpportunities);
 }
