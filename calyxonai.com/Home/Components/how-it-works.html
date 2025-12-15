@@ -31,89 +31,201 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-      <!-- Step 1 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <!-- Step 1: Collect -->
       <div
-        class="feature-card text-center p-8 rounded-2xl"
+        class="feature-card p-8 rounded-2xl"
         style="
-          background: rgba(245, 247, 250, 0.05);
-          border: 1px solid rgba(139, 92, 246, 0.2);
+          background: rgba(245, 247, 250, 0.03);
+          border: 1px solid rgba(139, 92, 246, 0.25);
         "
       >
-        <div
-          class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6"
-          style="background: #a2ffdc"
-        >
-          <span class="text-2xl font-bold" style="color: var(--rich-black)"
-            >1</span
+        <div class="flex flex-col items-center mb-6">
+          <div
+            class="w-16 h-16 rounded-full flex items-center justify-center"
+            style="background: rgba(139, 92, 246, 0.2)"
           >
+            <svg
+              class="w-8 h-8"
+              style="color: #8b5cf6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
+              ></path>
+            </svg>
+          </div>
         </div>
-        <h3
-          class="text-xl md:text-2xl font-semibold mb-4"
-          style="color: #ffb454"
-        >
-          Scan the Ecosystem
+        <h3 class="text-2xl font-bold mb-4 text-center" style="color: white">
+          Collect
         </h3>
-        <p class="text-gray-400 leading-relaxed">
-          Calyxon AI continuously ingests Web3 news, integrations, and market
-          signals from across the ecosystem.
+        <p class="text-gray-300 leading-relaxed mb-4 text-center">
+          Calyxon AI continuously monitors thousands of sources across the Web3
+          ecosystem.
         </p>
+        <ul class="text-sm text-gray-400 space-y-2 text-left">
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>GitHub repositories & commits</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Social media & community forums</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Protocol announcements</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>On-chain activity & events</span>
+          </li>
+        </ul>
+        <div
+          class="mt-6 pt-4 border-t"
+          style="border-color: rgba(139, 92, 246, 0.2)"
+        >
+          <p class="text-xs font-mono" style="color: #a8ffce">
+            → 10,000+ sources scanned daily
+          </p>
+        </div>
       </div>
 
-      <!-- Step 2 -->
+      <!-- Step 2: Analyze -->
       <div
-        class="feature-card text-center p-8 rounded-2xl"
+        class="feature-card p-8 rounded-2xl"
         style="
-          background: rgba(245, 247, 250, 0.05);
-          border: 1px solid rgba(139, 92, 246, 0.2);
+          background: rgba(245, 247, 250, 0.03);
+          border: 1px solid rgba(139, 92, 246, 0.25);
         "
       >
-        <div
-          class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6"
-          style="background: #a2ffdc"
-        >
-          <span class="text-2xl font-bold" style="color: var(--rich-black)"
-            >2</span
+        <div class="flex flex-col items-center mb-6">
+          <div
+            class="w-16 h-16 rounded-full flex items-center justify-center"
+            style="background: rgba(168, 255, 206, 0.15)"
           >
+            <svg
+              class="w-8 h-8"
+              style="color: #a8ffce"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              ></path>
+            </svg>
+          </div>
         </div>
-        <h3
-          class="text-xl md:text-2xl font-semibold mb-4"
-          style="color: #ffb454"
-        >
-          Detect Opportunities
+        <h3 class="text-2xl font-bold mb-4 text-center" style="color: white">
+          Analyze
         </h3>
-        <p class="text-gray-400 leading-relaxed">
-          Our AI identifies relevant partnerships, integrations, or strategic
-          moves tailored to your interests.
+        <p class="text-gray-300 leading-relaxed mb-4 text-center">
+          Our powerful AI models identify the best Web3 partnership
+          opportunities for your business.
         </p>
+        <ul class="text-sm text-gray-400 space-y-2 text-left">
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Relevance scoring (0-100)</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Intent classification</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Contextual reasoning</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Priority ranking</span>
+          </li>
+        </ul>
+        <div
+          class="mt-6 pt-4 border-t"
+          style="border-color: rgba(139, 92, 246, 0.2)"
+        >
+          <p class="text-xs font-mono" style="color: #ffb454">
+            → 97% noise reduction
+          </p>
+        </div>
       </div>
 
-      <!-- Step 3 -->
+      <!-- Step 3: Deliver -->
       <div
-        class="feature-card text-center p-8 rounded-2xl"
+        class="feature-card p-8 rounded-2xl"
         style="
-          background: rgba(245, 247, 250, 0.05);
-          border: 1px solid rgba(139, 92, 246, 0.2);
+          background: rgba(245, 247, 250, 0.03);
+          border: 1px solid rgba(139, 92, 246, 0.25);
         "
       >
-        <div
-          class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6"
-          style="background: #a2ffdc"
-        >
-          <span class="text-2xl font-bold" style="color: var(--rich-black)"
-            >3</span
+        <div class="flex flex-col items-center mb-6">
+          <div
+            class="w-16 h-16 rounded-full flex items-center justify-center"
+            style="background: rgba(255, 180, 84, 0.15)"
           >
+            <svg
+              class="w-8 h-8"
+              style="color: #ffb454"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+          </div>
         </div>
-        <h3
-          class="text-xl md:text-2xl font-semibold mb-4"
-          style="color: #ffb454"
-        >
-          Deliver Clear Insights
+        <h3 class="text-2xl font-bold mb-4 text-center" style="color: white">
+          Deliver
         </h3>
-        <p class="text-gray-400 leading-relaxed">
-          Receive concise intelligence reports daily or weekly, delivered
+        <p class="text-gray-300 leading-relaxed mb-4 text-center">
+          Receive curated intelligence reports daily or weekly, delivered
           directly to your team.
         </p>
+        <ul class="text-sm text-gray-400 space-y-2 text-left">
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Top 10 opportunities</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Why they matter to you</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Action Recommendations</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Contact Information</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2">•</span>
+            <span>Source Links</span>
+          </li>
+        </ul>
+        <div
+          class="mt-6 pt-4 border-t"
+          style="border-color: rgba(139, 92, 246, 0.2)"
+        >
+          <p class="text-xs font-mono" style="color: #8b5cf6">
+            → 15+ hours saved weekly
+          </p>
+        </div>
       </div>
     </div>
   </div>
