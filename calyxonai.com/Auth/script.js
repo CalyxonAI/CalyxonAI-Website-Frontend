@@ -10,6 +10,7 @@ switchMode(currentMode);
 // Initialize on page load
 document.addEventListener("DOMContentLoaded", function () {
   lucide.createIcons();
+  getOpportunityFromBackend();
 });
 
 // Re-initialize icons when mode changes
