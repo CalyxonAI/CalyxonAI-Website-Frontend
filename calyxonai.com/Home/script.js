@@ -1,13 +1,16 @@
-//////
-
-const authRedirectSignup = "[[signup_url]]";
-const authRedirectLogin = "[[login_url]]";
-
-//////
-
 // Modal functions
-function openModal(login = 0) {
-  window.location.href = login == 0 ? authRedirectSignup : authRedirectLogin;
+function openModal() {
+  const modal = document.getElementById("signupModal");
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+  // Focus first input for accessibility
+  setTimeout(() => {
+    document.getElementById("name").focus();
+  }, 100);
+
+  // Trap focus within modal
+  trapFocus(modal);
 }
 
 function closeModal() {
@@ -36,16 +39,88 @@ function closeTermsModal() {
   document.body.style.overflow = "auto";
 }
 
+// Login Modal functions
+function openLoginModal() {
+  const modal = document.getElementById("loginModal");
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+  // Focus first input for accessibility
+  setTimeout(() => {
+    document.getElementById("loginEmail").focus();
+  }, 100);
+
+  // Trap focus within modal
+  trapFocus(modal);
+}
+
+function closeLoginModal() {
+  const modal = document.getElementById("loginModal");
+  modal.classList.add("hidden");
+  document.body.style.overflow = "auto";
+
+  // Reset form and hide success message
+  document.getElementById("loginForm").reset();
+  document.getElementById("loginSuccessMessage").classList.add("hidden");
+}
+
+// Login form submission handler
+function handleLoginSubmit(event) {
+  event.preventDefault();
+
+  // Get form data
+  const formData = new FormData(event.target);
+  const email = formData.get("email");
+
+  // Prepare data object
+  const loginData = {
+    email,
+  };
+
+  // Log to console (for demonstration)
+  console.log("Login form submitted:", loginData);
+
+  // TODO: Send data to API endpoint for authentication
+  // Example:
+  // fetch('/api/login', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(loginData)
+  // })
+  // .then(response => response.json())
+  // .then(data => {
+  //     // Handle success
+  // })
+  // .catch(error => {
+  //     // Handle error
+  // });
+
+  // Show success message
+  document.getElementById("loginSuccessMessage").classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+
+  // Set login flag
+  localStorage.setItem("isLoggedIn", "true");
+
+  // Redirect to dashboard after a short delay
+  setTimeout(() => {
+    window.location.href = "dashboard.html";
+  }, 1000);
+}
+
 // Close modal on ESC key
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     const signupModal = document.getElementById("signupModal");
     const termsModal = document.getElementById("termsModal");
+    const loginModal = document.getElementById("loginModal");
 
     if (!signupModal.classList.contains("hidden")) {
       closeModal();
     } else if (!termsModal.classList.contains("hidden")) {
       closeTermsModal();
+    } else if (!loginModal.classList.contains("hidden")) {
+      closeLoginModal();
     }
   }
 });
@@ -115,19 +190,23 @@ function handleSignupSubmit(event) {
     categories,
   };
 
-  // Send data to API endpoint
-  fetch(signupEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(signupData),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      console.log("Success:", data);
-    })
-    .catch((error) => {
-      console.log("Error:", error);
-    });
+  // Log to console (for demonstration)
+  console.log("Signup form submitted:", signupData);
+
+  // TODO: Send data to API endpoint
+  // Example:
+  // fetch('/api/signup', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(signupData)
+  // })
+  // .then(response => response.json())
+  // .then(data => {
+  //     // Handle success
+  // })
+  // .catch(error => {
+  //     // Handle error
+  // });
 
   // Show success message
   document.getElementById("successMessage").classList.remove("hidden");
@@ -224,25 +303,3 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     }
   });
 });
-
-opportunitiesDiv = document.getElementById("availOpportunities");
-
-fetch(getAvailOpporEndpoint)
-  .then((res) => res.json())
-  .then((data) => {
-    data.opportunities.forEach((oppor) => {
-      opportunitiesDiv.innerHTML += `<label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="${oppor.opportunity_id}"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >${oppor.opportunity_name}</span
-                    >
-                  </label>`;
-    });
-  })
-  .catch((err) => console.error(err));
