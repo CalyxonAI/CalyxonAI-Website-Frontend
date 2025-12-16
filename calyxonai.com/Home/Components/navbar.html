@@ -7,18 +7,20 @@
     <div class="flex items-center justify-between h-16 md:h-20">
       <!-- Logo -->
       <div class="flex-shrink-0">
-        <!-- TODO: Replace with real logo asset -->
-        <img
-          src="/logo-horizontal.png"
-          alt="Calyxon AI logo"
-          class="h-8 md:h-10"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-        />
-        <div style="display: none">
-          <span class="text-xl md:text-2xl font-bold" style="color: white"
-            >Calyxon AI</span
-          >
-        </div>
+        <a href="#hero" class="block">
+          <!-- TODO: Replace with real logo asset -->
+          <img
+            src="/logo-horizontal.png"
+            alt="Calyxon AI logo"
+            class="h-8 md:h-10"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <div style="display: none">
+            <span class="text-xl md:text-2xl font-bold" style="color: white"
+              >Calyxon AI</span
+            >
+          </div>
+        </a>
       </div>
 
       <!-- Navigation Links -->
@@ -34,6 +36,11 @@
           >Features</a
         >
         <a
+          href="#opportunities"
+          class="text-sm font-medium hover:text-purple-400 transition-colors"
+          >Opportunities</a
+        >
+        <a
           href="#how-it-works"
           class="text-sm font-medium hover:text-purple-400 transition-colors"
           >How It Works</a
@@ -44,10 +51,16 @@
           >Pricing</a
         >
         <button
-          onclick="openModal(1)"
+          onclick="openLoginModal()"
+          class="text-sm font-medium hover:text-purple-400 transition-colors"
+        >
+          Log In
+        </button>
+        <button
+          onclick="openModal()"
           class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
         >
-          Login
+          Sign Up
         </button>
       </div>
 
@@ -88,6 +101,11 @@
           >Features</a
         >
         <a
+          href="#opportunities"
+          class="text-sm font-medium hover:text-purple-400 transition-colors"
+          >Opportunities</a
+        >
+        <a
           href="#how-it-works"
           class="text-sm font-medium hover:text-purple-400 transition-colors"
           >How It Works</a
@@ -98,10 +116,16 @@
           >Pricing</a
         >
         <button
-          onclick="openModal(1)"
+          onclick="openLoginModal()"
+          class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+        >
+          Log In
+        </button>
+        <button
+          onclick="openModal()"
           class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
         >
-          Login
+          Sign Up
         </button>
       </div>
     </div>
