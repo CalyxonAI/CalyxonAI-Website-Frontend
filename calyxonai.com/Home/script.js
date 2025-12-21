@@ -1,5 +1,3 @@
-const { signup } = require("../../../../App/web-backend/api/userSystem");
-
 const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
 const sendOTPEndpoint = "[[sendOTPEndpoint]]";
 const verifyOTPEndpoint = "[[verifyOTPEndpoint]]";
