@@ -217,11 +217,11 @@ async function verifySignupOtp() {
 
   data.set("name", `${firstName} ${lastName}`.trim());
 
-  data = Object.fromEntries(new FormData(form));
+  dataObj = Object.fromEntries(new FormData(form));
   const res = await fetch("https://calyxonai.com/api/private/user/signup", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: JSON.stringify(dataObj),
     credentials: "include",
   });
 
