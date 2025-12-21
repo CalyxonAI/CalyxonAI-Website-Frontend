@@ -1,477 +1,300 @@
-// Modal functions
-function openModal() {
-  const modal = document.getElementById("signupModal");
+/* ===========================
+   Utilities
+=========================== */
+
+const $ = (id) => document.getElementById(id);
+
+function safeFocus(el, delay = 100) {
+  if (!el) return;
+  setTimeout(() => el.focus(), delay);
+}
+
+function enableNumericOnly(input) {
+  if (!input || input.dataset.numericBound) return;
+  input.dataset.numericBound = "true";
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, 6);
+  });
+}
+
+function toggleRequired(input, state) {
+  if (input) input.required = state;
+}
+
+/* ===========================
+   Modal Handling
+=========================== */
+
+function openModalBase(modalId, focusId) {
+  const modal = $(modalId);
+  if (!modal) return;
+
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
-
-  // Focus first input for accessibility
-  setTimeout(() => {
-    document.getElementById("firstName").focus();
-  }, 100);
-
-  // Trap focus within modal
+  if (focusId) safeFocus($(focusId));
   trapFocus(modal);
+}
+
+function closeModalBase(modalId) {
+  const modal = $(modalId);
+  if (!modal) return;
+
+  modal.classList.add("hidden");
+  document.body.style.overflow = "auto";
+}
+
+/* Signup modal */
+function openModal() {
+  openModalBase("signupModal", "firstName");
 }
 
 function closeModal() {
-  const modal = document.getElementById("signupModal");
-  modal.classList.add("hidden");
-  document.body.style.overflow = "auto";
-
-  // Reset form and hide success message
-  document.getElementById("signupForm").reset();
-  document.getElementById("successMessage").classList.add("hidden");
-
-  // Reset to step 1
-  document.getElementById("signupStep2").classList.add("hidden");
-  document.getElementById("signupStep1").classList.remove("hidden");
-  document.getElementById("signupOtp").value = "";
-  document.getElementById("signupOtp").required = false;
+  closeModalBase("signupModal");
+  resetSignup();
 }
 
-// Terms Modal functions
-function openTermsModal() {
-  const modal = document.getElementById("termsModal");
-  modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-
-  // Trap focus within modal
-  trapFocus(modal);
-}
-
-function closeTermsModal() {
-  const modal = document.getElementById("termsModal");
-  modal.classList.add("hidden");
-  document.body.style.overflow = "auto";
-}
-
-// Login Modal functions
+/* Login modal */
 function openLoginModal() {
-  const modal = document.getElementById("loginModal");
-  modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-
-  // Focus first input for accessibility
-  setTimeout(() => {
-    document.getElementById("loginEmail").focus();
-  }, 100);
-
-  // Trap focus within modal
-  trapFocus(modal);
+  openModalBase("loginModal", "loginEmail");
 }
 
 function closeLoginModal() {
-  const modal = document.getElementById("loginModal");
-  modal.classList.add("hidden");
-  document.body.style.overflow = "auto";
-
-  // Reset form and hide success message
-  document.getElementById("loginForm").reset();
-  document.getElementById("loginSuccessMessage").classList.add("hidden");
-
-  // Reset to step 1
-  document.getElementById("loginStep2").classList.add("hidden");
-  document.getElementById("loginStep1").classList.remove("hidden");
-  document.getElementById("loginOtp").value = "";
-  document.getElementById("loginOtp").required = false;
+  closeModalBase("loginModal");
+  resetLogin();
 }
 
-// Login form submission handler
-function handleLoginSubmit(event) {
-  event.preventDefault();
-
-  // Get form data
-  const formData = new FormData(event.target);
-  const email = formData.get("email");
-
-  // Prepare data object
-  const loginData = {
-    email,
-  };
-
-  // Log to console (for demonstration)
-  console.log("Login Step 1 - Email submitted:", loginData);
-
-  // TODO: Send data to API endpoint to request OTP
-  // Example:
-  // fetch('/api/login/request-otp', {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(loginData)
-  // })
-  // .then(response => response.json())
-  // .then(data => {
-  //     // Handle success - OTP sent
-  // })
-  // .catch(error => {
-  //     // Handle error
-  // });
-
-  // Show step 2 (OTP verification)
-  document.getElementById("loginStep1").classList.add("hidden");
-  document.getElementById("loginStep2").classList.remove("hidden");
-
-  // Focus on OTP input
-  const otpInput = document.getElementById("loginOtp");
-  otpInput.required = true;
-  setTimeout(() => {
-    otpInput.focus();
-  }, 100);
-  otpInput.addEventListener("input", () => {
-    otpInput.value = otpInput.value.replace(/\D/g, "");
-  });
+/* Terms modal */
+function openTermsModal() {
+  openModalBase("termsModal");
 }
 
-// Verify login OTP
+function closeTermsModal() {
+  closeModalBase("termsModal");
+}
+
+/* ===========================
+   Reset helpers
+=========================== */
+
+function resetSignup() {
+  $("signupForm")?.reset();
+  $("successMessage")?.classList.add("hidden");
+  $("signupStep2")?.classList.add("hidden");
+  $("signupStep1")?.classList.remove("hidden");
+
+  const otp = $("signupOtp");
+  if (otp) {
+    otp.value = "";
+    toggleRequired(otp, false);
+  }
+}
+
+function resetLogin() {
+  $("loginForm")?.reset();
+  $("loginSuccessMessage")?.classList.add("hidden");
+  $("loginStep2")?.classList.add("hidden");
+  $("loginStep1")?.classList.remove("hidden");
+
+  const otp = $("loginOtp");
+  if (otp) {
+    otp.value = "";
+    toggleRequired(otp, false);
+  }
+}
+
+/* ===========================
+   Login Flow
+=========================== */
+
+function handleLoginSubmit(e) {
+  e.preventDefault();
+
+  const email = $("loginEmail")?.value;
+  if (!email) return;
+
+  console.log("Login Step 1:", { email });
+
+  $("loginStep1").classList.add("hidden");
+  $("loginStep2").classList.remove("hidden");
+
+  const otp = $("loginOtp");
+  toggleRequired(otp, true);
+  enableNumericOnly(otp);
+  safeFocus(otp);
+}
+
 function verifyLoginOtp() {
-  const otpInput = document.getElementById("loginOtp");
-  const otp = otpInput.value;
+  const otp = $("loginOtp")?.value;
+  const email = $("loginEmail")?.value;
 
-  if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
-    alert("Please enter a valid 6-digit code.");
+  if (!/^\d{6}$/.test(otp)) {
+    alert("Enter a valid 6-digit code.");
     return;
   }
 
-  // Get email from form
-  const email = document.getElementById("loginEmail").value;
+  console.log("Login Step 2:", { email, otp });
 
-  console.log("Login Step 2 - OTP submitted:", { email, otp });
-
-  // TODO: Send OTP to API for verification
-  // Example:
-  // fetch('/api/login/verify-otp', {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify({ email, otp })
-  // })
-  // .then(response => response.json())
-  // .then(data => {
-  //     // Handle success
-  // })
-  // .catch(error => {
-  //     // Handle error
-  // });
-
-  // Show success message
-  document.getElementById("loginSuccessMessage").classList.remove("hidden");
-  document.getElementById("loginForm").reset();
-
-  // Set login flag
+  $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
 
-  // Redirect to dashboard after a short delay
-  setTimeout(() => {
-    window.location.href = "dashboard.html";
-  }, 1000);
+  setTimeout(() => (window.location.href = "dashboard.html"), 1000);
 }
 
-// Back to login step 1
 function backToLoginStep1() {
-  document.getElementById("loginStep2").classList.add("hidden");
-  document.getElementById("loginStep1").classList.remove("hidden");
-  document.getElementById("loginOtp").value = "";
-  document.getElementById("loginOtp").required = false;
+  $("loginStep2")?.classList.add("hidden");
+  $("loginStep1")?.classList.remove("hidden");
+  toggleRequired($("loginOtp"), false);
 }
 
-// Close modal on ESC key
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") {
-    const signupModal = document.getElementById("signupModal");
-    const termsModal = document.getElementById("termsModal");
-    const loginModal = document.getElementById("loginModal");
+/* ===========================
+   Signup Flow
+=========================== */
 
-    if (!signupModal.classList.contains("hidden")) {
-      closeModal();
-    } else if (!termsModal.classList.contains("hidden")) {
-      closeTermsModal();
-    } else if (!loginModal.classList.contains("hidden")) {
-      closeLoginModal();
-    }
+function handleSignupSubmit(e) {
+  e.preventDefault();
+
+  const form = $("signupForm");
+  const email = $("email")?.value;
+  const data = new FormData(form);
+  const categories = data.getAll("categories");
+
+  if (!categories.length) {
+    alert("Select at least one category.");
+    return;
   }
-});
 
-// Focus trap for accessibility
-function trapFocus(element) {
-  const focusableElements = element.querySelectorAll(
+  fetch("/api/private/user/sendOTP", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email }),
+  }).catch((err) => console.error("OTP send failed:", err));
+
+  console.log("Signup Step 1:", Object.fromEntries(data));
+
+  $("signupStep1").classList.add("hidden");
+  $("signupStep2").classList.remove("hidden");
+
+  const otp = $("signupOtp");
+  toggleRequired(otp, true);
+  enableNumericOnly(otp);
+  safeFocus(otp);
+}
+
+async function verifySignupOtp() {
+  const email = $("email")?.value;
+  const otp = $("signupOtp")?.value;
+  if (!/^\d{6}$/.test(otp)) {
+    alert("Enter a valid 6-digit code.");
+    return;
+  }
+
+  console.log("Signup Step 2:", { email, otp });
+
+  const response = await fetch("/api/private/user/verifyOTP", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, otp: otp }),
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+
+  const responseData = await response.json();
+  console.log("Success:", responseData);
+
+  const form = $("signupForm");
+  const data = new FormData(form);
+
+  const res = await fetch("https://calyxonai.com/api/private/user/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    credentials: "include",
+  });
+
+  $("signupStep2")?.classList.add("hidden");
+  $("successMessage")?.classList.remove("hidden");
+
+  setTimeout(closeModal, 3000);
+}
+
+function backToSignupStep1() {
+  $("signupStep2")?.classList.add("hidden");
+  $("signupStep1")?.classList.remove("hidden");
+  toggleRequired($("signupOtp"), false);
+}
+
+/* ===========================
+   Accessibility
+=========================== */
+
+function trapFocus(container) {
+  const focusable = container.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
   );
-  const firstElement = focusableElements[0];
-  const lastElement = focusableElements[focusableElements.length - 1];
+  if (!focusable.length) return;
 
-  element.addEventListener("keydown", function (e) {
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  container.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
 
-    if (e.shiftKey) {
-      if (document.activeElement === firstElement) {
-        lastElement.focus();
-        e.preventDefault();
-      }
-    } else {
-      if (document.activeElement === lastElement) {
-        firstElement.focus();
-        e.preventDefault();
-      }
+    if (e.shiftKey && document.activeElement === first) {
+      last.focus();
+      e.preventDefault();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      first.focus();
+      e.preventDefault();
     }
   });
 }
 
-// Category selection functions
-function selectAllCategories() {
-  const checkboxes = document.querySelectorAll('input[name="categories"]');
-  checkboxes.forEach((checkbox) => (checkbox.checked = true));
-  validateSignupForm();
-}
+/* ===========================
+   ESC handling
+=========================== */
 
-function clearAllCategories() {
-  const checkboxes = document.querySelectorAll('input[name="categories"]');
-  checkboxes.forEach((checkbox) => (checkbox.checked = false));
-  validateSignupForm();
-}
-
-// Form submission handler
-function handleSignupSubmit(event) {
-  event.preventDefault();
-
-  // Get form data
-  const formData = new FormData(event.target);
-  const firstName = formData.get("firstName");
-  const lastName = formData.get("lastName");
-  const email = formData.get("email");
-  const company = formData.get("company");
-  const website = formData.get("website");
-  const categories = formData.getAll("categories");
-
-  // Validate at least one category is selected
-  if (categories.length === 0) {
-    alert("Please select at least one opportunity category.");
-    return;
-  }
-
-  // Prepare data object
-  const signupData = {
-    firstName,
-    lastName,
-    email,
-    company,
-    website,
-    categories,
-  };
-
-  // Log to console (for demonstration)
-  console.log("Signup Step 1 - Details submitted:", signupData);
-
-  // TODO: Send data to API endpoint to request OTP
-  // Example:
-  // fetch('/api/signup/request-otp', {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(signupData)
-  // })
-  // .then(response => response.json())
-  // .then(data => {
-  //     // Handle success - OTP sent
-  // })
-  // .catch(error => {
-  //     // Handle error
-  // });
-
-  // Show step 2 (OTP verification)
-  document.getElementById("signupStep1").classList.add("hidden");
-  document.getElementById("signupStep2").classList.remove("hidden");
-
-  // Focus on OTP input
-  const otpInput = document.getElementById("signupOtp");
-  otpInput.required = true;
-  setTimeout(() => {
-    otpInput.focus();
-  }, 100);
-  otpInput.addEventListener("input", () => {
-    otpInput.value = otpInput.value.replace(/\D/g, "");
-  });
-}
-
-// Verify signup OTP
-function verifySignupOtp() {
-  const otpInput = document.getElementById("signupOtp");
-  const otp = otpInput.value;
-
-  if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
-    alert("Please enter a valid 6-digit code.");
-    return;
-  }
-
-  // Get all form data
-  const formData = new FormData(document.getElementById("signupForm"));
-  const signupData = {
-    firstName: formData.get("firstName"),
-    lastName: formData.get("lastName"),
-    email: formData.get("email"),
-    company: formData.get("company"),
-    website: formData.get("website"),
-    categories: formData.getAll("categories"),
-    otp: otp,
-  };
-
-  console.log("Signup Step 2 - OTP submitted:", signupData);
-
-  // TODO: Send OTP to API for verification
-  // Example:
-  // fetch('/api/signup/verify-otp', {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(signupData)
-  // })
-  // .then(response => response.json())
-  // .then(data => {
-  //     // Handle success
-  // })
-  // .catch(error => {
-  //     // Handle error
-  // });
-
-  // Hide step 2 and show success message
-  document.getElementById("signupStep2").classList.add("hidden");
-  document.getElementById("successMessage").classList.remove("hidden");
-  document.getElementById("signupForm").reset();
-  validateSignupForm();
-
-  // Auto-close modal after 3 seconds
-  setTimeout(() => {
-    closeModal();
-  }, 3000);
-}
-
-// Back to signup step 1
-function backToSignupStep1() {
-  document.getElementById("signupStep2").classList.add("hidden");
-  document.getElementById("signupStep1").classList.remove("hidden");
-  document.getElementById("signupOtp").value = "";
-  document.getElementById("signupOtp").required = false;
-}
-
-// Form validation to enable/disable submit button
-function validateSignupForm() {
-  const form = document.getElementById("signupForm");
-  const submitButton = document.getElementById("submitButton");
-
-  if (!form || !submitButton) return;
-
-  const firstNameInput = form.querySelector('input[name="firstName"]');
-  const lastNameInput = form.querySelector('input[name="lastName"]');
-  const emailInput = form.querySelector('input[name="email"]');
-  const companyInput = form.querySelector('input[name="company"]');
-  const websiteInput = form.querySelector('input[name="website"]');
-  const termsCheckbox = document.getElementById("termsAcceptance");
-  const categoryCheckboxes = form.querySelectorAll('input[name="categories"]');
-
-  const isFormValid =
-    firstNameInput &&
-    firstNameInput.value.trim() !== "" &&
-    lastNameInput &&
-    lastNameInput.value.trim() !== "" &&
-    emailInput &&
-    emailInput.value.trim() !== "" &&
-    companyInput &&
-    companyInput.value.trim() !== "" &&
-    websiteInput &&
-    websiteInput.value.trim() !== "" &&
-    termsCheckbox &&
-    termsCheckbox.checked &&
-    Array.from(categoryCheckboxes).some((checkbox) => checkbox.checked);
-
-  submitButton.disabled = !isFormValid;
-}
-
-// Initialize form validation when DOM is loaded
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("signupForm");
-
-  if (form) {
-    const inputs = form.querySelectorAll(
-      'input[type="text"], input[type="email"], input[type="url"]'
-    );
-    inputs.forEach((input) => {
-      input.addEventListener("input", validateSignupForm);
-    });
-
-    const checkboxes = form.querySelectorAll('input[type="checkbox"]');
-    checkboxes.forEach((checkbox) => {
-      checkbox.addEventListener("change", validateSignupForm);
-    });
-
-    validateSignupForm();
-  }
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!$("signupModal")?.classList.contains("hidden")) closeModal();
+  else if (!$("termsModal")?.classList.contains("hidden")) closeTermsModal();
+  else if (!$("loginModal")?.classList.contains("hidden")) closeLoginModal();
 });
 
-// Mobile menu toggle
-function toggleMobileMenu() {
-  const mobileMenu = document.getElementById("mobileMenu");
-  mobileMenu.classList.toggle("hidden");
-}
+/* ===========================
+   Opportunities
+=========================== */
 
-// Smooth scroll with offset for fixed header
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    const href = this.getAttribute("href");
-    if (href === "#" || href === "#pricing") return; // Skip placeholder links
+let loadedOpportunities = [];
+const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
 
-    e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      const headerOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition =
-        elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-
-      // Close mobile menu if open
-      const mobileMenu = document.getElementById("mobileMenu");
-      if (!mobileMenu.classList.contains("hidden")) {
-        mobileMenu.classList.add("hidden");
-      }
-    }
-  });
-});
-
-let getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
 function getOpportunityFromBackend() {
-  loadedOpportunities = [];
   fetch(getAvailOpporEndpoint)
-    .then((res) => res.json())
+    .then((r) => r.json())
     .then((data) => {
-      data.opportunities.forEach((oppor) => {
-        loadedOpportunities.push([
-          oppor.opportunity_name,
-          oppor.opportunity_id,
-        ]);
-      });
+      if (!Array.isArray(data?.opportunities)) return;
+      loadedOpportunities = data.opportunities;
+      initOpportunities();
     })
-    .catch((err) => console.error(err));
-
-  initOpportunities(loadedOpportunities);
+    .catch(console.error);
 }
-function initOpportunities(opportunities) {
-  loadedOpportunities = opportunities;
-  opportunities.forEach((oppor) => {
-    initializeOpportunity(oppor[0], oppor[1]);
+
+function initOpportunities() {
+  const grid = $("availOpportunities");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+  loadedOpportunities.forEach(({ opportunity_name, opportunity_id }) => {
+    grid.insertAdjacentHTML(
+      "beforeend",
+      `<label class="flex gap-3 cursor-pointer group">
+        <input type="checkbox" name="categories" value="${opportunity_id}" class="custom-checkbox w-5 h-5" />
+        <span class="text-sm group-hover:text-purple-400">${opportunity_name}</span>
+      </label>`
+    );
   });
 }
-function initializeOpportunity(opportunity, opportunityID) {
-  const grid = document.getElementById("availOpportunities");
-  grid.innerHTML += `<label class="flex items-start gap-3 cursor-pointer group">
-    <input
-      type="checkbox"
-      name="categories"
-      value="${opportunityID}"
-      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-    />
-    <span class="text-sm group-hover:text-purple-400 transition-colors">
-      ${opportunity}
-    </span>
-  </label>`;
-}
+
 getOpportunityFromBackend();
