@@ -176,6 +176,8 @@ async function verifyLoginOtp() {
     credentials: "include",
   });
 
+  if (!response.ok) return;
+
   $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
 
