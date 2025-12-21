@@ -21,6 +21,11 @@ function toggleRequired(input, state) {
   if (input) input.required = state;
 }
 
+function toggleMobileMenu() {
+  const mobileMenu = document.getElementById("mobileMenu");
+  mobileMenu.classList.toggle("hidden");
+}
+
 /* ===========================
    Modal Handling
 =========================== */
@@ -225,6 +230,53 @@ function backToSignupStep1() {
   $("signupStep1")?.classList.remove("hidden");
   toggleRequired($("signupOtp"), false);
 }
+
+// Form validation to enable/disable submit button
+function validateSignupForm() {
+  const form = document.getElementById("signupForm");
+  const submitButton = document.getElementById("submitButton");
+  if (!form || !submitButton) return;
+  const firstNameInput = form.querySelector('input[name="firstName"]');
+  const lastNameInput = form.querySelector('input[name="lastName"]');
+  const emailInput = form.querySelector('input[name="email"]');
+  const companyInput = form.querySelector('input[name="company"]');
+  const websiteInput = form.querySelector('input[name="website"]');
+  const termsCheckbox = document.getElementById("termsAcceptance");
+  const categoryCheckboxes = form.querySelectorAll('input[name="categories"]');
+  const isFormValid =
+    firstNameInput &&
+    firstNameInput.value.trim() !== "" &&
+    lastNameInput &&
+    lastNameInput.value.trim() !== "" &&
+    emailInput &&
+    emailInput.value.trim() !== "" &&
+    companyInput &&
+    companyInput.value.trim() !== "" &&
+    websiteInput &&
+    websiteInput.value.trim() !== "" &&
+    termsCheckbox &&
+    termsCheckbox.checked &&
+    Array.from(categoryCheckboxes).some((checkbox) => checkbox.checked);
+  submitButton.disabled = !isFormValid;
+}
+
+// Initialize form validation when DOM is loaded
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("signupForm");
+  if (form) {
+    const inputs = form.querySelectorAll(
+      'input[type="text"], input[type="email"], input[type="url"]'
+    );
+    inputs.forEach((input) => {
+      input.addEventListener("input", validateSignupForm);
+    });
+    const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", validateSignupForm);
+    });
+    validateSignupForm();
+  }
+});
 
 /* ===========================
    Accessibility
