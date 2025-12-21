@@ -161,10 +161,10 @@ function handleSignupSubmit(e) {
   const form = $("signupForm");
   const email = $("email")?.value;
   const data = new FormData(form);
-  const categories = data.getAll("categories");
+  const opportunities = data.getAll("opportunities");
 
-  if (!categories.length) {
-    alert("Select at least one category.");
+  if (!opportunities.length) {
+    alert("Select at least one Opportunity.");
     return;
   }
 
@@ -242,7 +242,9 @@ function validateSignupForm() {
   const companyInput = form.querySelector('input[name="company"]');
   const websiteInput = form.querySelector('input[name="website"]');
   const termsCheckbox = document.getElementById("termsAcceptance");
-  const categoryCheckboxes = form.querySelectorAll('input[name="categories"]');
+  const opportunityCheckboxes = form.querySelectorAll(
+    'input[name="opportunities"]'
+  );
   const isFormValid =
     firstNameInput &&
     firstNameInput.value.trim() !== "" &&
@@ -256,7 +258,7 @@ function validateSignupForm() {
     websiteInput.value.trim() !== "" &&
     termsCheckbox &&
     termsCheckbox.checked &&
-    Array.from(categoryCheckboxes).some((checkbox) => checkbox.checked);
+    Array.from(opportunityCheckboxes).some((checkbox) => checkbox.checked);
   submitButton.disabled = !isFormValid;
 }
 
@@ -319,6 +321,17 @@ document.addEventListener("keydown", (e) => {
    Opportunities
 =========================== */
 
+function selectAllOpportunities() {
+  const checkboxes = document.querySelectorAll('input[name="categories"]');
+  checkboxes.forEach((checkbox) => (checkbox.checked = true));
+  validateSignupForm();
+}
+function clearAllOpportunities() {
+  const checkboxes = document.querySelectorAll('input[name="categories"]');
+  checkboxes.forEach((checkbox) => (checkbox.checked = false));
+  validateSignupForm();
+}
+
 let loadedOpportunities = [];
 const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
 
@@ -342,7 +355,7 @@ function initOpportunities() {
     grid.insertAdjacentHTML(
       "beforeend",
       `<label class="flex gap-3 cursor-pointer group">
-        <input type="checkbox" name="categories" value="${opportunity_id}" class="custom-checkbox w-5 h-5" />
+        <input type="checkbox" name="opportunities" value="${opportunity_id}" class="custom-checkbox w-5 h-5" />
         <span class="text-sm group-hover:text-purple-400">${opportunity_name}</span>
       </label>`
     );
