@@ -165,7 +165,7 @@ async function verifyLoginOtp() {
   const responseData = await response.json();
   console.log("Success:", responseData);
 
-  const form = $("signupForm");
+  const form = $("loginForm");
   const data = new FormData(form);
 
   let dataObj = Object.fromEntries(new FormData(form));
@@ -176,7 +176,8 @@ async function verifyLoginOtp() {
     credentials: "include",
   });
 
-  if (!response.ok) return;
+  if (!res.ok) return;
+  console.log(res.json());
 
   $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
