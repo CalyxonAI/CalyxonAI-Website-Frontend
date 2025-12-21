@@ -211,8 +211,12 @@ async function verifySignupOtp() {
 
   const form = $("signupForm");
   const data = new FormData(form);
-  data.name = data.firstName + data.lastName;
-  console.log(data);
+
+  const firstName = data.get("firstName") || "";
+  const lastName = data.get("lastName") || "";
+
+  data.set("name", `${firstName} ${lastName}`.trim());
+
   const res = await fetch("https://calyxonai.com/api/private/user/signup", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
