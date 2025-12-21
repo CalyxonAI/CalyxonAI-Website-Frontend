@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Calyxon AI</title>
+    <meta
+      name="description"
+      content="Your personalized Web3 opportunity intelligence dashboard"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Custom color palette */
+      :root {
+        --electric-violet: #8b5cf6;
+        --neo-mint: #a8ffce;
+        --sun-glow: #ffb454;
+        --rich-black: #0a0a0f;
+        --soft-white: #f5f7fa;
+      }
+
+      body {
+        background-color: var(--rich-black);
+        color: var(--soft-white);
+      }
+
+      /* Button styles */
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--electric-violet) 0%,
+          #6d28d9 100%
+        );
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+      }
+
+      /* Modal styles */
+      .modal-backdrop {
+        background-color: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(4px);
+      }
+
+      .modal-content {
+        background: linear-gradient(
+          135deg,
+          rgba(26, 11, 46, 0.95) 0%,
+          rgba(10, 10, 15, 0.98) 100%
+        );
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Card styles */
+      .opportunity-card {
+        background: linear-gradient(
+          135deg,
+          rgba(26, 11, 46, 0.6) 0%,
+          rgba(10, 10, 15, 0.8) 100%
+        );
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .opportunity-card:hover {
+        border-color: rgba(139, 92, 246, 0.5);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(139, 92, 246, 0.2);
+      }
+
+      /* Confidence badges */
+      .confidence-high {
+        color: #a8ffce;
+      }
+
+      .confidence-medium {
+        color: #ffb454;
+      }
+
+      .confidence-low {
+        color: #ff6b6b;
+      }
+
+      /* Checkbox custom styling */
+      .custom-checkbox:checked {
+        background-color: var(--electric-violet);
+        border-color: var(--electric-violet);
+      }
+
+      /* Hide scrollbar but keep functionality */
+      .modal-content::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .modal-content::-webkit-scrollbar-track {
+        background: rgba(139, 92, 246, 0.1);
+        border-radius: 4px;
+      }
+
+      .modal-content::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.5);
+        border-radius: 4px;
+      }
+
+      .modal-content::-webkit-scrollbar-thumb:hover {
+        background: rgba(139, 92, 246, 0.7);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-opacity-95"
+      style="
+        background-color: rgba(10, 10, 15, 0.95);
+        backdrop-filter: blur(10px);
+      "
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0">
+            <a href="dashboard.html" class="block">
+              <img
+                src="/logo-horizontal.png"
+                alt="Calyxon AI logo"
+                class="h-8 md:h-10"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <div style="display: none">
+                <span class="text-xl md:text-2xl font-bold" style="color: white"
+                  >Calyxon AI</span
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- Navigation Links -->
+          <div class="hidden md:flex items-center space-x-6">
+            <button
+              onclick="scrollToTop()"
+              class="text-sm font-medium hover:text-purple-400 transition-colors"
+            >
+              Dashboard
+            </button>
+            <button
+              onclick="openSettingsModal()"
+              class="text-sm font-medium hover:text-purple-400 transition-colors"
+            >
+              Settings
+            </button>
+            <button
+              onclick="handleLogout()"
+              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
+            >
+              Log Out
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button
+              onclick="toggleMobileMenu()"
+              class="text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-lg p-2"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden pb-4">
+          <div class="flex flex-col space-y-3">
+            <button
+              onclick="scrollToTop()"
+              class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+            >
+              Dashboard
+            </button>
+            <button
+              onclick="openSettingsModal()"
+              class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+            >
+              Settings
+            </button>
+            <button
+              onclick="handleLogout()"
+              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
+            >
+              Log Out
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 md:pt-32">
+      <!-- Dashboard Header -->
+      <section class="px-4 sm:px-6 lg:px-8 mb-12">
+        <div class="container mx-auto">
+          <div class="flex items-center justify-between mb-8">
+            <div>
+              <h1
+                class="text-3xl md:text-4xl font-bold mb-2"
+                style="color: var(--neo-mint)"
+              >
+                Welcome Back
+              </h1>
+              <p class="text-gray-400">
+                Here are your latest Web3 opportunities
+              </p>
+            </div>
+            <div class="hidden md:block">
+              <div class="flex items-center gap-4">
+                <div class="text-right">
+                  <p class="text-sm text-gray-400">Total Opportunities</p>
+                  <p class="text-2xl font-bold" style="color: var(--neo-mint)">
+                    127
+                  </p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-gray-400">This Week</p>
+                  <p class="text-2xl font-bold" style="color: var(--sun-glow)">
+                    23
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Cards for Mobile -->
+          <div class="grid grid-cols-2 gap-4 mb-8 md:hidden">
+            <div class="opportunity-card p-4 rounded-xl">
+              <p class="text-xs text-gray-400 mb-1">Total Opportunities</p>
+              <p class="text-2xl font-bold" style="color: var(--neo-mint)">
+                127
+              </p>
+            </div>
+            <div class="opportunity-card p-4 rounded-xl">
+              <p class="text-xs text-gray-400 mb-1">This Week</p>
+              <p class="text-2xl font-bold" style="color: var(--sun-glow)">
+                23
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Opportunities Grid -->
+      <section class="px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="container mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Opportunity Card 1 -->
+            <div class="opportunity-card p-6 rounded-xl">
+              <div class="flex items-start justify-between mb-4">
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full"
+                  style="
+                    background: rgba(168, 255, 206, 0.1);
+                    color: var(--neo-mint);
+                  "
+                >
+                  Partnership
+                </span>
+                <span class="text-xs confidence-high font-semibold">95%</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">
+                Uniswap x Chainlink Integration
+              </h3>
+              <p class="text-sm text-gray-400 mb-4">
+                Major DeFi collaboration opportunity between leading DEX and
+                oracle provider
+              </p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500">2 hours ago</span>
+                <button
+                  class="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- Opportunity Card 2 -->
+            <div class="opportunity-card p-6 rounded-xl">
+              <div class="flex items-start justify-between mb-4">
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full"
+                  style="
+                    background: rgba(255, 180, 84, 0.1);
+                    color: var(--sun-glow);
+                  "
+                >
+                  Funding
+                </span>
+                <span class="text-xs confidence-medium font-semibold">78%</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Series B Round - zkSync</h3>
+              <p class="text-sm text-gray-400 mb-4">
+                Layer 2 scaling solution announces $200M funding round led by
+                a16z
+              </p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500">5 hours ago</span>
+                <button
+                  class="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- Opportunity Card 3 -->
+            <div class="opportunity-card p-6 rounded-xl">
+              <div class="flex items-start justify-between mb-4">
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full"
+                  style="
+                    background: rgba(139, 92, 246, 0.1);
+                    color: var(--electric-violet);
+                  "
+                >
+                  Launch
+                </span>
+                <span class="text-xs confidence-high font-semibold">92%</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Aave V4 Protocol Release</h3>
+              <p class="text-sm text-gray-400 mb-4">
+                New lending protocol features including cross-chain capabilities
+              </p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500">1 day ago</span>
+                <button
+                  class="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- Opportunity Card 4 -->
+            <div class="opportunity-card p-6 rounded-xl">
+              <div class="flex items-start justify-between mb-4">
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full"
+                  style="
+                    background: rgba(168, 255, 206, 0.1);
+                    color: var(--neo-mint);
+                  "
+                >
+                  DeFi Integration
+                </span>
+                <span class="text-xs confidence-high font-semibold">88%</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">
+                Curve Finance Pool Expansion
+              </h3>
+              <p class="text-sm text-gray-400 mb-4">
+                New stablecoin pools launching with boosted yield opportunities
+              </p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500">1 day ago</span>
+                <button
+                  class="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- Opportunity Card 5 -->
+            <div class="opportunity-card p-6 rounded-xl">
+              <div class="flex items-start justify-between mb-4">
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full"
+                  style="
+                    background: rgba(139, 92, 246, 0.1);
+                    color: var(--electric-violet);
+                  "
+                >
+                  Exchange Listing
+                </span>
+                <span class="text-xs confidence-medium font-semibold">72%</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Binance Lists New Layer 1</h3>
+              <p class="text-sm text-gray-400 mb-4">
+                Major exchange announces support for emerging blockchain
+                platform
+              </p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500">2 days ago</span>
+                <button
+                  class="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- Opportunity Card 6 -->
+            <div class="opportunity-card p-6 rounded-xl">
+              <div class="flex items-start justify-between mb-4">
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full"
+                  style="
+                    background: rgba(168, 255, 206, 0.1);
+                    color: var(--neo-mint);
+                  "
+                >
+                  Partnership
+                </span>
+                <span class="text-xs confidence-high font-semibold">90%</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">
+                Polygon x Disney NFT Platform
+              </h3>
+              <p class="text-sm text-gray-400 mb-4">
+                Entertainment giant partners with Layer 2 for digital
+                collectibles
+              </p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500">3 days ago</span>
+                <button
+                  class="text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div
+      id="settingsModal"
+      class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settingsModalTitle"
+    >
+      <div
+        class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0"
+      >
+        <div
+          class="fixed inset-0"
+          aria-hidden="true"
+          onclick="closeSettingsModal()"
+        ></div>
+
+        <!-- Modal Content -->
+        <div
+          class="modal-content inline-block align-bottom rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+        >
+          <div class="p-6 md:p-8">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between mb-6">
+              <h3
+                id="settingsModalTitle"
+                class="text-2xl md:text-3xl font-bold"
+                style="color: var(--neo-mint)"
+              >
+                Settings
+              </h3>
+              <button
+                onclick="closeSettingsModal()"
+                class="text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-lg p-2"
+                aria-label="Close modal"
+              >
+                <svg
+                  class="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Settings Form -->
+            <form id="settingsForm" onsubmit="handleSettingsSubmit(event)">
+              <!-- Profile Section -->
+              <div class="mb-8">
+                <h4
+                  class="text-lg font-semibold mb-4"
+                  style="color: var(--neo-mint)"
+                >
+                  Profile Information
+                </h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label
+                      for="settingsFirstName"
+                      class="block text-sm font-medium mb-2"
+                      >First Name *</label
+                    >
+                    <input
+                      type="text"
+                      id="settingsFirstName"
+                      name="firstName"
+                      required
+                      class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                      style="
+                        background: rgba(245, 247, 250, 0.05);
+                        border-color: rgba(139, 92, 246, 0.3);
+                        color: var(--soft-white);
+                      "
+                      placeholder="John"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="settingsLastName"
+                      class="block text-sm font-medium mb-2"
+                      >Last Name *</label
+                    >
+                    <input
+                      type="text"
+                      id="settingsLastName"
+                      name="lastName"
+                      required
+                      class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                      style="
+                        background: rgba(245, 247, 250, 0.05);
+                        border-color: rgba(139, 92, 246, 0.3);
+                        color: var(--soft-white);
+                      "
+                      placeholder="Doe"
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    for="settingsEmail"
+                    class="block text-sm font-medium mb-2"
+                    >Email *</label
+                  >
+                  <input
+                    type="email"
+                    id="settingsEmail"
+                    name="email"
+                    required
+                    class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                    style="
+                      background: rgba(245, 247, 250, 0.05);
+                      border-color: rgba(139, 92, 246, 0.3);
+                      color: var(--soft-white);
+                    "
+                    placeholder="you@company.com"
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    for="settingsCompany"
+                    class="block text-sm font-medium mb-2"
+                    >Company *</label
+                  >
+                  <input
+                    type="text"
+                    id="settingsCompany"
+                    name="company"
+                    required
+                    class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                    style="
+                      background: rgba(245, 247, 250, 0.05);
+                      border-color: rgba(139, 92, 246, 0.3);
+                      color: var(--soft-white);
+                    "
+                    placeholder="Acme Corp"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="settingsWebsite"
+                    class="block text-sm font-medium mb-2"
+                    >Website URL *</label
+                  >
+                  <input
+                    type="url"
+                    id="settingsWebsite"
+                    name="website"
+                    required
+                    pattern="https?://.*"
+                    class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                    style="
+                      background: rgba(245, 247, 250, 0.05);
+                      border-color: rgba(139, 92, 246, 0.3);
+                      color: var(--soft-white);
+                    "
+                    placeholder="https://yourcompany.com"
+                  />
+                </div>
+              </div>
+
+              <!-- Categories Section -->
+              <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                  <h4
+                    class="text-lg font-semibold"
+                    style="color: var(--neo-mint)"
+                  >
+                    Opportunity Categories
+                  </h4>
+                  <div class="flex gap-2">
+                    <button
+                      type="button"
+                      onclick="selectAllCategories()"
+                      class="text-xs px-3 py-1 rounded-md border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+                    >
+                      Select All
+                    </button>
+                    <button
+                      type="button"
+                      onclick="clearAllCategories()"
+                      class="text-xs px-3 py-1 rounded-md border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="partnerships"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                      checked
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >Web3 Partnerships & Collaborations</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="defi"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                      checked
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >DeFi Protocol Integrations</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="funding"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                      checked
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >Funding & Investment Announcements</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="launches"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                      checked
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >Product Launches & Feature Releases</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="exchanges"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                      checked
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >Exchange Listings & Integrations</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="nft"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >NFT Marketplace & Collections</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="dao"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >DAO Governance & Proposals</span
+                    >
+                  </label>
+
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="gaming"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >GameFi & Metaverse Projects</span
+                    >
+                  </label>
+                </div>
+              </div>
+
+              <!-- Success Message -->
+              <div
+                id="settingsSuccessMessage"
+                class="hidden mb-6 p-4 rounded-lg"
+                style="
+                  background: rgba(168, 255, 206, 0.1);
+                  border: 1px solid var(--neo-mint);
+                "
+              >
+                <p class="text-sm font-semibold" style="color: var(--neo-mint)">
+                  Settings updated successfully!
+                </p>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="flex gap-4">
+                <button
+                  type="submit"
+                  id="settingsSaveButton"
+                  disabled
+                  class="btn-primary flex-1 text-base font-semibold px-8 py-4 rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Save Changes
+                </button>
+                <button
+                  type="button"
+                  onclick="closeSettingsModal()"
+                  class="flex-1 text-base font-semibold px-8 py-4 rounded-full border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        menu.classList.toggle("hidden");
+      }
+
+      // Scroll to top
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Settings Modal
+      function openSettingsModal() {
+        const modal = document.getElementById("settingsModal");
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+
+        // Load user data (placeholder for now)
+        loadUserSettings();
+
+        // Hide success message when opening
+        const successMsg = document.getElementById("settingsSuccessMessage");
+        if (successMsg) {
+          successMsg.classList.add("hidden");
+        }
+
+        // Validate form on open
+        validateSettingsForm();
+      }
+
+      function closeSettingsModal() {
+        const modal = document.getElementById("settingsModal");
+        modal.classList.add("hidden");
+        document.body.style.overflow = "auto";
+      }
+
+      // Load user settings
+      function loadUserSettings() {
+        // Placeholder - would load from database in production
+        const savedData = localStorage.getItem("userData");
+        if (savedData) {
+          const data = JSON.parse(savedData);
+          document.getElementById("settingsFirstName").value =
+            data.firstName || "";
+          document.getElementById("settingsLastName").value =
+            data.lastName || "";
+          document.getElementById("settingsEmail").value = data.email || "";
+          document.getElementById("settingsCompany").value = data.company || "";
+          document.getElementById("settingsWebsite").value = data.website || "";
+        }
+      }
+
+      // Validate settings form
+      function validateSettingsForm() {
+        const form = document.getElementById("settingsForm");
+        const saveButton = document.getElementById("settingsSaveButton");
+
+        if (!form || !saveButton) return;
+
+        const firstNameInput = document.getElementById("settingsFirstName");
+        const lastNameInput = document.getElementById("settingsLastName");
+        const emailInput = document.getElementById("settingsEmail");
+        const companyInput = document.getElementById("settingsCompany");
+        const websiteInput = document.getElementById("settingsWebsite");
+
+        const isFormValid =
+          firstNameInput &&
+          firstNameInput.value.trim() !== "" &&
+          lastNameInput &&
+          lastNameInput.value.trim() !== "" &&
+          emailInput &&
+          emailInput.value.trim() !== "" &&
+          companyInput &&
+          companyInput.value.trim() !== "" &&
+          websiteInput &&
+          websiteInput.value.trim() !== "";
+
+        saveButton.disabled = !isFormValid;
+      }
+
+      // Handle settings form submit
+      function handleSettingsSubmit(event) {
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+        const categories = formData.getAll("categories");
+
+        const userData = {
+          firstName: formData.get("firstName"),
+          lastName: formData.get("lastName"),
+          email: formData.get("email"),
+          company: formData.get("company"),
+          website: formData.get("website"),
+          categories: categories,
+        };
+
+        // Save to localStorage (placeholder)
+        localStorage.setItem("userData", JSON.stringify(userData));
+
+        // Show success message
+        const successMsg = document.getElementById("settingsSuccessMessage");
+        successMsg.classList.remove("hidden");
+
+        // Hide success message after 3 seconds
+        setTimeout(() => {
+          successMsg.classList.add("hidden");
+        }, 3000);
+      }
+
+      // Category selection helpers
+      function selectAllCategories() {
+        const checkboxes = document.querySelectorAll(
+          'input[name="categories"]'
+        );
+        checkboxes.forEach((cb) => (cb.checked = true));
+      }
+
+      function clearAllCategories() {
+        const checkboxes = document.querySelectorAll(
+          'input[name="categories"]'
+        );
+        checkboxes.forEach((cb) => (cb.checked = false));
+      }
+
+      // Logout function
+      function handleLogout() {
+        // Clear user data
+        localStorage.removeItem("userData");
+        localStorage.removeItem("isLoggedIn");
+
+        // Redirect to homepage
+        window.location.href = "index.html";
+      }
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeSettingsModal();
+        }
+      });
+
+      // Check if user is logged in
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+        if (!isLoggedIn) {
+          window.location.href = "index.html";
+        }
+
+        // Add event listeners for settings form validation
+        const settingsForm = document.getElementById("settingsForm");
+        if (settingsForm) {
+          const inputs = settingsForm.querySelectorAll(
+            'input[type="text"], input[type="email"], input[type="url"]'
+          );
+          inputs.forEach((input) => {
+            input.addEventListener("input", validateSettingsForm);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -169,7 +169,7 @@ async function verifyLoginOtp() {
   const data = new FormData(form);
 
   let dataObj = Object.fromEntries(new FormData(form));
-  const res = await fetch(loginOEndpoint, {
+  const res = await fetch(loginEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(dataObj),
@@ -179,7 +179,12 @@ async function verifyLoginOtp() {
   $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
 
-  setTimeout(() => (window.location.href = "dashboard.html"), 1000);
+  setTimeout(
+    () =>
+      (window.location.href = document.location.href =
+        "https://calyxonai.com/dashboard"),
+    1000
+  );
 }
 
 function backToLoginStep1() {
@@ -265,7 +270,12 @@ async function verifySignupOtp() {
   $("signupStep2")?.classList.add("hidden");
   $("successMessage")?.classList.remove("hidden");
 
-  setTimeout(closeModal, 3000);
+  setTimeout(
+    () =>
+      (window.location.href = document.location.href =
+        "https://calyxonai.com/dashboard"),
+    1000
+  );
 }
 
 function backToSignupStep1() {
