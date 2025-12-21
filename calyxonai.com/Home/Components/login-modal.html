@@ -77,33 +77,84 @@
 
         <!-- Login Form -->
         <form id="loginForm" onsubmit="handleLoginSubmit(event)">
-          <!-- Email Field -->
-          <div class="mb-5">
-            <label for="loginEmail" class="block text-sm font-medium mb-2"
-              >Email *</label
+          <!-- Step 1: Email Input -->
+          <div id="loginStep1">
+            <!-- Email Field -->
+            <div class="mb-5">
+              <label for="loginEmail" class="block text-sm font-medium mb-2"
+                >Email *</label
+              >
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                required
+                class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                style="
+                  background: rgba(245, 247, 250, 0.05);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--soft-white);
+                "
+                placeholder="you@company.com"
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="btn-primary w-full text-base font-semibold px-8 py-4 rounded-full"
             >
-            <input
-              type="email"
-              id="loginEmail"
-              name="email"
-              required
-              class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-              style="
-                background: rgba(245, 247, 250, 0.05);
-                border-color: rgba(139, 92, 246, 0.3);
-                color: var(--soft-white);
-              "
-              placeholder="you@company.com"
-            />
+              Log In
+            </button>
           </div>
 
-          <!-- Submit Button -->
-          <button
-            type="submit"
-            class="btn-primary w-full text-base font-semibold px-8 py-4 rounded-full"
-          >
-            Log In
-          </button>
+          <!-- Step 2: OTP Verification -->
+          <div id="loginStep2" class="hidden">
+            <p class="text-sm text-gray-400 mb-6 text-center">
+              A verification code has been sent to your email. Please enter it
+              below.
+            </p>
+
+            <div class="mb-6">
+              <label
+                for="loginOtp"
+                class="block text-sm font-medium mb-2 text-center"
+                >Verification Code</label
+              >
+              <input
+                type="text"
+                id="loginOtp"
+                name="otp"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                inputmode="numeric"
+                class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-2xl tracking-widest"
+                style="
+                  background: rgba(245, 247, 250, 0.05);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--soft-white);
+                "
+                placeholder="000000"
+              />
+            </div>
+
+            <div class="flex gap-4">
+              <button
+                type="button"
+                onclick="backToLoginStep1()"
+                class="flex-1 text-base font-semibold px-8 py-4 rounded-full border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                onclick="verifyLoginOtp()"
+                class="btn-primary flex-1 text-base font-semibold px-8 py-4 rounded-full"
+              >
+                Check Code
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </div>

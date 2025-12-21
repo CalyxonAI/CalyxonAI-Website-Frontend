@@ -73,280 +73,354 @@
 
         <!-- Signup Form -->
         <form id="signupForm" onsubmit="handleSignupSubmit(event)">
-          <!-- Name Field -->
-          <div class="mb-5">
-            <label for="name" class="block text-sm font-medium mb-2"
-              >Name *</label
-            >
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-              style="
-                background: rgba(245, 247, 250, 0.05);
-                border-color: rgba(139, 92, 246, 0.3);
-                color: var(--soft-white);
-              "
-              placeholder="Your full name"
-            />
-          </div>
-
-          <!-- Email Field -->
-          <div class="mb-5">
-            <label for="email" class="block text-sm font-medium mb-2"
-              >Work Email *</label
-            >
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-              style="
-                background: rgba(245, 247, 250, 0.05);
-                border-color: rgba(139, 92, 246, 0.3);
-                color: var(--soft-white);
-              "
-              placeholder="you@company.com"
-            />
-          </div>
-
-          <!-- Company Name Field -->
-          <div class="mb-5">
-            <label for="company" class="block text-sm font-medium mb-2"
-              >Company Name *</label
-            >
-            <input
-              type="text"
-              id="company"
-              name="company"
-              required
-              class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-              style="
-                background: rgba(245, 247, 250, 0.05);
-                border-color: rgba(139, 92, 246, 0.3);
-                color: var(--soft-white);
-              "
-              placeholder="Your company"
-            />
-          </div>
-
-          <!-- Website URL Field -->
-          <div class="mb-5">
-            <label for="website" class="block text-sm font-medium mb-2"
-              >Website URL *</label
-            >
-            <input
-              type="url"
-              id="website"
-              name="website"
-              required
-              pattern="https?://.*"
-              class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-              style="
-                background: rgba(245, 247, 250, 0.05);
-                border-color: rgba(139, 92, 246, 0.3);
-                color: var(--soft-white);
-              "
-              placeholder="https://yourcompany.com"
-            />
-          </div>
-
-          <!-- Opportunity Categories -->
-          <div class="mb-6">
-            <label class="block text-sm font-medium mb-3"
-              >What type of opportunities matter to you? *</label
-            >
-
-            <!-- Select All / Clear All Buttons -->
-            <div class="flex gap-2 mb-4">
-              <button
-                type="button"
-                onclick="selectAllCategories()"
-                class="text-xs px-3 py-1 rounded-md border transition-colors"
-                style="
-                  border-color: var(--electric-violet);
-                  color: var(--electric-violet);
-                "
-              >
-                Select All
-              </button>
-              <button
-                type="button"
-                onclick="clearAllCategories()"
-                class="text-xs px-3 py-1 rounded-md border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
-              >
-                Clear All
-              </button>
+          <!-- Step 1: Details Form -->
+          <div id="signupStep1">
+            <!-- Name Fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div>
+                <label for="firstName" class="block text-sm font-medium mb-2"
+                  >First Name *</label
+                >
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  required
+                  class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                  style="
+                    background: rgba(245, 247, 250, 0.05);
+                    border-color: rgba(139, 92, 246, 0.3);
+                    color: var(--soft-white);
+                  "
+                  placeholder="John"
+                />
+              </div>
+              <div>
+                <label for="lastName" class="block text-sm font-medium mb-2"
+                  >Last Name *</label
+                >
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  required
+                  class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                  style="
+                    background: rgba(245, 247, 250, 0.05);
+                    border-color: rgba(139, 92, 246, 0.3);
+                    color: var(--soft-white);
+                  "
+                  placeholder="Doe"
+                />
+              </div>
             </div>
 
-            <!-- Checkboxes Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="partnerships"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Web3 Partnerships & Collaborations</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="defi"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >DeFi Protocol Integrations</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="funding"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Funding & Investment Announcements</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="launches"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Product Launches & Feature Releases</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="exchanges"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Exchange Listings & Trading Expansions</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="ecosystem"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Ecosystem Growth Signals</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="regulatory"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Regulatory & Compliance Updates</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="infrastructure"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Infrastructure & Chain Integrations</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="market"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Market Intelligence & Trend Insights</span
-                >
-              </label>
-
-              <label class="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value="ma"
-                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                />
-                <span
-                  class="text-sm group-hover:text-purple-400 transition-colors"
-                  >Mergers, Acquisitions & Strategic Moves</span
-                >
-              </label>
-            </div>
-          </div>
-
-          <!-- Terms Acceptance -->
-          <div class="mb-6">
-            <label class="flex items-start gap-3 cursor-pointer group">
+            <!-- Email Field -->
+            <div class="mb-5">
+              <label for="email" class="block text-sm font-medium mb-2"
+                >Email *</label
+              >
               <input
-                type="checkbox"
-                id="termsAcceptance"
-                name="termsAcceptance"
+                type="email"
+                id="email"
+                name="email"
                 required
-                class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                style="
+                  background: rgba(245, 247, 250, 0.05);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--soft-white);
+                "
+                placeholder="you@company.com"
               />
-              <span class="text-sm">
-                I have read and accept the
-                <a
-                  href="#"
-                  onclick="openTermsModal(); return false;"
-                  class="text-purple-400 hover:text-purple-300 underline"
-                  >terms and conditions</a
+            </div>
+
+            <!-- Company Name Field -->
+            <div class="mb-5">
+              <label for="company" class="block text-sm font-medium mb-2"
+                >Company Name *</label
+              >
+              <input
+                type="text"
+                id="company"
+                name="company"
+                required
+                class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                style="
+                  background: rgba(245, 247, 250, 0.05);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--soft-white);
+                "
+                placeholder="Your company"
+              />
+            </div>
+
+            <!-- Website URL Field -->
+            <div class="mb-5">
+              <label for="website" class="block text-sm font-medium mb-2"
+                >Website URL *</label
+              >
+              <input
+                type="url"
+                id="website"
+                name="website"
+                required
+                pattern="https?://.*"
+                class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                style="
+                  background: rgba(245, 247, 250, 0.05);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--soft-white);
+                "
+                placeholder="https://yourcompany.com"
+              />
+            </div>
+
+            <!-- Opportunity Categories -->
+            <div class="mb-6">
+              <label class="block text-sm font-medium mb-3"
+                >What type of opportunities matter to you? *</label
+              >
+
+              <!-- Select All / Clear All Buttons -->
+              <div class="flex gap-2 mb-4">
+                <button
+                  type="button"
+                  onclick="selectAllCategories()"
+                  class="text-xs px-3 py-1 rounded-md border transition-colors"
+                  style="
+                    border-color: var(--electric-violet);
+                    color: var(--electric-violet);
+                  "
                 >
-              </span>
-            </label>
+                  Select All
+                </button>
+                <button
+                  type="button"
+                  onclick="clearAllCategories()"
+                  class="text-xs px-3 py-1 rounded-md border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+                >
+                  Clear All
+                </button>
+              </div>
+
+              <!-- Checkboxes Grid -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-3"
+                id="availOpportunities"
+              >
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="partnerships"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Web3 Partnerships & Collaborations</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="defi"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >DeFi Protocol Integrations</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="funding"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Funding & Investment Announcements</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="launches"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Product Launches & Feature Releases</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="exchanges"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Exchange Listings & Trading Expansions</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="ecosystem"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Ecosystem Growth Signals</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="regulatory"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Regulatory & Compliance Updates</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="infrastructure"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Infrastructure & Chain Integrations</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="market"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Market Intelligence & Trend Insights</span
+                  >
+                </label>
+
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value="ma"
+                    class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                  />
+                  <span
+                    class="text-sm group-hover:text-purple-400 transition-colors"
+                    >Mergers, Acquisitions & Strategic Moves</span
+                  >
+                </label>
+              </div>
+            </div>
+
+            <!-- Terms Acceptance -->
+            <div class="mb-6">
+              <label class="flex items-start gap-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  id="termsAcceptance"
+                  name="termsAcceptance"
+                  required
+                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                />
+                <span class="text-sm">
+                  I have read and accept the
+                  <a
+                    href="#"
+                    onclick="openTermsModal(); return false;"
+                    class="text-purple-400 hover:text-purple-300 underline"
+                    >terms and conditions</a
+                  >
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              id="submitButton"
+              disabled
+              class="btn-primary w-full text-base font-semibold px-8 py-4 rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Join Private Beta
+            </button>
           </div>
 
-          <!-- Submit Button -->
-          <button
-            type="submit"
-            id="submitButton"
-            disabled
-            class="btn-primary w-full text-base font-semibold px-8 py-4 rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            Join Private Beta
-          </button>
+          <!-- Step 2: OTP Verification -->
+          <div id="signupStep2" class="hidden">
+            <p class="text-sm text-gray-400 mb-6 text-center">
+              A verification code has been sent to your email. Please enter it
+              below.
+            </p>
+
+            <div class="mb-6">
+              <label
+                for="signupOtp"
+                class="block text-sm font-medium mb-2 text-center"
+                >Verification Code</label
+              >
+              <input
+                type="text"
+                id="signupOtp"
+                name="otp"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                inputmode="numeric"
+                class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-2xl tracking-widest"
+                style="
+                  background: rgba(245, 247, 250, 0.05);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--soft-white);
+                "
+                placeholder="000000"
+              />
+            </div>
+
+            <div class="flex gap-4">
+              <button
+                type="button"
+                onclick="backToSignupStep1()"
+                class="flex-1 text-base font-semibold px-8 py-4 rounded-full border border-gray-600 text-gray-400 hover:border-gray-500 transition-colors"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                onclick="verifySignupOtp()"
+                class="btn-primary flex-1 text-base font-semibold px-8 py-4 rounded-full"
+              >
+                Check Code
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </div>
