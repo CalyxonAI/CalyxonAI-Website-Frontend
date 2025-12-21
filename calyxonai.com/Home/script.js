@@ -1,3 +1,11 @@
+const { signup } = require("../../../../App/web-backend/api/userSystem");
+
+const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
+const sendOTPEndpoint = "[[sendOTPEndpoint]]";
+const verifyOTPEndpoint = "[[verifyOTPEndpoint]]";
+const loginEndpoint = "[[loginEndpoint]]";
+const signupEndpoint = "[[signupEndpoint]]";
+
 /* ===========================
    Utilities
 =========================== */
@@ -119,6 +127,12 @@ function handleLoginSubmit(e) {
 
   console.log("Login Step 1:", { email });
 
+  fetch(sendOTPEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email }),
+  }).catch((err) => console.error("OTP send failed:", err));
+
   $("loginStep1").classList.add("hidden");
   $("loginStep2").classList.remove("hidden");
 
@@ -128,7 +142,7 @@ function handleLoginSubmit(e) {
   safeFocus(otp);
 }
 
-function verifyLoginOtp() {
+async function verifyLoginOtp() {
   const otp = $("loginOtp")?.value;
   const email = $("loginEmail")?.value;
 
@@ -138,6 +152,31 @@ function verifyLoginOtp() {
   }
 
   console.log("Login Step 2:", { email, otp });
+
+  const response = await fetch(verifyOTPEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, otp: otp }),
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+
+  const responseData = await response.json();
+  console.log("Success:", responseData);
+
+  const form = $("signupForm");
+  const data = new FormData(form);
+
+  let dataObj = Object.fromEntries(new FormData(form));
+  const res = await fetch(loginOEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dataObj),
+    credentials: "include",
+  });
 
   $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
@@ -168,7 +207,7 @@ function handleSignupSubmit(e) {
     return;
   }
 
-  fetch("/api/private/user/sendOTP", {
+  fetch(sendOTPEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: email }),
@@ -195,7 +234,7 @@ async function verifySignupOtp() {
 
   console.log("Signup Step 2:", { email, otp });
 
-  const response = await fetch("/api/private/user/verifyOTP", {
+  const response = await fetch(verifyOTPEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: email, otp: otp }),
@@ -217,8 +256,8 @@ async function verifySignupOtp() {
 
   data.set("name", `${firstName} ${lastName}`.trim());
 
-  dataObj = Object.fromEntries(new FormData(form));
-  const res = await fetch("https://calyxonai.com/api/private/user/signup", {
+  let dataObj = Object.fromEntries(new FormData(form));
+  const res = await fetch(signupEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(dataObj),
@@ -339,7 +378,6 @@ function clearAllOpportunities() {
 }
 
 let loadedOpportunities = [];
-const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
 
 function getOpportunityFromBackend() {
   fetch(getAvailOpporEndpoint)
