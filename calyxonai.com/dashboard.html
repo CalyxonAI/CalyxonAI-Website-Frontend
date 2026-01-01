@@ -956,6 +956,10 @@
           document.getElementById("settingsCompany").value = company || "";
           document.getElementById("settingsWebsite").value = website || "";
 
+          console.log(
+            Array.from(document.getElementById("availOpportunities").children),
+            opportunities.split(",")
+          );
           Array.from(
             document.getElementById("availOpportunities").children
           ).forEach((child) => {
