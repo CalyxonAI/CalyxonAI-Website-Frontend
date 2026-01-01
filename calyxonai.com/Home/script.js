@@ -214,7 +214,7 @@ function backToLoginStep1() {
    Signup Flow
 =========================== */
 
-function showSignipError(error) {
+function showSignupError(error) {
   let errorDiv = $("signupErrorMessage");
   errorDiv.innerText = error;
 }
