@@ -144,7 +144,7 @@ function handleLoginSubmit(e) {
   })
     .then((response) => response.json())
     .then((data) => {
-      if (!data.body.success) {
+      if (!data.success) {
         showLoginError(data.body.error || "");
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
@@ -261,7 +261,7 @@ function handleSignupSubmit(e) {
   })
     .then((response) => response.json())
     .then((data) => {
-      if (!data.body.success) {
+      if (!data.success) {
         showSignupError(data.body.error || "");
         throw new Error(`HTTP error! Status: ${response.status}`);
       }

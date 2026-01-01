@@ -924,14 +924,14 @@
           document.getElementById("settingsCompany").value = company || "";
           document.getElementById("settingsWebsite").value = website || "";
 
-          document
-            .getElementById("availOpportunities")
-            .children.forEach((child) => {
-              const checkbox = child.querySelector('input[name="categories"]');
-              if (opportunities.split(",").includes(checkbox.value)) {
-                checkbox.checked = true;
-              }
-            });
+          Array.from(
+            document.getElementById("availOpportunities").children
+          ).forEach((child) => {
+            const checkbox = child.querySelector('input[name="categories"]');
+            if (opportunities.split(",").includes(checkbox.value)) {
+              checkbox.checked = true;
+            }
+          });
         });
     </script>
   </body>
