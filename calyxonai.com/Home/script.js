@@ -120,7 +120,13 @@ function resetLogin() {
 function showLoginError(error) {
   let errorDiv = $("loginErrorMessage");
   errorDiv.classList.remove("hidden");
-  errorDiv.innerText = error;
+  errorDiv.children[0].innerText = error;
+}
+
+function resetLoginError() {
+  let errorDiv = $("loginErrorMessage");
+  errorDiv.classList.add("hidden");
+  errorDiv.children[0].innerText = "";
 }
 
 function handleLoginSubmit(e) {
@@ -138,16 +144,20 @@ function handleLoginSubmit(e) {
   })
     .then((response) => response.json())
     .then((data) => {
-      if (!data.ok) {
+      if (!data.body.success) {
         showLoginError(data.body.error || "");
+        throw new Error(`HTTP error! Status: ${response.status}`);
       }
     })
-    .catch((err) => console.error("OTP send failed:", err));
+    .catch((err) => {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    });
 
   $("loginStep1").classList.add("hidden");
   $("loginStep2").classList.remove("hidden");
 
   const otp = $("loginOtp");
+  resetLoginError();
   toggleRequired(otp, true);
   enableNumericOnly(otp);
   safeFocus(otp);
@@ -176,12 +186,12 @@ async function verifyLoginOtp() {
     showLoginError(res.body.error);
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
+  resetLoginError();
 
   const responseData = await response.json();
   console.log("Success:", responseData);
 
   const form = $("loginForm");
-  const data = new FormData(form);
 
   let dataObj = Object.fromEntries(new FormData(form));
   const res = await fetch(loginEndpoint, {
@@ -196,6 +206,7 @@ async function verifyLoginOtp() {
     showLoginError(response.body.error);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
+  resetLoginError();
 
   $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
@@ -224,6 +235,12 @@ function showSignupError(error) {
   errorDiv.children[0].innerText = error;
 }
 
+function resetSignupError() {
+  let errorDiv = $("signupErrorMessage");
+  errorDiv.classList.add("hidden");
+  errorDiv.children[0].innerText = "";
+}
+
 function handleSignupSubmit(e) {
   e.preventDefault();
 
@@ -244,11 +261,14 @@ function handleSignupSubmit(e) {
   })
     .then((response) => response.json())
     .then((data) => {
-      if (!data.ok) {
+      if (!data.body.success) {
         showSignupError(data.body.error || "");
+        throw new Error(`HTTP error! Status: ${response.status}`);
       }
     })
-    .catch((err) => console.error("OTP send failed:", err));
+    .catch((err) => {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    });
 
   console.log("Signup Step 1:", Object.fromEntries(data));
 
@@ -256,6 +276,7 @@ function handleSignupSubmit(e) {
   $("signupStep2").classList.remove("hidden");
 
   const otp = $("signupOtp");
+  resetSignupError();
   toggleRequired(otp, true);
   enableNumericOnly(otp);
   safeFocus(otp);
@@ -283,6 +304,7 @@ async function verifySignupOtp() {
     showSignupError(res.body.error);
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
+  resetSignupError();
 
   const responseData = await response.json();
   console.log("Success:", responseData);
@@ -295,7 +317,8 @@ async function verifySignupOtp() {
 
   data.set("name", `${firstName} ${lastName}`.trim());
 
-  let dataObj = Object.fromEntries(new FormData(form));
+  let dataObj = Object.fromEntries(data);
+  dataObj.opportunities = data.getAll("opportunities");
   const res = await fetch(signupEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -308,6 +331,7 @@ async function verifySignupOtp() {
     showSignupError(response.body.error);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
+  resetSignupError();
 
   $("signupStep2")?.classList.add("hidden");
   $("successMessage")?.classList.remove("hidden");

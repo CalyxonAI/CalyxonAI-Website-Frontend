@@ -664,116 +664,10 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="partnerships"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                      checked
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >Web3 Partnerships & Collaborations</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="defi"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                      checked
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >DeFi Protocol Integrations</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="funding"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                      checked
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >Funding & Investment Announcements</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="launches"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                      checked
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >Product Launches & Feature Releases</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="exchanges"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                      checked
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >Exchange Listings & Integrations</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="nft"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >NFT Marketplace & Collections</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="dao"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >DAO Governance & Proposals</span
-                    >
-                  </label>
-
-                  <label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="gaming"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >GameFi & Metaverse Projects</span
-                    >
-                  </label>
-                </div>
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 gap-3"
+                  id="availOpportunities"
+                ></div>
               </div>
 
               <!-- Success Message -->
@@ -900,11 +794,10 @@
         event.preventDefault();
 
         const formData = new FormData(event.target);
-        const categories = formData.getAll("categories");
+        const categories = formData.getAll("categories").join(",");
 
         const userData = {
-          firstName: formData.get("firstName"),
-          lastName: formData.get("lastName"),
+          name: `${formData.get("firstName")} ${formData.get("lastName")}`,
           email: formData.get("email"),
           company: formData.get("company"),
           website: formData.get("website"),
@@ -974,6 +867,74 @@
           });
         }
       });
+
+      fetch("api/private/user/getUser")
+        .then((response) => response.json())
+        .then((data) => {
+          if (!data.success) {
+            if (data.body.errorCode == "ERR_AUTH_003") {
+              alert("You are not Logged In. Please login first");
+              window.location.href = "calyxonai.com";
+            }
+          }
+          const { email, name, company, website, opportunities } = data.body;
+
+          document.getElementById("settingsFirstName").value =
+            name.split(" ")[0] || "";
+          document.getElementById("settingsLastName").value =
+            name.split(" ")[1] || "";
+          document.getElementById("settingsEmail").value = email || "";
+          document.getElementById("settingsCompany").value = company || "";
+          document.getElementById("settingsWebsite").value = website || "";
+
+          document
+            .getElementById("availOpportunities")
+            .children.forEach((child) => {
+              const checkbox = child.querySelector('input[name="categories"]');
+              if (opportunities.split(",").includes(checkbox.value)) {
+                checkbox.checked = true;
+              }
+            });
+        });
+
+      let loadedOpportunities = [];
+
+      function getOpportunityFromBackend() {
+        fetch("/api/private/getAvailiableOpportunities")
+          .then((r) => r.json())
+          .then((data) => {
+            if (!Array.isArray(data?.opportunities)) return;
+            loadedOpportunities = data.opportunities;
+            initOpportunities();
+          })
+          .catch(console.error);
+      }
+
+      function initOpportunities() {
+        const grid = document.getElementById("availOpportunities");
+        if (!grid) return;
+
+        grid.innerHTML = "";
+        loadedOpportunities.forEach(({ opportunity_name, opportunity_id }) => {
+          grid.insertAdjacentHTML(
+            "beforeend",
+            `<label class="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="${opportunity_id}"
+                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                    />
+                    <span
+                      class="text-sm group-hover:text-purple-400 transition-colors"
+                      >${opportunity_name}</span
+                    >
+                  </label>`
+          );
+        });
+      }
+
+      getOpportunityFromBackend();
     </script>
   </body>
 </html>
