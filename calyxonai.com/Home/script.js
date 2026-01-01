@@ -179,7 +179,7 @@ async function verifyLoginOtp() {
 
   if (!response.ok) {
     const res = await response.json();
-    showLoginError(res.body.error);
+    showLoginError(`${res.body.errorCode} ${res.body.error}`);
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
   resetLoginError();
@@ -198,7 +198,7 @@ async function verifyLoginOtp() {
 
   if (!res.ok) {
     const response = await res.json();
-    showLoginError(response.body.error);
+    showLoginError(`${response.body.errorCode} ${response.body.error}`);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
   resetLoginError();
@@ -257,7 +257,7 @@ function handleSignupSubmit(e) {
     .then((response) => response.json())
     .then((data) => {
       if (!data.success) {
-        showSignupError(data.body.error || "");
+        showSignupError(`${data.body.errorCode} ${data.body.error}`);
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
     })
@@ -292,7 +292,7 @@ async function verifySignupOtp() {
 
   if (!response.ok) {
     const res = await response.json();
-    showSignupError(res.body.error);
+    showSignupError(`${res.body.errorCode} ${res.body.error}`);
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
   resetSignupError();
@@ -318,7 +318,7 @@ async function verifySignupOtp() {
 
   if (!res.ok) {
     const response = await res.json();
-    showSignupError(response.body.error);
+    showSignupError(`${response.body.errorCode} ${response.body.error}`);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
   resetSignupError();

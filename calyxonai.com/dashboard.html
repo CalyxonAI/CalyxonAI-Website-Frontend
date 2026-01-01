@@ -684,6 +684,21 @@
                 </p>
               </div>
 
+              <div
+                id="settingsErrorMessage"
+                class="hidden mb-6 p-4 rounded-lg"
+                style="
+                  background: color-mix(
+                    in srgb,
+                    var(--sun-glow) 10%,
+                    transparent
+                  );
+                  border: 1px solid red;
+                "
+              >
+                <p class="text-sm font-semibold" style="color: red"></p>
+              </div>
+
               <!-- Submit Button -->
               <div class="flex gap-4">
                 <button
@@ -733,6 +748,12 @@
         const successMsg = document.getElementById("settingsSuccessMessage");
         if (successMsg) {
           successMsg.classList.add("hidden");
+        }
+
+        // Hide Error message when opening
+        const errorMsg = document.getElementById("settingsErrorMessage");
+        if (errorMsg) {
+          errorMsg.classList.add("hidden");
         }
 
         // Validate form on open
@@ -790,7 +811,7 @@
       }
 
       // Handle settings form submit
-      function handleSettingsSubmit(event) {
+      async function handleSettingsSubmit(event) {
         event.preventDefault();
 
         const formData = new FormData(event.target);
@@ -804,8 +825,20 @@
           categories: categories,
         };
 
-        // Save to localStorage (placeholder)
-        localStorage.setItem("userData", JSON.stringify(userData));
+        const res = await fetch("/api/private/user/editUser", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData),
+          credentials: "include",
+        });
+
+        if (!res.ok) {
+          const response = await res.json();
+          // Show Error message
+          const errorMsg = document.getElementById("settingsErrorMessage");
+          errorMsg.classList.remove("hidden");
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
 
         // Show success message
         const successMsg = document.getElementById("settingsSuccessMessage");
@@ -887,17 +920,17 @@
           grid.insertAdjacentHTML(
             "beforeend",
             `<label class="flex items-start gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value="${opportunity_id}"
-                      class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-                    />
-                    <span
-                      class="text-sm group-hover:text-purple-400 transition-colors"
-                      >${opportunity_name}</span
-                    >
-                  </label>`
+                        <input
+                          type="checkbox"
+                          name="categories"
+                          value="${opportunity_id}"
+                          class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                        />
+                        <span
+                          class="text-sm group-hover:text-purple-400 transition-colors"
+                          >${opportunity_name}</span
+                        >
+                      </label>`
           );
         });
       }
@@ -915,10 +948,10 @@
           }
           const { email, name, company, website, opportunities } = data.body;
 
-          // document.getElementById("settingsFirstName").value =
-          //   name.split(" ")[0] || "";
-          // document.getElementById("settingsLastName").value =
-          //   name.split(" ")[1] || "";
+          document.getElementById("settingsFirstName").value =
+            name.split(" ")[0] || "";
+          document.getElementById("settingsLastName").value =
+            name.split(" ")[1] || "";
           document.getElementById("settingsEmail").value = email || "";
           document.getElementById("settingsCompany").value = company || "";
           document.getElementById("settingsWebsite").value = website || "";
@@ -926,8 +959,7 @@
           Array.from(
             document.getElementById("availOpportunities").children
           ).forEach((child) => {
-            const checkbox = child.querySelector('input[name="categories"]');
-            if (opportunities.split(",").includes(checkbox.value)) {
+            if (opportunities.split(",").includes(child.value)) {
               checkbox.checked = true;
             }
           });
