@@ -963,7 +963,8 @@
           Array.from(
             document.getElementById("availOpportunities").children
           ).forEach((child) => {
-            if (opportunities.split(",").includes(child.value)) {
+            const checkbox = child.querySelector('input[type="checkbox"]');
+            if (opportunities.split(",").includes(checkbox.value)) {
               checkbox.checked = true;
             }
           });
