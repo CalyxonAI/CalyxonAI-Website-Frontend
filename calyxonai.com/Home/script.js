@@ -117,6 +117,11 @@ function resetLogin() {
    Login Flow
 =========================== */
 
+function showLoginError(error) {
+  let errorDiv = $("loginErrorMessage");
+  errorDiv.innerText = error;
+}
+
 function handleLoginSubmit(e) {
   e.preventDefault();
 
@@ -129,7 +134,10 @@ function handleLoginSubmit(e) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: email }),
-  }).catch((err) => console.error("OTP send failed:", err));
+  })
+    .then((response) => response.json())
+    .then((data) => showLoginError(data.error || ""))
+    .catch((err) => console.error("OTP send failed:", err));
 
   $("loginStep1").classList.add("hidden");
   $("loginStep2").classList.remove("hidden");
@@ -159,6 +167,7 @@ async function verifyLoginOtp() {
   });
 
   if (!response.ok) {
+    showLoginError(response.error);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
 
@@ -175,6 +184,11 @@ async function verifyLoginOtp() {
     body: JSON.stringify(dataObj),
     credentials: "include",
   });
+
+  if (!res.ok) {
+    showLoginError(res.error);
+    throw new Error(`HTTP error! Status: ${res.status}`);
+  }
 
   if (!res.ok) return;
   console.log(res.json());
@@ -200,6 +214,11 @@ function backToLoginStep1() {
    Signup Flow
 =========================== */
 
+function showSignipError(error) {
+  let errorDiv = $("signupErrorMessage");
+  errorDiv.innerText = error;
+}
+
 function handleSignupSubmit(e) {
   e.preventDefault();
 
@@ -217,7 +236,10 @@ function handleSignupSubmit(e) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: email }),
-  }).catch((err) => console.error("OTP send failed:", err));
+  })
+    .then((response) => response.json())
+    .then((data) => showSignupError(data.error || ""))
+    .catch((err) => console.error("OTP send failed:", err));
 
   console.log("Signup Step 1:", Object.fromEntries(data));
 
@@ -248,6 +270,7 @@ async function verifySignupOtp() {
   });
 
   if (!response.ok) {
+    showSignupError(response.error);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
 
@@ -269,6 +292,11 @@ async function verifySignupOtp() {
     body: JSON.stringify(dataObj),
     credentials: "include",
   });
+
+  if (!res.ok) {
+    showSignupError(res.error);
+    throw new Error(`HTTP error! Status: ${res.status}`);
+  }
 
   $("signupStep2")?.classList.add("hidden");
   $("successMessage")?.classList.remove("hidden");

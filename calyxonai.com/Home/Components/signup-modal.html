@@ -71,6 +71,18 @@
           </p>
         </div>
 
+        <!-- Error Message (hidden by default) -->
+        <div
+          id="signupErrorMessage"
+          class="hidden mb-6 p-4 rounded-lg"
+          style="
+            background: color-mix(in srgb, var(--sun-glow) 10%, transparent);
+            border: 1px solid red;
+          "
+        >
+          <p class="text-sm font-semibold" style="color: red"></p>
+        </div>
+
         <!-- Signup Form -->
         <form id="signupForm" onsubmit="handleSignupSubmit(event)">
           <!-- Step 1: Details Form -->
