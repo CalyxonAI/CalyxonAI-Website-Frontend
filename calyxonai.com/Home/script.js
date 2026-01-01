@@ -215,7 +215,7 @@ function backToLoginStep1() {
 function showSignupError(error) {
   let errorDiv = $("signupErrorMessage");
   errorDiv.classList.remove("hidden");
-  errorDiv.innerText = error;
+  errorDiv.children[0].innerText = error;
 }
 
 function handleSignupSubmit(e) {
@@ -237,7 +237,9 @@ function handleSignupSubmit(e) {
     body: JSON.stringify({ email: email }),
   })
     .then((response) => response.json())
-    .then((data) => showSignupError(data.body.error || ""))
+    .then((data) => {
+      if (!data.ok) showSignupError(data.body.error || "");
+    })
     .catch((err) => console.error("OTP send failed:", err));
 
   console.log("Signup Step 1:", Object.fromEntries(data));
