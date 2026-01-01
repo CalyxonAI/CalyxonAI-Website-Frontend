@@ -457,8 +457,8 @@ function getOpportunityFromBackend() {
   fetch(getAvailOpporEndpoint)
     .then((r) => r.json())
     .then((data) => {
-      if (!Array.isArray(data?.opportunities)) return;
-      loadedOpportunities = data.opportunities;
+      if (!Array.isArray(data?.body?.opportunities)) return;
+      loadedOpportunities = data.body.opportunities;
       initOpportunities();
     })
     .catch(console.error);
