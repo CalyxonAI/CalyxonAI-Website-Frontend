@@ -137,7 +137,11 @@ function handleLoginSubmit(e) {
     body: JSON.stringify({ email: email }),
   })
     .then((response) => response.json())
-    .then((data) => showLoginError(data.body.error || ""))
+    .then((data) => {
+      if (!data.ok) {
+        showLoginError(data.body.error || "");
+      }
+    })
     .catch((err) => console.error("OTP send failed:", err));
 
   $("loginStep1").classList.add("hidden");
@@ -168,8 +172,9 @@ async function verifyLoginOtp() {
   });
 
   if (!response.ok) {
-    showLoginError(response.body.error);
-    throw new Error(`HTTP error! Status: ${response.status}`);
+    const res = await response.json();
+    showLoginError(res.body.error);
+    throw new Error(`HTTP error! Status: ${res.status}`);
   }
 
   const responseData = await response.json();
@@ -187,8 +192,9 @@ async function verifyLoginOtp() {
   });
 
   if (!res.ok) {
-    showLoginError(res.body.error);
-    throw new Error(`HTTP error! Status: ${res.status}`);
+    const response = await res.json();
+    showLoginError(response.body.error);
+    throw new Error(`HTTP error! Status: ${response.status}`);
   }
 
   $("loginSuccessMessage")?.classList.remove("hidden");
@@ -238,7 +244,9 @@ function handleSignupSubmit(e) {
   })
     .then((response) => response.json())
     .then((data) => {
-      if (!data.ok) showSignupError(data.body.error || "");
+      if (!data.ok) {
+        showSignupError(data.body.error || "");
+      }
     })
     .catch((err) => console.error("OTP send failed:", err));
 
@@ -271,8 +279,9 @@ async function verifySignupOtp() {
   });
 
   if (!response.ok) {
-    showSignupError(response.body.error);
-    throw new Error(`HTTP error! Status: ${response.status}`);
+    const res = await response.json();
+    showSignupError(res.body.error);
+    throw new Error(`HTTP error! Status: ${res.status}`);
   }
 
   const responseData = await response.json();
@@ -295,8 +304,9 @@ async function verifySignupOtp() {
   });
 
   if (!res.ok) {
-    showSignupError(res.body.error);
-    throw new Error(`HTTP error! Status: ${res.status}`);
+    const response = await res.json();
+    showSignupError(response.body.error);
+    throw new Error(`HTTP error! Status: ${response.status}`);
   }
 
   $("signupStep2")?.classList.add("hidden");
