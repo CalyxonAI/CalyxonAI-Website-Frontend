@@ -948,18 +948,16 @@
           }
           const { email, name, company, website, opportunities } = data.body;
 
-          document.getElementById("settingsFirstName").value =
-            name.split(" ")[0] || "";
-          document.getElementById("settingsLastName").value =
-            name.split(" ")[1] || "";
+          try {
+            document.getElementById("settingsFirstName").value =
+              name.split(" ")[0] || "";
+            document.getElementById("settingsLastName").value =
+              name.split(" ")[1] || "";
+          } catch (e) {}
           document.getElementById("settingsEmail").value = email || "";
           document.getElementById("settingsCompany").value = company || "";
           document.getElementById("settingsWebsite").value = website || "";
 
-          console.log(
-            Array.from(document.getElementById("availOpportunities").children),
-            opportunities.split(",")
-          );
           Array.from(
             document.getElementById("availOpportunities").children
           ).forEach((child) => {
