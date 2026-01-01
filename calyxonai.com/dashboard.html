@@ -813,6 +813,9 @@
       // Handle settings form submit
       async function handleSettingsSubmit(event) {
         event.preventDefault();
+        // Hide Error message
+        const errorMsg = document.getElementById("settingsErrorMessage");
+        errorMsg.classList.add("hidden");
 
         const formData = new FormData(event.target);
         const categories = formData.getAll("categories").join(",");
@@ -822,7 +825,7 @@
           email: formData.get("email"),
           company: formData.get("company"),
           website: formData.get("website"),
-          categories: categories,
+          opportunities: categories,
         };
 
         const res = await fetch("/api/private/user/editUser", {
