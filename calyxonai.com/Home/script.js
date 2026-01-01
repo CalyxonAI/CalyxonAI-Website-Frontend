@@ -214,6 +214,7 @@ function backToLoginStep1() {
 
 function showSignupError(error) {
   let errorDiv = $("signupErrorMessage");
+  errorDiv.classList.remove("hidden");
   errorDiv.innerText = error;
 }
 
