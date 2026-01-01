@@ -871,6 +871,7 @@
         fetch("/api/private/getAvailiableOpportunities")
           .then((r) => r.json())
           .then((data) => {
+            console.log(data);
             if (!Array.isArray(data?.opportunities)) return;
             loadedOpportunities = data.opportunities;
             initOpportunities();

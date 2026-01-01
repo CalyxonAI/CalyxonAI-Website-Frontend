@@ -318,7 +318,7 @@ async function verifySignupOtp() {
   data.set("name", `${firstName} ${lastName}`.trim());
 
   let dataObj = Object.fromEntries(data);
-  dataObj.opportunities = data.getAll("opportunities");
+  dataObj.opportunities = data.getAll("opportunities").join(",");
   const res = await fetch(signupEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
