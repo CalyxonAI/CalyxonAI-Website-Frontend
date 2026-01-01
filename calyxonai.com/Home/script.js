@@ -119,6 +119,7 @@ function resetLogin() {
 
 function showLoginError(error) {
   let errorDiv = $("loginErrorMessage");
+  errorDiv.classList.remove("hidden");
   errorDiv.innerText = error;
 }
 
@@ -136,7 +137,7 @@ function handleLoginSubmit(e) {
     body: JSON.stringify({ email: email }),
   })
     .then((response) => response.json())
-    .then((data) => showLoginError(data.error || ""))
+    .then((data) => showLoginError(data.body.error || ""))
     .catch((err) => console.error("OTP send failed:", err));
 
   $("loginStep1").classList.add("hidden");
@@ -167,7 +168,7 @@ async function verifyLoginOtp() {
   });
 
   if (!response.ok) {
-    showLoginError(response.error);
+    showLoginError(response.body.error);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
 
@@ -186,12 +187,9 @@ async function verifyLoginOtp() {
   });
 
   if (!res.ok) {
-    showLoginError(res.error);
+    showLoginError(res.body.error);
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
-
-  if (!res.ok) return;
-  console.log(res.json());
 
   $("loginSuccessMessage")?.classList.remove("hidden");
   localStorage.setItem("isLoggedIn", "true");
@@ -238,7 +236,7 @@ function handleSignupSubmit(e) {
     body: JSON.stringify({ email: email }),
   })
     .then((response) => response.json())
-    .then((data) => showSignupError(data.error || ""))
+    .then((data) => showSignupError(data.body.error || ""))
     .catch((err) => console.error("OTP send failed:", err));
 
   console.log("Signup Step 1:", Object.fromEntries(data));
@@ -270,7 +268,7 @@ async function verifySignupOtp() {
   });
 
   if (!response.ok) {
-    showSignupError(response.error);
+    showSignupError(response.body.error);
     throw new Error(`HTTP error! Status: ${response.status}`);
   }
 
@@ -294,7 +292,7 @@ async function verifySignupOtp() {
   });
 
   if (!res.ok) {
-    showSignupError(res.error);
+    showSignupError(res.body.error);
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
 
