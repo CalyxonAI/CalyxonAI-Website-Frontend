@@ -135,8 +135,6 @@ function handleLoginSubmit(e) {
   const email = $("loginEmail")?.value;
   if (!email) return;
 
-  console.log("Login Step 1:", { email });
-
   fetch(sendOTPEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -172,8 +170,6 @@ async function verifyLoginOtp() {
     return;
   }
 
-  console.log("Login Step 2:", { email, otp });
-
   const response = await fetch(verifyOTPEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -189,7 +185,6 @@ async function verifyLoginOtp() {
   resetLoginError();
 
   const responseData = await response.json();
-  console.log("Success:", responseData);
 
   const form = $("loginForm");
 
@@ -270,8 +265,6 @@ function handleSignupSubmit(e) {
       throw new Error(`HTTP error! Status: ${response.status}`);
     });
 
-  console.log("Signup Step 1:", Object.fromEntries(data));
-
   $("signupStep1").classList.add("hidden");
   $("signupStep2").classList.remove("hidden");
 
@@ -290,8 +283,6 @@ async function verifySignupOtp() {
     return;
   }
 
-  console.log("Signup Step 2:", { email, otp });
-
   const response = await fetch(verifyOTPEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -307,7 +298,6 @@ async function verifySignupOtp() {
   resetSignupError();
 
   const responseData = await response.json();
-  console.log("Success:", responseData);
 
   const form = $("signupForm");
   const data = new FormData(form);

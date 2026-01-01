@@ -837,7 +837,7 @@
         await fetch("/api/private/user/logout");
 
         // Redirect to homepage
-        window.location.href = "calyxonai.com";
+        window.location.href = "https://calyxonai.com";
       }
 
       // Close modal on Escape key
@@ -851,7 +851,7 @@
       document.addEventListener("DOMContentLoaded", function () {
         const isLoggedIn = localStorage.getItem("isLoggedIn");
         if (!isLoggedIn) {
-          window.location.href = "calyxonai.com";
+          window.location.href = "https://calyxonai.com";
         }
 
         // Add event listeners for settings form validation
@@ -871,7 +871,6 @@
         fetch("/api/private/getAvailiableOpportunities")
           .then((r) => r.json())
           .then((data) => {
-            console.log(data);
             if (!Array.isArray(data?.body?.opportunities)) return;
             loadedOpportunities = data.body.opportunities;
             initOpportunities();
@@ -911,10 +910,9 @@
           if (!data.success) {
             if (data?.body?.errorCode) {
               alert("You are not Logged In. Please login first");
-              window.location.href = "calyxonai.com";
+              window.location.href = "https://calyxonai.com";
             }
           }
-          console.log(data);
           const { email, name, company, website, opportunities } = data.body;
 
           // document.getElementById("settingsFirstName").value =
