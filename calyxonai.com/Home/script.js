@@ -1,281 +1,256 @@
+// Constants
 const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
 const sendOTPEndpoint = "[[sendOTPEndpoint]]";
 const verifyOTPEndpoint = "[[verifyOTPEndpoint]]";
 const loginEndpoint = "[[loginEndpoint]]";
 const signupEndpoint = "[[signupEndpoint]]";
 
-/* ===========================
-   Utilities
-=========================== */
-
+// Utilities
 const $ = (id) => document.getElementById(id);
 
-function safeFocus(el, delay = 100) {
+const showElement = (element) => element && element.classList.remove("hidden");
+const hideElement = (element) => element && element.classList.add("hidden");
+const setElementText = (element, text) => {
+  if (element) element.textContent = text;
+};
+
+const safeFocus = (el, delay = 100) => {
   if (!el) return;
   setTimeout(() => el.focus(), delay);
-}
+};
 
-function enableNumericOnly(input) {
+const enableNumericOnly = (input) => {
   if (!input || input.dataset.numericBound) return;
   input.dataset.numericBound = "true";
   input.addEventListener("input", () => {
     input.value = input.value.replace(/\D/g, "").slice(0, 6);
   });
-}
+};
 
-function toggleRequired(input, state) {
+const toggleRequired = (input, state) => {
   if (input) input.required = state;
-}
+};
 
-function toggleMobileMenu() {
-  const mobileMenu = document.getElementById("mobileMenu");
-  mobileMenu.classList.toggle("hidden");
-}
+const toggleMobileMenu = () => {
+  const mobileMenu = $("mobileMenu");
+  if (mobileMenu) mobileMenu.classList.toggle("hidden");
+};
 
-/* ===========================
-   Modal Handling
-=========================== */
+// API Helper
+const apiRequest = async (endpoint, options = {}) => {
+  try {
+    const response = await fetch(endpoint, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+    const data = await response.json();
+    if (!response.ok)
+      throw new Error(data.body?.error || `HTTP ${response.status}`);
+    if (!data.success) throw new Error(data.body?.error || "Request failed");
+    return data;
+  } catch (error) {
+    console.error(`API Error (${endpoint}):`, error);
+    throw error;
+  }
+};
 
-function openModalBase(modalId, focusId) {
+// Modal Handling
+const openModalBase = (modalId, focusId) => {
   const modal = $(modalId);
   if (!modal) return;
-
-  modal.classList.remove("hidden");
+  showElement(modal);
   document.body.style.overflow = "hidden";
   if (focusId) safeFocus($(focusId));
   trapFocus(modal);
-}
+};
 
-function closeModalBase(modalId) {
+const closeModalBase = (modalId) => {
   const modal = $(modalId);
   if (!modal) return;
-
-  modal.classList.add("hidden");
+  hideElement(modal);
   document.body.style.overflow = "auto";
-}
+};
 
-/* Signup modal */
-function openModal() {
-  openModalBase("signupModal", "firstName");
-}
-
-function closeModal() {
+const openModal = () => openModalBase("signupModal", "firstName");
+const closeModal = () => {
   closeModalBase("signupModal");
+  resetSignupError();
   resetSignup();
-}
+};
 
-/* Login modal */
-function openLoginModal() {
-  openModalBase("loginModal", "loginEmail");
-}
-
-function closeLoginModal() {
+const openLoginModal = () => openModalBase("loginModal", "loginEmail");
+const closeLoginModal = () => {
   closeModalBase("loginModal");
+  resetLoginError();
   resetLogin();
-}
+};
 
-/* Terms modal */
-function openTermsModal() {
-  openModalBase("termsModal");
-}
+const openTermsModal = () => openModalBase("termsModal");
+const closeTermsModal = () => closeModalBase("termsModal");
 
-function closeTermsModal() {
-  closeModalBase("termsModal");
-}
-
-/* ===========================
-   Reset helpers
-=========================== */
-
-function resetSignup() {
+// Reset Helpers
+const resetSignup = () => {
   $("signupForm")?.reset();
-  $("successMessage")?.classList.add("hidden");
-  $("signupStep2")?.classList.add("hidden");
-  $("signupStep1")?.classList.remove("hidden");
-
+  hideElement($("successMessage"));
+  hideElement($("signupStep2"));
+  showElement($("signupStep1"));
   const otp = $("signupOtp");
   if (otp) {
     otp.value = "";
     toggleRequired(otp, false);
   }
-}
+};
 
-function resetLogin() {
+const resetLogin = () => {
   $("loginForm")?.reset();
-  $("loginSuccessMessage")?.classList.add("hidden");
-  $("loginStep2")?.classList.add("hidden");
-  $("loginStep1")?.classList.remove("hidden");
-
+  hideElement($("loginSuccessMessage"));
+  hideElement($("loginStep2"));
+  showElement($("loginStep1"));
   const otp = $("loginOtp");
   if (otp) {
     otp.value = "";
     toggleRequired(otp, false);
   }
-}
+};
 
-/* ===========================
-   Login Flow
-=========================== */
+// Error Handling
+const showLoginError = (error) => {
+  const errorDiv = $("loginErrorMessage");
+  if (errorDiv) {
+    showElement(errorDiv);
+    setElementText(errorDiv.children[0], error);
+  }
+};
 
-function showLoginError(error) {
-  let errorDiv = $("loginErrorMessage");
-  errorDiv.classList.remove("hidden");
-  errorDiv.children[0].innerText = error;
-}
+const resetLoginError = () => {
+  const errorDiv = $("loginErrorMessage");
+  if (errorDiv) {
+    hideElement(errorDiv);
+    setElementText(errorDiv.children[0], "");
+  }
+};
 
-function resetLoginError() {
-  let errorDiv = $("loginErrorMessage");
-  errorDiv.classList.add("hidden");
-  errorDiv.children[0].innerText = "";
-}
+const showSignupError = (error) => {
+  const errorDiv = $("signupErrorMessage");
+  if (errorDiv) {
+    showElement(errorDiv);
+    setElementText(errorDiv.children[0], error);
+  }
+};
 
-function handleLoginSubmit(e) {
+const resetSignupError = () => {
+  const errorDiv = $("signupErrorMessage");
+  if (errorDiv) {
+    hideElement(errorDiv);
+    setElementText(errorDiv.children[0], "");
+  }
+};
+
+// Login Flow
+const handleLoginSubmit = async (e) => {
   e.preventDefault();
-
   const email = $("loginEmail")?.value;
   if (!email) return;
 
-  fetch(sendOTPEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email }),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      if (!data.success) {
-        showLoginError(data.body.error || "");
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-    })
-    .catch((err) => {
-      throw new Error(`HTTP error! Status: ${response.status}`);
+  try {
+    await apiRequest(sendOTPEndpoint, {
+      method: "POST",
+      body: JSON.stringify({ email }),
     });
+  } catch (error) {
+    showLoginError(`ERROR: ${error.message}`);
+    return;
+  }
 
-  $("loginStep1").classList.add("hidden");
-  $("loginStep2").classList.remove("hidden");
-
+  hideElement($("loginStep1"));
+  showElement($("loginStep2"));
   const otp = $("loginOtp");
   resetLoginError();
   toggleRequired(otp, true);
   enableNumericOnly(otp);
   safeFocus(otp);
-}
+};
 
-async function verifyLoginOtp() {
+const verifyLoginOtp = async () => {
   const otp = $("loginOtp")?.value;
   const email = $("loginEmail")?.value;
-
   if (!/^\d{6}$/.test(otp)) {
     alert("Enter a valid 6-digit code.");
     return;
   }
 
-  const response = await fetch(verifyOTPEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email, otp: otp }),
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    const res = await response.json();
-    showLoginError(`${res.body.errorCode} ${res.body.error}`);
-    throw new Error(`HTTP error! Status: ${res.status}`);
+  try {
+    await apiRequest(verifyOTPEndpoint, {
+      method: "POST",
+      body: JSON.stringify({ email, otp }),
+      credentials: "include",
+    });
+  } catch (error) {
+    showLoginError(`ERROR: ${error.message}`);
+    return;
   }
   resetLoginError();
 
-  const responseData = await response.json();
-
-  const form = $("loginForm");
-
-  let dataObj = Object.fromEntries(new FormData(form));
-  const res = await fetch(loginEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(dataObj),
-    credentials: "include",
-  });
-
-  if (!res.ok) {
-    const response = await res.json();
-    showLoginError(`${response.body.errorCode} ${response.body.error}`);
-    throw new Error(`HTTP error! Status: ${response.status}`);
+  try {
+    const form = $("loginForm");
+    const dataObj = Object.fromEntries(new FormData(form));
+    await apiRequest(loginEndpoint, {
+      method: "POST",
+      body: JSON.stringify(dataObj),
+      credentials: "include",
+    });
+  } catch (error) {
+    showLoginError(error.message);
+    return;
   }
   resetLoginError();
 
-  $("loginSuccessMessage")?.classList.remove("hidden");
+  showElement($("loginSuccessMessage"));
   localStorage.setItem("isLoggedIn", "true");
-
   setTimeout(
-    () =>
-      (window.location.href = document.location.href =
-        "https://calyxonai.com/dashboard"),
+    () => (window.location.href = "https://calyxonai.com/dashboard"),
     1000
   );
-}
+};
 
-function backToLoginStep1() {
-  $("loginStep2")?.classList.add("hidden");
-  $("loginStep1")?.classList.remove("hidden");
+const backToLoginStep1 = () => {
+  hideElement($("loginStep2"));
+  showElement($("loginStep1"));
   toggleRequired($("loginOtp"), false);
-}
+};
 
-/* ===========================
-   Signup Flow
-=========================== */
-
-function showSignupError(error) {
-  let errorDiv = $("signupErrorMessage");
-  errorDiv.classList.remove("hidden");
-  errorDiv.children[0].innerText = error;
-}
-
-function resetSignupError() {
-  let errorDiv = $("signupErrorMessage");
-  errorDiv.classList.add("hidden");
-  errorDiv.children[0].innerText = "";
-}
-
-function handleSignupSubmit(e) {
+// Signup Flow
+const handleSignupSubmit = async (e) => {
   e.preventDefault();
-
   const form = $("signupForm");
   const email = $("email")?.value;
   const data = new FormData(form);
   const opportunities = data.getAll("opportunities");
-
   if (!opportunities.length) {
     alert("Select at least one Opportunity.");
     return;
   }
 
-  fetch(sendOTPEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email }),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      if (!data.success) {
-        showSignupError(`${data.body.errorCode} ${data.body.error}`);
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-    })
-    .catch((err) => {
-      throw new Error(`HTTP error! Status: ${response.status}`);
+  try {
+    await apiRequest(sendOTPEndpoint, {
+      method: "POST",
+      body: JSON.stringify({ email }),
     });
+  } catch (error) {
+    showSignupError(error.message);
+    return;
+  }
 
-  $("signupStep1").classList.add("hidden");
-  $("signupStep2").classList.remove("hidden");
-
+  hideElement($("signupStep1"));
+  showElement($("signupStep2"));
   const otp = $("signupOtp");
   resetSignupError();
   toggleRequired(otp, true);
   enableNumericOnly(otp);
   safeFocus(otp);
-}
+};
 
-async function verifySignupOtp() {
+const verifySignupOtp = async () => {
   const email = $("email")?.value;
   const otp = $("signupOtp")?.value;
   if (!/^\d{6}$/.test(otp)) {
@@ -283,128 +258,86 @@ async function verifySignupOtp() {
     return;
   }
 
-  const response = await fetch(verifyOTPEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email, otp: otp }),
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    const res = await response.json();
-    showSignupError(`${res.body.errorCode} ${res.body.error}`);
-    throw new Error(`HTTP error! Status: ${res.status}`);
+  try {
+    await apiRequest(verifyOTPEndpoint, {
+      method: "POST",
+      body: JSON.stringify({ email, otp }),
+      credentials: "include",
+    });
+  } catch (error) {
+    showSignupError(`ERROR: ${error.message}`);
+    return;
   }
   resetSignupError();
 
-  const responseData = await response.json();
-
-  const form = $("signupForm");
-  const data = new FormData(form);
-
-  const firstName = data.get("firstName") || "";
-  const lastName = data.get("lastName") || "";
-
-  data.set("name", `${firstName} ${lastName}`.trim());
-
-  let dataObj = Object.fromEntries(data);
-  dataObj.opportunities = data.getAll("opportunities").join(",");
-  const res = await fetch(signupEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(dataObj),
-    credentials: "include",
-  });
-
-  if (!res.ok) {
-    const response = await res.json();
-    showSignupError(`${response.body.errorCode} ${response.body.error}`);
-    throw new Error(`HTTP error! Status: ${response.status}`);
+  try {
+    const form = $("signupForm");
+    const data = new FormData(form);
+    const firstName = data.get("firstName") || "";
+    const lastName = data.get("lastName") || "";
+    data.set("name", `${firstName} ${lastName}`.trim());
+    const dataObj = Object.fromEntries(data);
+    dataObj.opportunities = data.getAll("opportunities").join(",");
+    await apiRequest(signupEndpoint, {
+      method: "POST",
+      body: JSON.stringify(dataObj),
+      credentials: "include",
+    });
+  } catch (error) {
+    showSignupError(error.message);
+    return;
   }
   resetSignupError();
 
-  $("signupStep2")?.classList.add("hidden");
-  $("successMessage")?.classList.remove("hidden");
-
+  hideElement($("signupStep2"));
+  showElement($("successMessage"));
   setTimeout(
-    () =>
-      (window.location.href = document.location.href =
-        "https://calyxonai.com/dashboard"),
+    () => (window.location.href = "https://calyxonai.com/dashboard"),
     1000
   );
-}
+};
 
-function backToSignupStep1() {
-  $("signupStep2")?.classList.add("hidden");
-  $("signupStep1")?.classList.remove("hidden");
+const backToSignupStep1 = () => {
+  hideElement($("signupStep2"));
+  showElement($("signupStep1"));
   toggleRequired($("signupOtp"), false);
-}
+};
 
-// Form validation to enable/disable submit button
-function validateSignupForm() {
-  const form = document.getElementById("signupForm");
-  const submitButton = document.getElementById("submitButton");
+// Form Validation
+const validateSignupForm = () => {
+  const form = $("signupForm");
+  const submitButton = $("submitButton");
   if (!form || !submitButton) return;
   const firstNameInput = form.querySelector('input[name="firstName"]');
   const lastNameInput = form.querySelector('input[name="lastName"]');
   const emailInput = form.querySelector('input[name="email"]');
   const companyInput = form.querySelector('input[name="company"]');
   const websiteInput = form.querySelector('input[name="website"]');
-  const termsCheckbox = document.getElementById("termsAcceptance");
+  const termsCheckbox = $("termsAcceptance");
   const opportunityCheckboxes = form.querySelectorAll(
     'input[name="opportunities"]'
   );
   const isFormValid =
-    firstNameInput &&
-    firstNameInput.value.trim() !== "" &&
-    lastNameInput &&
-    lastNameInput.value.trim() !== "" &&
-    emailInput &&
-    emailInput.value.trim() !== "" &&
-    companyInput &&
-    companyInput.value.trim() !== "" &&
-    websiteInput &&
-    websiteInput.value.trim() !== "" &&
-    termsCheckbox &&
-    termsCheckbox.checked &&
-    Array.from(opportunityCheckboxes).some((checkbox) => checkbox.checked);
+    firstNameInput?.value.trim() &&
+    lastNameInput?.value.trim() &&
+    emailInput?.value.trim() &&
+    companyInput?.value.trim() &&
+    websiteInput?.value.trim() &&
+    termsCheckbox?.checked &&
+    Array.from(opportunityCheckboxes).some((cb) => cb.checked);
   submitButton.disabled = !isFormValid;
-}
+};
 
-// Initialize form validation when DOM is loaded
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("signupForm");
-  if (form) {
-    const inputs = form.querySelectorAll(
-      'input[type="text"], input[type="email"], input[type="url"]'
-    );
-    inputs.forEach((input) => {
-      input.addEventListener("input", validateSignupForm);
-    });
-    const checkboxes = form.querySelectorAll('input[type="checkbox"]');
-    checkboxes.forEach((checkbox) => {
-      checkbox.addEventListener("change", validateSignupForm);
-    });
-    validateSignupForm();
-  }
-});
-
-/* ===========================
-   Accessibility
-=========================== */
-
-function trapFocus(container) {
+// Accessibility
+const trapFocus = (container) => {
   const focusable = container.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
   );
   if (!focusable.length) return;
-
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-
   container.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
-
     if (e.shiftKey && document.activeElement === first) {
       last.focus();
       e.preventDefault();
@@ -413,61 +346,80 @@ function trapFocus(container) {
       e.preventDefault();
     }
   });
-}
+};
 
-/* ===========================
-   ESC handling
-=========================== */
-
+// Event Listeners
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  if (!$("signupModal")?.classList.contains("hidden")) closeModal();
-  else if (!$("termsModal")?.classList.contains("hidden")) closeTermsModal();
-  else if (!$("loginModal")?.classList.contains("hidden")) closeLoginModal();
+  const signupModal = $("signupModal");
+  const termsModal = $("termsModal");
+  const loginModal = $("loginModal");
+  if (signupModal && !signupModal.classList.contains("hidden")) closeModal();
+  else if (termsModal && !termsModal.classList.contains("hidden"))
+    closeTermsModal();
+  else if (loginModal && !loginModal.classList.contains("hidden"))
+    closeLoginModal();
 });
 
-/* ===========================
-   Opportunities
-=========================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const form = $("signupForm");
+  if (form) {
+    const inputs = form.querySelectorAll(
+      'input[type="text"], input[type="email"], input[type="url"]'
+    );
+    inputs.forEach((input) =>
+      input.addEventListener("input", validateSignupForm)
+    );
+    const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach((checkbox) =>
+      checkbox.addEventListener("change", validateSignupForm)
+    );
+    validateSignupForm();
+  }
+  getOpportunityFromBackend();
+});
 
-function selectAllOpportunities() {
-  const checkboxes = document.querySelectorAll('input[name="categories"]');
-  checkboxes.forEach((checkbox) => (checkbox.checked = true));
+// Opportunities
+const selectAllOpportunities = () => {
+  document
+    .querySelectorAll('input[name="categories"]')
+    .forEach((cb) => (cb.checked = true));
   validateSignupForm();
-}
-function clearAllOpportunities() {
-  const checkboxes = document.querySelectorAll('input[name="categories"]');
-  checkboxes.forEach((checkbox) => (checkbox.checked = false));
+};
+
+const clearAllOpportunities = () => {
+  document
+    .querySelectorAll('input[name="categories"]')
+    .forEach((cb) => (cb.checked = false));
   validateSignupForm();
-}
+};
 
 let loadedOpportunities = [];
 
-function getOpportunityFromBackend() {
-  fetch(getAvailOpporEndpoint)
-    .then((r) => r.json())
-    .then((data) => {
-      if (!Array.isArray(data?.body?.opportunities)) return;
+const getOpportunityFromBackend = async () => {
+  try {
+    const data = await apiRequest(getAvailOpporEndpoint);
+    if (Array.isArray(data?.body?.opportunities)) {
       loadedOpportunities = data.body.opportunities;
       initOpportunities();
-    })
-    .catch(console.error);
-}
+    }
+  } catch (error) {
+    console.error("Failed to load opportunities:", error);
+    // Optionally alert user, but since no UI, just log
+  }
+};
 
-function initOpportunities() {
+const initOpportunities = () => {
   const grid = $("availOpportunities");
   if (!grid) return;
-
   grid.innerHTML = "";
   loadedOpportunities.forEach(({ opportunity_name, opportunity_id }) => {
-    grid.insertAdjacentHTML(
-      "beforeend",
-      `<label class="flex gap-3 cursor-pointer group">
-        <input type="checkbox" name="opportunities" value="${opportunity_id}" class="custom-checkbox w-5 h-5" />
-        <span class="text-sm group-hover:text-purple-400">${opportunity_name}</span>
-      </label>`
-    );
+    const label = document.createElement("label");
+    label.className = "flex gap-3 cursor-pointer group";
+    label.innerHTML = `
+      <input type="checkbox" name="opportunities" value="${opportunity_id}" class="custom-checkbox w-5 h-5" />
+      <span class="text-sm group-hover:text-purple-400">${opportunity_name}</span>
+    `;
+    grid.appendChild(label);
   });
-}
-
-getOpportunityFromBackend();
+};
