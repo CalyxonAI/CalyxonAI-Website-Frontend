@@ -595,7 +595,7 @@
             ...options,
           });
           const data = await response.json();
-          if (!response.ok)
+          if (!response.ok) {
             setElementText(
               document
                 .getElementById("settingsErrorMessage")
@@ -603,7 +603,8 @@
               `ERROR: ${data.body.errorCode} ${data.body.error}` ||
                 `HTTP ${response.status}`
             );
-          throw new Error(data.message || `HTTP ${response.status}`);
+            throw new Error(data.message || `HTTP ${response.status}`);
+          }
           return data;
         } catch (error) {
           console.error(`API Error (${endpoint}):`, error);
