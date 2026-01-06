@@ -382,14 +382,14 @@ document.addEventListener("DOMContentLoaded", () => {
 // Opportunities
 const selectAllOpportunities = () => {
   document
-    .querySelectorAll('input[name="categories"]')
+    .querySelectorAll('input[name="opportunities"]')
     .forEach((cb) => (cb.checked = true));
   validateSignupForm();
 };
 
 const clearAllOpportunities = () => {
   document
-    .querySelectorAll('input[name="categories"]')
+    .querySelectorAll('input[name="opportunities"]')
     .forEach((cb) => (cb.checked = false));
   validateSignupForm();
 };
