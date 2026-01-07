@@ -107,7 +107,7 @@ const apiRequest = async (endpoint, options = {}) => {
         `ERROR: ${data.body.errorCode} ${data.body.error}` ||
           `HTTP ${response.status}`
       );
-      throw new Error(data.message || `HTTP ${response.status}`);
+      console.log(data.body.error || `HTTP ${response.status}`);
     }
     return data;
   } catch (error) {
