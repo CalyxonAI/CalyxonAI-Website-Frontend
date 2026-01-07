@@ -252,18 +252,18 @@ function notAuthenticated() {
   const authButtonsMobile = document.getElementById("authButtonsMobile");
 
   if (authButtons) {
-    const notAuthenticated = authButtons.getElementById("notAuthenticated");
-    const Authenticated = authButtons.getElementById("Authenticated");
+    const notAuthenticated = authButtons.querySelector("#notAuthenticated");
+    const Authenticated = authButtons.querySelector("#Authenticated");
 
     notAuthenticated.classList.remove("hidden");
     Authenticated.classlist.add("hidden");
   }
   if (authButtonsMobile) {
-    const notAuthenticated = authButtonsMobile.getElementById(
-      "notAuthenticatedMobile"
+    const notAuthenticated = authButtonsMobile.querySelector(
+      "#notAuthenticatedMobile"
     );
-    const Authenticated = authButtonsMobile.getElementById(
-      "AuthenticatedMobile"
+    const Authenticated = authButtonsMobile.querySelector(
+      "#AuthenticatedMobile"
     );
 
     notAuthenticated.classList.remove("hidden");
