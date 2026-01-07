@@ -242,9 +242,34 @@ const handleLogout = async () => {
   } catch (error) {
     console.error("Logout error:", error);
   } finally {
-    window.location.href = HOME_URL;
+    notAuthenticated();
+    // window.location.href = HOME_URL;
   }
 };
+
+function notAuthenticated() {
+  const authButtons = document.getElementById("authButtons");
+  const authButtonsMobile = document.getElementById("authButtonsMobile");
+
+  if (authButtons) {
+    const notAuthenticated = authButtons.getElementById("notAuthenticated");
+    const Authenticated = authButtons.getElementById("Authenticated");
+
+    notAuthenticated.classList.remove("hidden");
+    Authenticated.classlist.add("hidden");
+  }
+  if (authButtonsMobile) {
+    const notAuthenticated = authButtonsMobile.getElementById(
+      "notAuthenticatedMobile"
+    );
+    const Authenticated = authButtonsMobile.getElementById(
+      "AuthenticatedMobile"
+    );
+
+    notAuthenticated.classList.remove("hidden");
+    Authenticated.classlist.add("hidden");
+  }
+}
 
 // Opportunities Functions
 let loadedOpportunities = [];
@@ -508,23 +533,14 @@ const renderOpportunityDetails = (oppId) => {
 
 // Initialization
 document.addEventListener("DOMContentLoaded", async () => {
-  // Check login status
-  const isLoggedIn = localStorage.getItem("isLoggedIn");
-  if (!isLoggedIn) {
-    window.location.href = HOME_URL;
-    return;
-  }
-
-  // Load opportunities
-  await getOpportunityFromBackend();
-
   // Load user data
   try {
     const data = await apiRequest("/user/getUser");
     if (!data.success) {
       if (data?.body?.errorCode) {
-        alert("You are not logged in. Please login first.");
-        window.location.href = HOME_URL;
+        notAuthenticated();
+        // alert("You are not logged in. Please login first.");
+        // window.location.href = HOME_URL;
       }
       return;
     }
@@ -535,6 +551,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("settingsEmail").value = email || "";
     document.getElementById("settingsCompany").value = company || "";
     document.getElementById("settingsWebsite").value = website || "";
+
+    // Load opportunities
+    await getOpportunityFromBackend();
 
     if (opportunities) {
       const selectedIds = opportunities.split(",");

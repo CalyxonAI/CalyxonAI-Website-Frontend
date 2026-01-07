@@ -423,3 +423,18 @@ const initOpportunities = () => {
     grid.appendChild(label);
   });
 };
+
+// Handle direct authentication
+try {
+  const params = new URLSearchParams(window.location.search);
+  const isAuth = params.get("auth");
+
+  if (isAuth) {
+    const isLogin = params.get("isLogin");
+    if (isLogin) {
+      openLoginModal();
+    } else {
+      openModal();
+    }
+  }
+} catch (err) {}
