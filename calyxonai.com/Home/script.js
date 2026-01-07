@@ -45,8 +45,8 @@ const apiRequest = async (endpoint, options = {}) => {
     });
     const data = await response.json();
     if (!response.ok)
-      throw new Error(data.body?.error || `HTTP ${response.status}`);
-    if (!data.success) throw new Error(data.body?.error || "Request failed");
+      console.log(data.body?.error || `HTTP ${response.status}`);
+    if (!data.success) console.log(data.body?.error || "Request failed");
     return data;
   } catch (error) {
     console.error(`API Error (${endpoint}):`, error);
