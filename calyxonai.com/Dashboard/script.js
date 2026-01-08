@@ -256,7 +256,7 @@ function notAuthenticated() {
     const Authenticated = authButtons.querySelector("#Authenticated");
 
     notAuthenticated.classList.remove("hidden");
-    Authenticated.classlist.add("hidden");
+    Authenticated.classList.add("hidden");
   }
   if (authButtonsMobile) {
     const notAuthenticated = authButtonsMobile.querySelector(
@@ -267,7 +267,7 @@ function notAuthenticated() {
     );
 
     notAuthenticated.classList.remove("hidden");
-    Authenticated.classlist.add("hidden");
+    Authenticated.classList.add("hidden");
   }
 }
 
