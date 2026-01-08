@@ -263,7 +263,7 @@ function notAuthenticated() {
       "#notAuthenticatedMobile"
     );
     const Authenticated = authButtonsMobile.querySelector(
-      "#AuthenticatedMobile"
+      "#authenticatedMobile"
     );
 
     notAuthenticated.classList.remove("hidden");
