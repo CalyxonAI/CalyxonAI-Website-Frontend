@@ -251,12 +251,20 @@ function notAuthenticated() {
   const authButtons = document.getElementById("authButtons");
   const authButtonsMobile = document.getElementById("authButtonsMobile");
 
+  const headerOpp = document.getElementById("headerOpp");
+  const subheaderOpp = document.getElementById("subheaderOpp");
+  const statsOpp = document.getElementById("statsOpp");
+
+  headerOpp.innerText = "Not Accessible!";
+  subheaderOpp.innerText = "Log In to see your dashboard!";
+  hideElement(statsOpp);
+
   if (authButtons) {
     const notAuthenticated = authButtons.querySelector("#notAuthenticated");
     const Authenticated = authButtons.querySelector("#Authenticated");
 
-    notAuthenticated.classList.remove("hidden");
-    Authenticated.classList.add("hidden");
+    hideElement(Authenticated);
+    showElement(notAuthenticated);
   }
   if (authButtonsMobile) {
     const notAuthenticated = authButtonsMobile.querySelector(
@@ -266,8 +274,8 @@ function notAuthenticated() {
       "#authenticatedMobile"
     );
 
-    notAuthenticated.classList.remove("hidden");
-    Authenticated.classList.add("hidden");
+    hideElement(Authenticated);
+    showElement(notAuthenticated);
   }
 }
 

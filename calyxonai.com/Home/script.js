@@ -429,9 +429,9 @@ try {
   const params = new URLSearchParams(window.location.search);
   const isAuth = params.get("auth");
 
-  if (isAuth) {
+  if (isAuth == "true") {
     const isLogin = params.get("isLogin");
-    if (isLogin) {
+    if (isLogin == "true") {
       openLoginModal();
     } else {
       openModal();
