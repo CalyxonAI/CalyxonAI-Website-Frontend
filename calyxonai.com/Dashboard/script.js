@@ -83,8 +83,13 @@ const MOCK_OPPORTUNITIES = [
     tags: ["Market Expansion", "Institutional"],
   },
 ];
-const API_BASE = "/api/private";
-const HOME_URL = "https://calyxonai.com";
+
+const HOME_URL = "[[homeURL]]";
+
+const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
+const logoutEndpoint = "[[logoutEndpoint]]";
+const getUserEndpoint = "[[getUserEndpoint]]";
+const editUserEndpoint = "[[editUserEndpoint]]";
 
 // Utility Functions
 const showElement = (element) => element && element.classList.remove("hidden");
@@ -96,7 +101,7 @@ const setElementText = (element, text) => {
 // API Helpers
 const apiRequest = async (endpoint, options = {}) => {
   try {
-    const response = await fetch(`${API_BASE}${endpoint}`, {
+    const response = await fetch(`${endpoint}`, {
       credentials: "include",
       ...options,
     });
@@ -205,7 +210,7 @@ const handleSettingsSubmit = async (event) => {
       opportunities: categories,
     };
 
-    await apiRequest("/user/editUser", {
+    await apiRequest(editUserEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),
@@ -238,7 +243,7 @@ const clearAllCategories = () => {
 // Logout Function
 const handleLogout = async () => {
   try {
-    await apiRequest("/user/logout");
+    await apiRequest(logoutEndpoint);
   } catch (error) {
     console.error("Logout error:", error);
   } finally {
@@ -284,7 +289,7 @@ let loadedOpportunities = [];
 
 const getOpportunityFromBackend = async () => {
   try {
-    const data = await apiRequest("/getAvailiableOpportunities");
+    const data = await apiRequest(getAvailOpporEndpoint);
     if (Array.isArray(data?.body?.opportunities)) {
       loadedOpportunities = data.body.opportunities;
       initOpportunities();
@@ -543,7 +548,7 @@ const renderOpportunityDetails = (oppId) => {
 document.addEventListener("DOMContentLoaded", async () => {
   // Load user data
   try {
-    const data = await apiRequest("/user/getUser");
+    const data = await apiRequest(getUserEndpoint);
     if (!data.success) {
       if (data?.body?.errorCode) {
         notAuthenticated();

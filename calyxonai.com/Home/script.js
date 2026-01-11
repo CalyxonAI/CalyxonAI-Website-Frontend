@@ -4,6 +4,8 @@ const sendOTPEndpoint = "[[sendOTPEndpoint]]";
 const verifyOTPEndpoint = "[[verifyOTPEndpoint]]";
 const loginEndpoint = "[[loginEndpoint]]";
 const signupEndpoint = "[[signupEndpoint]]";
+const logoutEndpoint = "[[logoutEndpoint]]";
+const getUserEndpoint = "[[getUserEndpoint]]";
 
 // Utilities
 const $ = (id) => document.getElementById(id);
@@ -472,7 +474,7 @@ function notAuthenticated() {
 }
 
 try {
-  const data = await apiRequest("/user/getUser");
+  const data = await apiRequest(getUserEndpoint);
   if (!data.success) {
     if (data?.body?.errorCode) {
       notAuthenticated();
@@ -488,7 +490,7 @@ try {
 
 const handleLogout = async () => {
   try {
-    await apiRequest("/user/logout");
+    await apiRequest(logoutEndpoint);
   } catch (error) {
     console.error("Logout error:", error);
   } finally {
