@@ -473,19 +473,21 @@ function notAuthenticated() {
   }
 }
 
-try {
-  const data = await apiRequest(getUserEndpoint);
-  if (!data.success) {
-    if (data?.body?.errorCode) {
-      notAuthenticated();
+async function getUser() {
+  try {
+    const data = await apiRequest(getUserEndpoint);
+    if (!data.success) {
+      if (data?.body?.errorCode) {
+        notAuthenticated();
+      }
+      return;
     }
-    return;
+  } catch (error) {
+    notAuthenticated();
+    console.error("Failed to load user data:", error);
+    alert("Failed to load user data. Please try refreshing the page.");
+    window.location.reload();
   }
-} catch (error) {
-  notAuthenticated();
-  console.error("Failed to load user data:", error);
-  alert("Failed to load user data. Please try refreshing the page.");
-  window.location.reload();
 }
 
 const handleLogout = async () => {
@@ -498,3 +500,5 @@ const handleLogout = async () => {
     // window.location.href = HOME_URL;
   }
 };
+
+getUser();
