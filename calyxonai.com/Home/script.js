@@ -429,7 +429,7 @@ const initOpportunities = () => {
 // Handle direct authentication
 try {
   const params = new URLSearchParams(window.location.search);
-  const isAuth = params.get("auth");
+  const isAuth = params.get("isAuth");
 
   if (isAuth == "true") {
     const isLogin = params.get("isLogin");
