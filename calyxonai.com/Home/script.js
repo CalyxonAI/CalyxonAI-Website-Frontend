@@ -438,3 +438,61 @@ try {
     }
   }
 } catch (err) {}
+
+function notAuthenticated() {
+  const authButtons = document.getElementById("authButtons");
+  const authButtonsMobile = document.getElementById("authButtonsMobile");
+
+  const headerOpp = document.getElementById("headerOpp");
+  const subheaderOpp = document.getElementById("subheaderOpp");
+  const statsOpp = document.getElementById("statsOpp");
+
+  headerOpp.innerText = "Not Accessible!";
+  subheaderOpp.innerText = "Log In to see your dashboard!";
+  hideElement(statsOpp);
+
+  if (authButtons) {
+    const notAuthenticated = authButtons.querySelector("#notAuthenticated");
+    const Authenticated = authButtons.querySelector("#Authenticated");
+
+    hideElement(Authenticated);
+    showElement(notAuthenticated);
+  }
+  if (authButtonsMobile) {
+    const notAuthenticated = authButtonsMobile.querySelector(
+      "#notAuthenticatedMobile"
+    );
+    const Authenticated = authButtonsMobile.querySelector(
+      "#authenticatedMobile"
+    );
+
+    hideElement(Authenticated);
+    showElement(notAuthenticated);
+  }
+}
+
+try {
+  const data = await apiRequest("/user/getUser");
+  if (!data.success) {
+    if (data?.body?.errorCode) {
+      notAuthenticated();
+    }
+    return;
+  }
+} catch (error) {
+  notAuthenticated();
+  console.error("Failed to load user data:", error);
+  alert("Failed to load user data. Please try refreshing the page.");
+  window.location.reload();
+}
+
+const handleLogout = async () => {
+  try {
+    await apiRequest("/user/logout");
+  } catch (error) {
+    console.error("Logout error:", error);
+  } finally {
+    notAuthenticated();
+    // window.location.href = HOME_URL;
+  }
+};

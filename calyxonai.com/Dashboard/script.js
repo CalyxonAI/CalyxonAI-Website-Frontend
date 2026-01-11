@@ -570,8 +570,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
   } catch (error) {
+    notAuthenticated();
     console.error("Failed to load user data:", error);
     alert("Failed to load user data. Please try refreshing the page.");
+    window.location.reload();
   }
 
   // Attach form validation

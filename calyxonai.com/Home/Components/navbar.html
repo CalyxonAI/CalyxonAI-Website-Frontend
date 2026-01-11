@@ -50,18 +50,36 @@
           class="text-sm font-medium hover:text-purple-400 transition-colors"
           >Pricing</a
         >
-        <button
-          onclick="openLoginModal()"
-          class="text-sm font-medium hover:text-purple-400 transition-colors"
-        >
-          Log In
-        </button>
-        <button
-          onclick="openModal()"
-          class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
-        >
-          Sign Up
-        </button>
+        <div id="authButtons" class="flex items-center space-x-4">
+          <div id="notAuthenticated" class="hidden">
+            <button
+              onclick="window.location.href='/?isAuth=true&isLogin=true'"
+              class="text-sm font-medium hover:text-purple-400 transition-colors"
+            >
+              Log In
+            </button>
+            <button
+              onclick="window.location.href='/?isAuth=true&isLogin=false'"
+              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
+            >
+              Sign Up
+            </button>
+          </div>
+          <div id="Authenticated">
+            <a
+              href="dashboard.html"
+              class="text-sm font-medium hover:text-purple-400 transition-colors"
+            >
+              Dashboard
+            </a>
+            <button
+              onclick="handleLogout()"
+              class="text-sm px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-500 transition-colors"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Mobile menu button -->
@@ -115,18 +133,36 @@
           class="text-sm font-medium hover:text-purple-400 transition-colors"
           >Pricing</a
         >
-        <button
-          onclick="openLoginModal()"
-          class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
-        >
-          Log In
-        </button>
-        <button
-          onclick="openModal()"
-          class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
-        >
-          Sign Up
-        </button>
+        <div id="authButtonsMobile" class="flex flex-col space-y-3">
+          <div id="notAuthenticatedMobile" class="hidden">
+            <button
+              onclick="window.location.href='/?isAuth=true&isLogin=true'"
+              class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+            >
+              Log In
+            </button>
+            <button
+              onclick="window.location.href='/?isAuth=true&isLogin=false'"
+              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
+            >
+              Sign Up
+            </button>
+          </div>
+          <div id="authenticatedMobile">
+            <a
+              href="dashboard.html"
+              class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+            >
+              Dashboard
+            </a>
+            <button
+              onclick="handleLogout()"
+              class="text-sm px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-500 transition-colors"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
