@@ -415,7 +415,8 @@ const initOpportunities = () => {
   const grid = $("availOpportunities");
   if (!grid) return;
   grid.innerHTML = "";
-  loadedOpportunities.forEach(({ opportunity_name, opportunity_id }) => {
+  loadedOpportunities.forEach((opportunity) => {
+    const [opportunity_name, opportunity_id] = Object.values(opportunity);
     const label = document.createElement("label");
     label.className = "flex gap-3 cursor-pointer group";
     label.innerHTML = `
