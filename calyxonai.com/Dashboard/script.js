@@ -87,6 +87,7 @@ const MOCK_OPPORTUNITIES = [
 const HOME_URL = "[[homeURL]]";
 
 const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
+const getOpportunitiesEndpoint = "[[getOpportunitiesEndpoint]]";
 const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
@@ -286,6 +287,7 @@ function notAuthenticated() {
 
 // Opportunities Functions
 let loadedCategories = [];
+let userOpportunities = [];
 
 const getCategoriesFromBackend = async () => {
   try {
@@ -298,6 +300,128 @@ const getCategoriesFromBackend = async () => {
     console.error("Failed to load categories:", error);
     // Optionally alert user, but since no UI, just log
   }
+};
+
+const loadOpportunitiesForUser = async () => {
+  try {
+    const data = await apiRequest(getOpportunitiesEndpoint);
+    if (data?.success && Array.isArray(data?.body?.opportunities)) {
+      // Transform backend opportunities to frontend format
+      userOpportunities = data.body.opportunities.map((opp) => {
+        // Parse sources array (format: "Source Name: URL")
+        const sources = (opp.sources || []).map((sourceStr) => {
+          const parts = sourceStr.split(": ");
+          if (parts.length >= 2) {
+            return {
+              label: parts[0],
+              url: parts.slice(1).join(": "),
+            };
+          }
+          return {
+            label: sourceStr,
+            url: "#",
+          };
+        });
+
+        // Join all categories into 1 string
+        const category = opp.categories.join(",") || "Uncategorized";
+
+        // Convert confidence from decimal (0-1) to percentage (0-100)
+        const confidence = Math.round((opp.confidence || 0) * 100);
+
+        // Determine type tag from categories
+        const typeTag = determineTypeTag(opp.categories || []);
+
+        return {
+          id: opp.opportunity_id,
+          category: category,
+          typeTag: typeTag,
+          confidence: confidence,
+          entities: opp.target_company || "Unknown",
+          title: opp.title,
+          summary: opp.summary,
+          detectedAgo: formatTimeAgo(opp.time_found),
+          whyItMatters: opp.reason,
+          outreachAngle: opp.suggested_outreach_angle,
+          whoToContact: opp.who_to_contact || "NA",
+          contactNote: opp.who_to_contact
+            ? ""
+            : "Contact details couldn't be suggested",
+          sources: sources,
+          tags: opp.tags || [],
+        };
+      });
+
+      // Update dashboard stats
+      updateDashboardStats();
+
+      // Render dashboard if we're on that view
+      if (window.location.hash === "#/dashboard" || !window.location.hash) {
+        renderDashboard();
+      }
+    } else {
+      console.error("Invalid opportunities data structure");
+      userOpportunities = [];
+    }
+  } catch (error) {
+    console.error("Failed to load opportunities:", error);
+    userOpportunities = [];
+  }
+};
+
+const determineTypeTag = (categories) => {
+  const categoryLower = categories.map((c) => c.toLowerCase()).join(" ");
+  if (categoryLower.includes("partnership")) return "Partnership";
+  if (categoryLower.includes("integration")) return "Integration";
+  if (categoryLower.includes("funding")) return "Funding";
+  if (categoryLower.includes("collaboration")) return "Collaboration";
+  if (categoryLower.includes("market") || categoryLower.includes("expansion"))
+    return "Market Expansion";
+  return "Opportunity";
+};
+
+const formatTimeAgo = (timestamp) => {
+  if (!timestamp) return "Recently";
+  const now = new Date();
+  const time = new Date(timestamp);
+  const diffMs = now - time;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 60)
+    return `${diffMins} minute${diffMins !== 1 ? "s" : ""} ago`;
+  if (diffHours < 24)
+    return `${diffHours} hour${diffHours !== 1 ? "s" : ""} ago`;
+  if (diffDays === 1) return "1 day ago";
+  if (diffDays < 30) return `${diffDays} days ago`;
+  return time.toLocaleDateString();
+};
+
+const updateDashboardStats = () => {
+  const statsOpp = document.getElementById("statsOpp");
+  if (!statsOpp) return;
+
+  const totalOpps = userOpportunities.length;
+  const highConfidence = userOpportunities.filter(
+    (o) => o.confidence >= 85
+  ).length;
+  const categories = new Set(userOpportunities.map((o) => o.category)).size;
+
+  statsOpp.innerHTML = `
+    <div>
+      <p class="text-3xl font-bold" style="color: var(--sun-glow)">${totalOpps}</p>
+      <p class="text-sm text-gray-400">Total Opportunities</p>
+    </div>
+    <div>
+      <p class="text-3xl font-bold" style="color: var(--neo-mint)">${highConfidence}</p>
+      <p class="text-sm text-gray-400">High Confidence</p>
+    </div>
+    <div>
+      <p class="text-3xl font-bold" style="color: var(--electric-violet)">${categories}</p>
+      <p class="text-sm text-gray-400">Categories</p>
+    </div>
+  `;
 };
 
 const initCategories = () => {
@@ -337,15 +461,25 @@ const renderDashboard = () => {
   document.getElementById("opportunityDetailsView").classList.remove("active");
 
   const groupedOpportunities = {};
-  MOCK_OPPORTUNITIES.forEach((opp) => {
-    if (!groupedOpportunities[opp.category]) {
-      groupedOpportunities[opp.category] = [];
+  userOpportunities.forEach((opp) => {
+    if (!groupedOpportunities[opp.category[0]]) {
+      groupedOpportunities[opp.category[0]] = [];
     }
-    groupedOpportunities[opp.category].push(opp);
+    groupedOpportunities[opp.category[0]].push(opp);
   });
 
   const container = document.getElementById("opportunitiesByCategory");
   container.innerHTML = "";
+
+  if (userOpportunities.length === 0) {
+    container.innerHTML = `
+      <div class="opportunity-card p-8 rounded-xl text-center">
+        <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">No Opportunities Yet</h2>
+        <p class="text-gray-400 mb-6">We're analyzing events to find personalized opportunities for your business. Check back soon!</p>
+      </div>
+    `;
+    return;
+  }
 
   Object.keys(groupedOpportunities).forEach((category) => {
     const opportunities = groupedOpportunities[category];
@@ -429,7 +563,7 @@ const renderOpportunityDetails = (oppId) => {
   document.getElementById("dashboardView").classList.remove("active");
   document.getElementById("opportunityDetailsView").classList.add("active");
 
-  const opportunity = MOCK_OPPORTUNITIES.find((opp) => opp.id === oppId);
+  const opportunity = userOpportunities.find((opp) => opp.id === oppId);
   const container = document.getElementById("opportunityDetailsContent");
 
   if (!opportunity) {
@@ -570,6 +704,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (selectedIds.includes(cb.value)) cb.checked = true;
       });
     }
+
+    await loadOpportunitiesForUser();
   } catch (error) {
     notAuthenticated();
     console.error("Failed to load user data:", error);
