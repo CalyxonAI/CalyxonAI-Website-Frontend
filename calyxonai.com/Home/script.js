@@ -488,7 +488,7 @@ const handleLogout = async () => {
     console.error("Logout error:", error);
   } finally {
     notAuthenticated();
-    // window.location.href = HOME_URL;
+    window.location.href = HOME_URL;
   }
 };
 
