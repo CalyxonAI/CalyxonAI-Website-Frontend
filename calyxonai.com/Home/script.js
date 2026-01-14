@@ -1,5 +1,5 @@
 // Constants
-const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
+const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
 const sendOTPEndpoint = "[[sendOTPEndpoint]]";
 const verifyOTPEndpoint = "[[verifyOTPEndpoint]]";
 const loginEndpoint = "[[loginEndpoint]]";
@@ -89,6 +89,9 @@ const closeLoginModal = () => {
 
 const openTermsModal = () => openModalBase("termsModal");
 const closeTermsModal = () => closeModalBase("termsModal");
+
+const openPrivacyModal = () => openModalBase("privacyModal");
+const closePrivacyModal = () => closeModalBase("privacyModal");
 
 // Reset Helpers
 const resetSignup = () => {
@@ -227,9 +230,9 @@ const handleSignupSubmit = async (e) => {
   const form = $("signupForm");
   const email = $("email")?.value;
   const data = new FormData(form);
-  const opportunities = data.getAll("opportunities");
-  if (!opportunities.length) {
-    alert("Select at least one Opportunity.");
+  const categories = data.getAll("categories");
+  if (!categories.length) {
+    alert("Select at least one Opportunity Category.");
     return;
   }
 
@@ -279,7 +282,7 @@ const verifySignupOtp = async () => {
     const lastName = data.get("lastName") || "";
     data.set("name", `${firstName} ${lastName}`.trim());
     const dataObj = Object.fromEntries(data);
-    dataObj.opportunities = data.getAll("opportunities").join(",");
+    dataObj.categories = data.getAll("categories").join(",");
     await apiRequest(signupEndpoint, {
       method: "POST",
       body: JSON.stringify(dataObj),
@@ -316,9 +319,7 @@ const validateSignupForm = () => {
   const companyInput = form.querySelector('input[name="company"]');
   const websiteInput = form.querySelector('input[name="website"]');
   const termsCheckbox = $("termsAcceptance");
-  const opportunityCheckboxes = form.querySelectorAll(
-    'input[name="opportunities"]'
-  );
+  const categoryCheckboxes = form.querySelectorAll('input[name="categories"]');
   const isFormValid =
     firstNameInput?.value.trim() &&
     lastNameInput?.value.trim() &&
@@ -326,7 +327,7 @@ const validateSignupForm = () => {
     companyInput?.value.trim() &&
     websiteInput?.value.trim() &&
     termsCheckbox?.checked &&
-    Array.from(opportunityCheckboxes).some((cb) => cb.checked);
+    Array.from(categoryCheckboxes).some((cb) => cb.checked);
   submitButton.disabled = !isFormValid;
 };
 
@@ -378,50 +379,50 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     validateSignupForm();
   }
-  getOpportunityFromBackend();
+  getCategoriesFromBackend();
 });
 
 // Opportunities
-const selectAllOpportunities = () => {
+const selectAllCategories = () => {
   document
-    .querySelectorAll('input[name="opportunities"]')
+    .querySelectorAll('input[name="categories"]')
     .forEach((cb) => (cb.checked = true));
   validateSignupForm();
 };
 
-const clearAllOpportunities = () => {
+const clearAllCategories = () => {
   document
-    .querySelectorAll('input[name="opportunities"]')
+    .querySelectorAll('input[name="categories"]')
     .forEach((cb) => (cb.checked = false));
   validateSignupForm();
 };
 
-let loadedOpportunities = [];
+let loadedCategories = [];
 
-const getOpportunityFromBackend = async () => {
+const getCategoriesFromBackend = async () => {
   try {
-    const data = await apiRequest(getAvailOpporEndpoint);
-    if (Array.isArray(data?.body?.opportunities)) {
-      loadedOpportunities = data.body.opportunities;
-      initOpportunities();
+    const data = await apiRequest(getAvailCategoriesEndpoint);
+    if (Array.isArray(data?.body?.categories)) {
+      loadedCategories = data.body.categories;
+      initCategories();
     }
   } catch (error) {
-    console.error("Failed to load opportunities:", error);
+    console.error("Failed to load categories:", error);
     // Optionally alert user, but since no UI, just log
   }
 };
 
-const initOpportunities = () => {
-  const grid = $("availOpportunities");
+const initCategories = () => {
+  const grid = $("availCategories");
   if (!grid) return;
   grid.innerHTML = "";
-  loadedOpportunities.forEach((opportunity) => {
-    const [opportunity_name, opportunity_id] = Object.values(opportunity);
+  loadedCategories.forEach((category) => {
+    const [category_name, category_id] = Object.values(category);
     const label = document.createElement("label");
     label.className = "flex gap-3 cursor-pointer group";
     label.innerHTML = `
-      <input type="checkbox" name="opportunities" value="${opportunity_id}" class="custom-checkbox w-5 h-5" />
-      <span class="text-sm group-hover:text-purple-400">${opportunity_name}</span>
+      <input type="checkbox" name="categories" value="${category_id}" class="custom-checkbox w-5 h-5" />
+      <span class="text-sm group-hover:text-purple-400">${category_name}</span>
     `;
     grid.appendChild(label);
   });

@@ -86,7 +86,7 @@ const MOCK_OPPORTUNITIES = [
 
 const HOME_URL = "[[homeURL]]";
 
-const getAvailOpporEndpoint = "[[getAvailOpporEndpoint]]";
+const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
 const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
@@ -207,7 +207,7 @@ const handleSettingsSubmit = async (event) => {
       email: formData.get("email"),
       company: formData.get("company"),
       website: formData.get("website"),
-      opportunities: categories,
+      categories: categories,
     };
 
     await apiRequest(editUserEndpoint, {
@@ -285,37 +285,33 @@ function notAuthenticated() {
 }
 
 // Opportunities Functions
-let loadedOpportunities = [];
+let loadedCategories = [];
 
-const getOpportunityFromBackend = async () => {
+const getCategoriesFromBackend = async () => {
   try {
-    const data = await apiRequest(getAvailOpporEndpoint);
-    if (Array.isArray(data?.body?.opportunities)) {
-      loadedOpportunities = data.body.opportunities;
-      initOpportunities();
+    const data = await apiRequest(getAvailCategoriesEndpoint);
+    if (Array.isArray(data?.body?.categories)) {
+      loadedCategories = data.body.categories;
+      initCategories();
     }
   } catch (error) {
-    console.error("Failed to load opportunities:", error);
-    // Optionally show user message, but since no UI for it, just log
+    console.error("Failed to load categories:", error);
+    // Optionally alert user, but since no UI, just log
   }
 };
 
-const initOpportunities = () => {
-  const grid = document.getElementById("availOpportunities");
+const initCategories = () => {
+  const grid = $("availCategories");
   if (!grid) return;
   grid.innerHTML = "";
-  loadedOpportunities.forEach(({ opportunity_name, opportunity_id }) => {
+  loadedCategories.forEach((category) => {
+    const [category_name, category_id] = Object.values(category);
     const label = document.createElement("label");
-    label.className = "flex items-start gap-3 cursor-pointer group";
+    label.className = "flex gap-3 cursor-pointer group";
     label.innerHTML = `
-            <input
-              type="checkbox"
-              name="categories"
-              value="${opportunity_id}"
-              class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
-            />
-            <span class="text-sm group-hover:text-purple-400 transition-colors">${opportunity_name}</span>
-          `;
+      <input type="checkbox" name="categories" value="${category_id}" class="custom-checkbox w-5 h-5" />
+      <span class="text-sm group-hover:text-purple-400">${category_name}</span>
+    `;
     grid.appendChild(label);
   });
 };
@@ -557,7 +553,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       return;
     }
-    const { email, name, company, website, opportunities } = data.body;
+    const { email, name, company, website, categories } = data.body;
     const nameParts = name ? name.split(" ") : [];
     document.getElementById("settingsFirstName").value = nameParts[0] || "";
     document.getElementById("settingsLastName").value = nameParts[1] || "";
@@ -565,11 +561,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("settingsCompany").value = company || "";
     document.getElementById("settingsWebsite").value = website || "";
 
-    // Load opportunities
-    await getOpportunityFromBackend();
+    // Load Categories
+    await getCategoryFromBackend();
 
-    if (opportunities) {
-      const selectedIds = opportunities.split(",");
+    if (categories) {
+      const selectedIds = categories.split(",");
       document.querySelectorAll('input[name="categories"]').forEach((cb) => {
         if (selectedIds.includes(cb.value)) cb.checked = true;
       });
