@@ -537,7 +537,7 @@ const createOpportunityCard = (opp) => {
             </h3>
 
             <h4 class="text-sm md:text-base font-semibold mb-2" style="color: var(--soft-white)">
-              <span class="text-lg" style="color: var(--electric-violet)>${
+              <span class="text-lg" style="color: var(--electric-violet)">${
                 opp.entities
               }:</span> ${opp.title}
             </h4>
