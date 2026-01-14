@@ -425,7 +425,7 @@ const updateDashboardStats = () => {
 };
 
 const initCategories = () => {
-  const grid = $("availCategories");
+  const grid = document.getElementById("availCategories");
   if (!grid) return;
   grid.innerHTML = "";
   loadedCategories.forEach((category) => {
