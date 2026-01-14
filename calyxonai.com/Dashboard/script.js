@@ -99,6 +99,16 @@ const setElementText = (element, text) => {
   if (element) element.textContent = text;
 };
 
+const toTitleCase = (str) =>
+  str
+    .toLowerCase() // Normalize the string to lowercase first
+    .split(" ")
+    .map((word) => {
+      // Capitalize the first character of each word and lowercase the rest
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(" "); // Join the words back with spaces
+
 // API Helpers
 const apiRequest = async (endpoint, options = {}) => {
   try {
@@ -324,7 +334,7 @@ const loadOpportunitiesForUser = async () => {
         });
 
         // Join all categories into 1 string
-        const category = opp.categories.join(",") || "Uncategorized";
+        const category = opp.categories || "Uncategorized";
 
         // Convert confidence from decimal (0-1) to percentage (0-100)
         const confidence = Math.round((opp.confidence || 0) * 100);
@@ -409,17 +419,27 @@ const updateDashboardStats = () => {
   const categories = new Set(userOpportunities.map((o) => o.category)).size;
 
   statsOpp.innerHTML = `
-    <div>
-      <p class="text-3xl font-bold" style="color: var(--sun-glow)">${totalOpps}</p>
-      <p class="text-sm text-gray-400">Total Opportunities</p>
-    </div>
-    <div>
-      <p class="text-3xl font-bold" style="color: var(--neo-mint)">${highConfidence}</p>
-      <p class="text-sm text-gray-400">High Confidence</p>
-    </div>
-    <div>
-      <p class="text-3xl font-bold" style="color: var(--electric-violet)">${categories}</p>
-      <p class="text-sm text-gray-400">Categories</p>
+    <div class="flex items-center gap-4">
+      <div class="text-right">
+        <p class="text-sm text-gray-400">Total Opportunities</p>
+        <p
+          class="text-2xl font-bold"
+          style="color: var(--neo-mint)"
+          id="totalOpportunities"
+        >
+          ${totalOpps}
+        </p>
+      </div>
+      <div class="text-right">
+        <p class="text-sm text-gray-400">Exceptionals</p>
+        <p
+          class="text-2xl font-bold"
+          style="color: var(--sun-glow)"
+          id="thisWeekOpportunities"
+        >
+          ${highConfidence}
+        </p>
+      </div>
     </div>
   `;
 };
@@ -531,13 +551,13 @@ const createOpportunityCard = (opp) => {
 
             <div class="mb-2">
               <p class="text-sm font-semibold" style="color: var(--soft-white)">
-                ${opp.tags.join(", ")}
+                Tags: ${toTitleCase(opp.tags.join(", "))}
               </p>
             </div>
 
             <div class="mb-2">
               <p class="text-sm font-semibold" style="color: var(--soft-white)">
-                Opportunity Type: ${opp.typeTag}
+                Opportunity Categories: ${toTitleCase(opp.category.join(", "))}
               </p>
             </div>
 
@@ -602,14 +622,16 @@ const renderOpportunityDetails = (oppId) => {
             ${opportunity.tags
               .map(
                 (tag) => `
-              <span class="text-xs font-semibold">${tag}</span>
+              <span class="text-xs font-semibold">${tag.toUpperCase()}</span>
             `
               )
               .join(" • ")}
             <span class="text-xs ${confidenceClass} font-semibold">• Confidence: ${
     opportunity.confidence
   }%</span>
-            <span class="text-xs text-gray-400">• ${opportunity.category}</span>
+            <span class="text-xs text-gray-200">• ${toTitleCase(
+              opportunity.category.join(", ")
+            )}</span>
             <span class="text-xs text-gray-500">• ${
               opportunity.detectedAgo
             }</span>
