@@ -562,7 +562,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("settingsWebsite").value = website || "";
 
     // Load Categories
-    await getCategoryFromBackend();
+    await getCategoriesFromBackend();
 
     if (categories) {
       const selectedIds = categories.split(",");
@@ -574,7 +574,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     notAuthenticated();
     console.error("Failed to load user data:", error);
     alert("Failed to load user data. Please try refreshing the page.");
-    window.location.reload();
+    // window.location.reload();
   }
 
   // Attach form validation
