@@ -508,7 +508,7 @@ const renderDashboard = () => {
 
     categorySection.innerHTML = `
             <h2 class="text-lg md:text-xl font-bold mb-5" style="color: var(--electric-violet)">
-              ${category} (${opportunities.length} ${
+              ${toTitleCase(category)} (${opportunities.length} ${
       opportunities.length === 1 ? "opportunity" : "opportunities"
     })
             </h2>
@@ -533,11 +533,14 @@ const createOpportunityCard = (opp) => {
   return `
           <div class="pb-5 border-b border-gray-800">
             <h3 class="text-sm md:text-base font-bold mb-2" style="color: var(--soft-white)">
-              ${opp.entities}
+              
             </h3>
 
             <h4 class="text-sm md:text-base font-semibold mb-2" style="color: var(--soft-white)">
-              ${opp.title}
+              <span class=
+              text-lg" style="color: var(--electric-violet)>${
+                opp.entities
+              }:</span> ${opp.title}
             </h4>
 
             <div class="mb-2">
