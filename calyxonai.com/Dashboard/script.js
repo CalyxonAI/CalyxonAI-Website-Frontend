@@ -510,8 +510,8 @@ const renderDashboard = () => {
             <h2 class="text-lg md:text-xl font-bold mb-5" style="color: var(--electric-violet)">
               ${toTitleCase(
                 loadedCategories.find((categoryData) => {
-                  return categoryData.includes(category);
-                })
+                  return Object.values(categoryData).includes(category);
+                })?.[0] || category
               )} (${opportunities.length} ${
       opportunities.length === 1 ? "opportunity" : "opportunities"
     })
