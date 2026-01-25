@@ -383,7 +383,7 @@ const loadOpportunitiesForUser = async (categories) => {
         const confidence = Math.round((opp.confidence || 0) * 100);
 
         // Determine type tag from categories
-        const typeTag = determineTypeTag(opp.categories || []);
+        const typeTag = determineTypeTag(category);
 
         return {
           id: opp.opportunity_id,
