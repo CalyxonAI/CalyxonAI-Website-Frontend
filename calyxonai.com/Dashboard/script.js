@@ -776,7 +776,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
-    await loadOpportunitiesForUser(categories);
+    await loadOpportunitiesForUser(categories).split(",");
   } catch (error) {
     notAuthenticated();
     console.error("Failed to load user data:", error);
