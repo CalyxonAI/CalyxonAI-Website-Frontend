@@ -356,54 +356,56 @@ const loadOpportunitiesForUser = async (categories) => {
     const data = await apiRequest(getOpportunitiesEndpoint);
     if (data?.success && Array.isArray(data?.body?.opportunities)) {
       // Transform backend opportunities to frontend format
-      userOpportunities = data.body.opportunities.map((opp) => {
-        // Parse sources array (format: "Source Name: URL")
-        const sources = (opp.sources || []).map((sourceStr) => {
-          const parts = sourceStr.split(": ");
-          if (parts.length >= 2) {
+      userOpportunities = data.body.opportunities
+        .map((opp) => {
+          // Parse sources array (format: "Source Name: URL")
+          const sources = (opp.sources || []).map((sourceStr) => {
+            const parts = sourceStr.split(": ");
+            if (parts.length >= 2) {
+              return {
+                label: parts[0],
+                url: parts.slice(1).join(": "),
+              };
+            }
             return {
-              label: parts[0],
-              url: parts.slice(1).join(": "),
+              label: sourceStr,
+              url: "#",
             };
+          });
+
+          // Join all categories into 1 string
+          const category = opp.categories.split(",") || "Uncategorized";
+
+          if (categories.includes(category[0])) {
+            return null; // Skip this opportunity
           }
+
+          // Convert confidence from decimal (0-1) to percentage (0-100)
+          const confidence = Math.round((opp.confidence || 0) * 100);
+
+          // Determine type tag from categories
+          const typeTag = determineTypeTag(category);
+
           return {
-            label: sourceStr,
-            url: "#",
+            id: opp.opportunity_id,
+            category: category,
+            typeTag: typeTag,
+            confidence: confidence,
+            entities: opp.target_company || "Unknown",
+            title: opp.title,
+            summary: opp.summary,
+            detectedAgo: formatTimeAgo(opp.time_found),
+            whyItMatters: opp.reason,
+            outreachAngle: opp.suggested_outreach_angle,
+            whoToContact: opp.who_to_contact || "NA",
+            contactNote: opp.who_to_contact
+              ? ""
+              : "Contact details couldn't be suggested",
+            sources: sources,
+            tags: opp.tags || [],
           };
-        });
-
-        // Join all categories into 1 string
-        const category = opp.categories.split(",") || "Uncategorized";
-
-        if (categories.includes(category[0])) {
-          return null; // Skip this opportunity
-        }
-
-        // Convert confidence from decimal (0-1) to percentage (0-100)
-        const confidence = Math.round((opp.confidence || 0) * 100);
-
-        // Determine type tag from categories
-        const typeTag = determineTypeTag(category);
-
-        return {
-          id: opp.opportunity_id,
-          category: category,
-          typeTag: typeTag,
-          confidence: confidence,
-          entities: opp.target_company || "Unknown",
-          title: opp.title,
-          summary: opp.summary,
-          detectedAgo: formatTimeAgo(opp.time_found),
-          whyItMatters: opp.reason,
-          outreachAngle: opp.suggested_outreach_angle,
-          whoToContact: opp.who_to_contact || "NA",
-          contactNote: opp.who_to_contact
-            ? ""
-            : "Contact details couldn't be suggested",
-          sources: sources,
-          tags: opp.tags || [],
-        };
-      });
+        })
+        .filter((opp) => opp !== null);
 
       // Update dashboard stats
       updateDashboardStats();
