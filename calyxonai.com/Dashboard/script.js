@@ -121,7 +121,7 @@ const apiRequest = async (endpoint, options = {}) => {
       setElementText(
         document.getElementById("settingsErrorMessage").querySelector("p"),
         `ERROR: ${data.body.errorCode} ${data.body.error}` ||
-          `HTTP ${response.status}`
+          `HTTP ${response.status}`,
       );
       console.log(data.body.error || `HTTP ${response.status}`);
     }
@@ -233,7 +233,7 @@ const handleSettingsSubmit = async (event) => {
   } catch (error) {
     setElementText(
       errorMsg.querySelector("p"),
-      error.message || "An error occurred while saving settings."
+      error.message || "An error occurred while saving settings.",
     );
     showElement(errorMsg);
   }
@@ -284,10 +284,10 @@ function notAuthenticated() {
   }
   if (authButtonsMobile) {
     const notAuthenticated = authButtonsMobile.querySelector(
-      "#notAuthenticatedMobile"
+      "#notAuthenticatedMobile",
     );
     const Authenticated = authButtonsMobile.querySelector(
-      "#authenticatedMobile"
+      "#authenticatedMobile",
     );
 
     hideElement(Authenticated);
@@ -312,7 +312,7 @@ const getCategoriesFromBackend = async () => {
   }
 };
 
-const loadOpportunitiesForUser = async () => {
+const loadOpportunitiesForUser = async (categories) => {
   try {
     const data = await apiRequest(getOpportunitiesEndpoint);
     if (data?.success && Array.isArray(data?.body?.opportunities)) {
@@ -335,6 +335,10 @@ const loadOpportunitiesForUser = async () => {
 
         // Join all categories into 1 string
         const category = opp.categories || "Uncategorized";
+
+        if (categories.includes(category[0])) {
+          return null; // Skip this opportunity
+        }
 
         // Convert confidence from decimal (0-1) to percentage (0-100)
         const confidence = Math.round((opp.confidence || 0) * 100);
@@ -414,7 +418,7 @@ const updateDashboardStats = () => {
 
   const totalOpps = userOpportunities.length;
   const highConfidence = userOpportunities.filter(
-    (o) => o.confidence >= 85
+    (o) => o.confidence >= 85,
   ).length;
   const categories = new Set(userOpportunities.map((o) => o.category)).size;
 
@@ -511,10 +515,10 @@ const renderDashboard = () => {
               ${toTitleCase(
                 loadedCategories.find((categoryData) => {
                   return Object.values(categoryData).includes(category);
-                })?.[0] || category
+                })?.[0] || category,
               )} (${opportunities.length} ${
-      opportunities.length === 1 ? "opportunity" : "opportunities"
-    })
+                opportunities.length === 1 ? "opportunity" : "opportunities"
+              })
             </h2>
             <div class="space-y-8">
               ${opportunities.map((opp) => createOpportunityCard(opp)).join("")}
@@ -531,8 +535,8 @@ const createOpportunityCard = (opp) => {
     opp.confidence >= 85
       ? "confidence-high"
       : opp.confidence >= 70
-      ? "confidence-medium"
-      : "confidence-low";
+        ? "confidence-medium"
+        : "confidence-low";
 
   return `
           <div class="pb-5 border-b border-gray-800">
@@ -607,8 +611,8 @@ const renderOpportunityDetails = (oppId) => {
     opportunity.confidence >= 85
       ? "confidence-high"
       : opportunity.confidence >= 70
-      ? "confidence-medium"
-      : "confidence-low";
+        ? "confidence-medium"
+        : "confidence-low";
 
   container.innerHTML = `
           <!-- Entities Header -->
@@ -627,14 +631,14 @@ const renderOpportunityDetails = (oppId) => {
               .map(
                 (tag) => `
               <span class="text-xs font-semibold">${tag.toUpperCase()}</span>
-            `
+            `,
               )
               .join(" • ")}
             <span class="text-xs ${confidenceClass} font-semibold">• Confidence: ${
-    opportunity.confidence
-  }%</span>
+              opportunity.confidence
+            }%</span>
             <span class="text-xs text-gray-200">• ${toTitleCase(
-              opportunity.category.join(", ")
+              opportunity.category.join(", "),
             )}</span>
             <span class="text-xs text-gray-500">• ${
               opportunity.detectedAgo
@@ -692,7 +696,7 @@ const renderOpportunityDetails = (oppId) => {
                   </a>
                   <p class="text-xs text-gray-500 mt-0.5">${source.url}</p>
                 </div>
-              `
+              `,
                 )
                 .join("")}
             </div>
@@ -731,7 +735,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
-    await loadOpportunitiesForUser();
+    await loadOpportunitiesForUser(categories);
   } catch (error) {
     notAuthenticated();
     console.error("Failed to load user data:", error);
@@ -743,10 +747,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const settingsForm = document.getElementById("settingsForm");
   if (settingsForm) {
     const inputs = settingsForm.querySelectorAll(
-      'input[type="text"], input[type="email"], input[type="url"]'
+      'input[type="text"], input[type="email"], input[type="url"]',
     );
     inputs.forEach((input) =>
-      input.addEventListener("input", validateSettingsForm)
+      input.addEventListener("input", validateSettingsForm),
     );
   }
 
