@@ -455,7 +455,8 @@ const formatTimeAgo = (timestamp) => {
 
 const updateDashboardStats = () => {
   const statsOpp = document.getElementById("statsOpp");
-  if (!statsOpp) return;
+  const statsOppMobile = document.getElementById("statsOppMobile");
+  if (!statsOpp || !statsOppMobile) return;
 
   const totalOpps = userOpportunities.length;
   const highConfidence = userOpportunities.filter(
@@ -486,6 +487,29 @@ const updateDashboardStats = () => {
         </p>
       </div>
     </div>
+  `;
+
+  statsOppMobile.innerHTML = `
+    <div class="opportunity-card p-4 rounded-xl">
+            <p class="text-xs text-gray-400 mb-1">Total Opportunities</p>
+            <p
+              class="text-2xl font-bold"
+              style="color: var(--neo-mint)"
+              id="totalOpportunitiesMobile"
+            >
+              ${totalOpps}
+            </p>
+          </div>
+          <div class="opportunity-card p-4 rounded-xl">
+            <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
+            <p
+              class="text-2xl font-bold"
+              style="color: var(--sun-glow)"
+              id="thisWeekOpportunitiesMobile"
+            >
+              ${highConfidence}
+            </p>
+          </div>
   `;
 };
 
