@@ -376,9 +376,14 @@ const loadOpportunitiesForUser = async (categories) => {
           // Join all categories into 1 string
           const category = opp.categories.split(",") || "Uncategorized";
 
-          if (!categories.includes(category[0])) {
-            return null; // Skip this opportunity
+          skip = true;
+          for (cat in category) {
+            if (categories.includes(cat)) {
+              skip = false; // Don't skip this opportunity
+              break;
+            }
           }
+          if (skip) return null;
 
           // Convert confidence from decimal (0-1) to percentage (0-100)
           const confidence = Math.round((opp.confidence || 0) * 100);
