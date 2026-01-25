@@ -109,6 +109,41 @@ const toTitleCase = (str) =>
     })
     .join(" "); // Join the words back with spaces
 
+const parseReason = (reasonText) => {
+  if (!reasonText) return reasonText;
+
+  // Extract Evidence type, Evidence snippet, and Reason using regex
+  const evidenceTypeMatch = reasonText.match(
+    /Evidence type:\s*([^\n]+?)(?=\s+Evidence snippet:|$)/i,
+  );
+  const evidenceSnippetMatch = reasonText.match(
+    /Evidence snippet:\s*([^\n]+?)(?=\s+Reason:|$)/i,
+  );
+  const reasonMatch = reasonText.match(/Reason:\s*(.+)$/is);
+
+  if (evidenceTypeMatch || evidenceSnippetMatch || reasonMatch) {
+    let formatted =
+      '<ul class="list-disc list-inside space-y-2 text-sm text-gray-300">';
+
+    if (evidenceTypeMatch && evidenceTypeMatch[1]) {
+      formatted += `<li><strong>Evidence type:</strong> ${evidenceTypeMatch[1].trim()}</li>`;
+    }
+
+    if (evidenceSnippetMatch && evidenceSnippetMatch[1]) {
+      formatted += `<li><strong>Evidence snippet:</strong> ${evidenceSnippetMatch[1].trim()}</li>`;
+    }
+
+    if (reasonMatch && reasonMatch[1]) {
+      formatted += `<li><strong>Reason:</strong> ${reasonMatch[1].trim()}</li>`;
+    }
+
+    formatted += "</ul>";
+    return formatted;
+  }
+
+  return reasonText;
+};
+
 // API Helpers
 const apiRequest = async (endpoint, options = {}) => {
   try {
@@ -123,7 +158,11 @@ const apiRequest = async (endpoint, options = {}) => {
         `ERROR: ${data.body.errorCode} ${data.body.error}` ||
           `HTTP ${response.status}`,
       );
-      console.log(data.body.error || `HTTP ${response.status}`);
+      showElement("settingsErrorMessage");
+      throw Error(
+        `ERROR: ${data.body.errorCode} ${data.body.error}` ||
+          `HTTP ${response.status}`,
+      );
     }
     return data;
   } catch (error) {
@@ -215,7 +254,6 @@ const handleSettingsSubmit = async (event) => {
     const categories = formData.getAll("categories").join(",");
     const userData = {
       name: `${formData.get("firstName")} ${formData.get("lastName")}`,
-      email: formData.get("email"),
       company: formData.get("company"),
       website: formData.get("website"),
       categories: categories,
@@ -233,7 +271,8 @@ const handleSettingsSubmit = async (event) => {
   } catch (error) {
     setElementText(
       errorMsg.querySelector("p"),
-      error.message || "An error occurred while saving settings.",
+      errorMsg.querySelector("p").text ||
+        "An error occurred while saving settings.",
     );
     showElement(errorMsg);
   }
@@ -656,9 +695,9 @@ const renderOpportunityDetails = (oppId) => {
           <!-- Why It Matters Section -->
           <div class="mb-4">
             <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Why It Matters</h2>
-            <p class="text-sm text-gray-300 leading-relaxed">${
-              opportunity.whyItMatters
-            }</p>
+            <div class="text-sm text-gray-300 leading-relaxed">${parseReason(
+              opportunity.whyItMatters,
+            )}</div>
           </div>
 
           <!-- Suggested Outreach Angle Section -->
