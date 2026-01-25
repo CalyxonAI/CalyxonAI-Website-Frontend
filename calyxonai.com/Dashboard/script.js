@@ -377,7 +377,7 @@ const loadOpportunitiesForUser = async (categories) => {
           const category = opp.categories.split(",") || "Uncategorized";
 
           skip = true;
-          for (cat in category) {
+          for (const cat of category) {
             if (categories.includes(cat)) {
               skip = false; // Don't skip this opportunity
               break;
