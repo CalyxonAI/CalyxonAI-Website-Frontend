@@ -373,7 +373,7 @@ const loadOpportunitiesForUser = async (categories) => {
         });
 
         // Join all categories into 1 string
-        const category = opp.categories || "Uncategorized";
+        const category = opp.categories.split(",") || "Uncategorized";
 
         if (categories.includes(category[0])) {
           return null; // Skip this opportunity
