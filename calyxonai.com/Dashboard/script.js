@@ -377,13 +377,22 @@ const loadOpportunitiesForUser = async (categories) => {
           const category = opp.categories.split(",") || "Uncategorized";
 
           skip = true;
-          for (const cat of category) {
-            if (categories.includes(cat)) {
+          let matchedIndex = -1;
+          for (let i = 0; i < category.length; i++) {
+            if (categories.includes(category[i])) {
               skip = false; // Don't skip this opportunity
+              matchedIndex = i;
               break;
             }
           }
           if (skip) return null;
+
+          // Move matched category to first position
+          if (matchedIndex > 0) {
+            const matchedCat = category[matchedIndex];
+            category.splice(matchedIndex, 1);
+            category.unshift(matchedCat);
+          }
 
           // Convert confidence from decimal (0-1) to percentage (0-100)
           const confidence = Math.round((opp.confidence || 0) * 100);
