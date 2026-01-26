@@ -321,11 +321,13 @@ const loadOpportunitiesForUser = async (categories) => {
             try {
               categoryNames = [];
               for (cat of category) {
-                Object.values(
-                  loadedCategories.find((categoryDetails) => {
-                    return Object.values(categoryDetails)[1] == cat;
-                  }),
-                )[0];
+                categoryNames.push(
+                  Object.values(
+                    loadedCategories.find((categoryDetails) => {
+                      return Object.values(categoryDetails).includes(cat);
+                    }),
+                  )[0],
+                );
               }
             } catch (err) {}
 
@@ -337,7 +339,7 @@ const loadOpportunitiesForUser = async (categories) => {
 
             return {
               id: opp.opportunity_id,
-              category: category,
+              category: categoryNames,
               typeTag: typeTag,
               confidence: confidence,
               entities: opp.target_company || "Unknown",
