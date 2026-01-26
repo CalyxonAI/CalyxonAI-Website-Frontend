@@ -69,6 +69,7 @@ const apiRequest = async (endpoint, options = {}) => {
     const data = await response.json();
     if (!response.ok) {
       if (["404", "502"].includes(response.status)) {
+        alert("The Server is down; Please wait until server is back up");
         setElementText(
           document.getElementById("settingsErrorMessage").querySelector("p"),
           `ERROR: Server Down; Please try after few seconds`,
@@ -556,7 +557,7 @@ const createOpportunityCard = (opp) => {
 
             <!-- Meta Row -->
             <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
-              ${opportunity.tags
+              ${opp.tags
                 .map(
                   (tag) => `
                 <span class="text-xs font-semibold">${tag.toUpperCase()}</span>
@@ -564,11 +565,9 @@ const createOpportunityCard = (opp) => {
                 )
                 .join(" • ")}
               <span class="text-xs text-gray-200">• ${toTitleCase(
-                opportunity.category.join(", "),
+                opp.category.join(", "),
               )}</span>
-              <span class="text-xs text-gray-500">• ${
-                opportunity.detectedAgo
-              }</span>
+              <span class="text-xs text-gray-500">• ${opp.detectedAgo}</span>
             </div>
 
             <div class="mb-2">
