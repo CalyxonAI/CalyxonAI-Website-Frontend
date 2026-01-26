@@ -68,14 +68,21 @@ const apiRequest = async (endpoint, options = {}) => {
     });
     const data = await response.json();
     if (!response.ok) {
-      setElementText(
-        document.getElementById("settingsErrorMessage").querySelector("p"),
-        `ERROR: ${data.body.errorCode} ${data.body.error}` ||
-          `HTTP ${response.status}`,
-      );
+      if (["404", "502"].includes(response.status)) {
+        setElementText(
+          document.getElementById("settingsErrorMessage").querySelector("p"),
+          `ERROR: Server Down; Please try after few seconds`,
+        );
+      } else {
+        setElementText(
+          document.getElementById("settingsErrorMessage").querySelector("p"),
+          `ERROR: ${data.body.errorCode} ${data.body.error}` ||
+            `HTTP ${response.status}`,
+        );
+      }
       showElement("settingsErrorMessage");
       throw Error(
-        `ERROR: ${data.body.errorCode} ${data.body.error}` ||
+        `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
           `HTTP ${response.status}`,
       );
     }
