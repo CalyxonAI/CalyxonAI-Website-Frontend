@@ -566,9 +566,6 @@ const createOpportunityCard = (opp) => {
               `,
                 )
                 .join(" • ")}
-              <span class="text-xs text-gray-200">• ${toTitleCase(
-                opp.category.join(", "),
-              )}</span>
               <span class="text-xs text-gray-500">• ${opp.detectedAgo}</span>
             </div>
 
@@ -659,9 +656,6 @@ const renderOpportunityDetails = (oppId) => {
             <span class="text-xs ${confidenceClass} font-semibold">• Confidence: ${
               opportunity.confidence
             }%</span>
-            <span class="text-xs text-gray-200">• ${toTitleCase(
-              opportunity.category.join(", "),
-            )}</span>
             <span class="text-xs text-gray-500">• ${
               opportunity.detectedAgo
             }</span>
