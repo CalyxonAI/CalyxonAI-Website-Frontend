@@ -310,7 +310,7 @@ const loadOpportunitiesForUser = async (categories) => {
           }
 
           categoryNames = [];
-          for (cat in category) {
+          for (cat of category) {
             Object.values(
               loadedCategories.find((categoryDetails) => {
                 return Object.values(categoryDetails)[1] == cat;
