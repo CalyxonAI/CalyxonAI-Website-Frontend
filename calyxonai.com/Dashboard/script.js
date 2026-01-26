@@ -553,12 +553,12 @@ const createOpportunityCard = (opp) => {
               ${opp.entities}
             </h3>
 
-            <h4 class="text-sm md:text-base font-semibold mb-2" style="color: var(--soft-white)">
+            <h4 class="text-sm md:text-base font-semibold mb-1" style="color: var(--soft-white)">
               ${opp.title}
             </h4>
 
             <!-- Meta Row -->
-            <div class="flex flex-wrap items-center gap-2 mb-2 pb-2">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
               ${opp.tags
                 .map(
                   (tag) => `
@@ -566,7 +566,8 @@ const createOpportunityCard = (opp) => {
               `,
                 )
                 .join(" • ")}
-              <span class="text-xs text-gray-500">• ${opp.detectedAgo}</span>
+                <span class="text-xs text-gray-400">• ${opp.detectedAgo}</span>
+                <span class="text-xs font-semibold ${confidenceClass}">• ${opp.confidence}%</span>
             </div>
 
             <div class="mb-2">
@@ -578,7 +579,7 @@ const createOpportunityCard = (opp) => {
               }</p>
             </div>
 
-            <div class="display: none">
+            <div style="display: none">
               <div class="mb-2">
                 <p class="text-sm font-semibold" style="color: var(--soft-white)">
                   Tags: ${toTitleCase(opp.tags.join(", "))}
