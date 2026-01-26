@@ -273,75 +273,79 @@ const loadOpportunitiesForUser = async (categories) => {
       // Transform backend opportunities to frontend format
       userOpportunities = data.body.opportunities
         .map((opp) => {
-          // Parse sources array (format: "Source Name: URL")
-          const sources = (opp.sources || []).map((sourceStr) => {
-            const parts = sourceStr.split(": ");
-            if (parts.length >= 2) {
+          try {
+            // Parse sources array (format: "Source Name: URL")
+            const sources = (opp.sources || []).map((sourceStr) => {
+              const parts = sourceStr.split(": ");
+              if (parts.length >= 2) {
+                return {
+                  label: parts[0],
+                  url: parts.slice(1).join(": "),
+                };
+              }
               return {
-                label: parts[0],
-                url: parts.slice(1).join(": "),
+                label: sourceStr,
+                url: "#",
               };
+            });
+
+            // Join all categories into 1 string
+            const category = opp.categories.split(",") || "Uncategorized";
+
+            skip = true;
+            let matchedIndex = -1;
+            for (let i = 0; i < category.length; i++) {
+              if (categories.includes(category[i])) {
+                skip = false; // Don't skip this opportunity
+                matchedIndex = i;
+                break;
+              }
             }
+            if (skip) return null;
+
+            // Move matched category to first position
+            if (matchedIndex > 0) {
+              const matchedCat = category[matchedIndex];
+              category.splice(matchedIndex, 1);
+              category.unshift(matchedCat);
+            }
+
+            try {
+              categoryNames = [];
+              for (cat of category) {
+                Object.values(
+                  loadedCategories.find((categoryDetails) => {
+                    return Object.values(categoryDetails)[1] == cat;
+                  }),
+                )[0];
+              }
+            } catch (err) {}
+
+            // Convert confidence from decimal (0-1) to percentage (0-100)
+            const confidence = Math.round((opp.confidence || 0) * 100);
+
+            // Determine type tag from categories
+            const typeTag = determineTypeTag(category);
+
             return {
-              label: sourceStr,
-              url: "#",
+              id: opp.opportunity_id,
+              category: category,
+              typeTag: typeTag,
+              confidence: confidence,
+              entities: opp.target_company || "Unknown",
+              title: opp.title,
+              summary: opp.summary,
+              detectedAgo: formatTimeAgo(opp.time_found),
+              whyItMatters: opp.reason,
+              outreachAngle: opp.suggested_outreach_angle,
+              whoToContact: opp.who_to_contact || "NA",
+              contactNote: opp.who_to_contact
+                ? ""
+                : "Contact details couldn't be suggested",
+              sources: sources,
+              tags: opp.tags || [],
             };
-          });
-
-          // Join all categories into 1 string
-          const category = opp.categories.split(",") || "Uncategorized";
-
-          skip = true;
-          let matchedIndex = -1;
-          for (let i = 0; i < category.length; i++) {
-            if (categories.includes(category[i])) {
-              skip = false; // Don't skip this opportunity
-              matchedIndex = i;
-              break;
-            }
-          }
-          if (skip) return null;
-
-          // Move matched category to first position
-          if (matchedIndex > 0) {
-            const matchedCat = category[matchedIndex];
-            category.splice(matchedIndex, 1);
-            category.unshift(matchedCat);
-          }
-
-          categoryNames = [];
-          for (cat of category) {
-            Object.values(
-              loadedCategories.find((categoryDetails) => {
-                return Object.values(categoryDetails)[1] == cat;
-              }),
-            )[0];
-          }
-
-          // Convert confidence from decimal (0-1) to percentage (0-100)
-          const confidence = Math.round((opp.confidence || 0) * 100);
-
-          // Determine type tag from categories
-          const typeTag = determineTypeTag(category);
-
-          return {
-            id: opp.opportunity_id,
-            category: category,
-            typeTag: typeTag,
-            confidence: confidence,
-            entities: opp.target_company || "Unknown",
-            title: opp.title,
-            summary: opp.summary,
-            detectedAgo: formatTimeAgo(opp.time_found),
-            whyItMatters: opp.reason,
-            outreachAngle: opp.suggested_outreach_angle,
-            whoToContact: opp.who_to_contact || "NA",
-            contactNote: opp.who_to_contact
-              ? ""
-              : "Contact details couldn't be suggested",
-            sources: sources,
-            tags: opp.tags || [],
-          };
+          } catch (err) {}
         })
         .filter((opp) => opp !== null);
 
