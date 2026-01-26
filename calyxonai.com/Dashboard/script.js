@@ -559,6 +559,7 @@ const createOpportunityCard = (opp) => {
 
             <!-- Meta Row -->
             <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-sm font-semibold ${confidenceClass}">• Confidence: ${opp.confidence}%</span>
               ${opp.tags
                 .map(
                   (tag) => `
@@ -567,7 +568,6 @@ const createOpportunityCard = (opp) => {
                 )
                 .join(" • ")}
                 <span class="text-xs text-gray-400">• ${opp.detectedAgo}</span>
-                <span class="text-xs font-semibold ${confidenceClass}">• ${opp.confidence}%</span>
             </div>
 
             <div class="mb-2">
