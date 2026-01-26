@@ -567,7 +567,7 @@ const createOpportunityCard = (opp) => {
               `,
                 )
                 .join(" • ")}
-                <span class="text-xs text-gray-400">• ${opp.detectedAgo}</span>
+                <span class="text-xs font-semibold text-gray-400">• ${opp.detectedAgo}</span>
             </div>
 
             <div class="mb-2">
