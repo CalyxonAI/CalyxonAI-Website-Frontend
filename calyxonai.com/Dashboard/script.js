@@ -556,7 +556,7 @@ const createOpportunityCard = (opp) => {
             </h4>
 
             <!-- Meta Row -->
-            <div class="flex flex-wrap items-center gap-2 mb-2 pb-4 border-2">
+            <div class="flex flex-wrap items-center gap-2 mb-2 pb-2">
               ${opp.tags
                 .map(
                   (tag) => `
@@ -632,7 +632,7 @@ const renderOpportunityDetails = (oppId) => {
   }
 
   const confidenceClass =
-    opp.confidence >= 85 ? "confidence-high" : "confidence-medium";
+    opportunity.confidence >= 85 ? "confidence-high" : "confidence-medium";
 
   container.innerHTML = `
           <!-- Entities Header -->
