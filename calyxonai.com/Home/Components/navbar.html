@@ -13,7 +13,10 @@
             src="/assets/icon-horizontal.ico"
             alt="Calyxon AI logo"
             class="h-8 md:h-10"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'block';
+            "
           />
           <div style="display: none">
             <span class="text-xl md:text-2xl font-bold" style="color: white"
@@ -51,21 +54,21 @@
           >Pricing</a
         >
         <div id="authButtons" class="flex items-center space-x-8">
-          <div id="notAuthenticated" class="hidden">
+          <div id="notAuthenticated" class="hidden flex gap-4">
             <button
-              onclick="window.location.href='/?isAuth=true&isLogin=true'"
+              onclick="window.location.href = '/?isAuth=true&isLogin=true'"
               class="text-sm font-medium hover:text-purple-400 transition-colors"
             >
               Log In
             </button>
             <button
-              onclick="window.location.href='/?isAuth=true&isLogin=false'"
+              onclick="window.location.href = '/?isAuth=true&isLogin=false'"
               class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
             >
               Sign Up
             </button>
           </div>
-          <div id="Authenticated">
+          <div id="Authenticated" class="flex gap-4">
             <a
               href="/dashboard"
               class="text-sm font-medium hover:text-purple-400 transition-colors"
@@ -136,13 +139,13 @@
         <div id="authButtonsMobile" class="flex flex-col space-y-3">
           <div id="notAuthenticatedMobile" class="hidden">
             <button
-              onclick="window.location.href='/?isAuth=true&isLogin=true'"
+              onclick="window.location.href = '/?isAuth=true&isLogin=true'"
               class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
             >
               Log In
             </button>
             <button
-              onclick="window.location.href='/?isAuth=true&isLogin=false'"
+              onclick="window.location.href = '/?isAuth=true&isLogin=false'"
               class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
             >
               Sign Up

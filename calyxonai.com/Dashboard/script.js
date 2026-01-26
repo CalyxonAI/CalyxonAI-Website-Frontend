@@ -1,89 +1,4 @@
 // Constants
-// TODO: Replace mock data with backend/API data later
-const MOCK_OPPORTUNITIES = [
-  {
-    id: "opp_001",
-    category: "Web3 Partnerships & Collaborations",
-    typeTag: "Partnership",
-    confidence: 92,
-    entities: "Lido Finance ↔ Polygon",
-    title: "Cross-Chain Liquid Staking Expansion",
-    summary:
-      "Polygon's recent zkEVM upgrades create new opportunities for liquid staking protocols to expand cross-chain offerings.",
-    detectedAgo: "2 hours ago",
-    whyItMatters:
-      "Lido could extend stETH liquidity to Polygon-native DeFi, strengthening ecosystem reach and capturing a growing market segment.",
-    outreachAngle:
-      "Propose a pilot liquidity program combining stETH with top Polygon AMMs.",
-    whoToContact: "Head of Business Development / Partnerships",
-    contactNote:
-      "Roles may be suggested when exact contacts are not available.",
-    sources: [
-      {
-        label: "Polygon zkEVM Updates",
-        url: "https://polygon.technology/zkEVM-updates",
-      },
-      { label: "Lido DAO Forum", url: "https://research.lido.fi/" },
-    ],
-    tags: ["Liquidity Staking", "Protocol Partnership"],
-  },
-  {
-    id: "opp_002",
-    category: "Web3 Partnerships & Collaborations",
-    typeTag: "Integration",
-    confidence: 87,
-    entities: "Chainlink ↔ Avalanche",
-    title: "Oracle Infrastructure Expansion for DeFi Growth",
-    summary:
-      "Avalanche's expanding DeFi ecosystem is driving increased demand for reliable oracle integrations and pricing infrastructure.",
-    detectedAgo: "5 hours ago",
-    whyItMatters:
-      "Position Chainlink as the default oracle provider for new subnet DeFi projects, ensuring data reliability across the ecosystem.",
-    outreachAngle:
-      "Offer subnet-specific oracle packages with VRF and automation.",
-    whoToContact: "Head of Partnerships / Ecosystem Growth Manager",
-    contactNote:
-      "Roles may be suggested when exact contacts are not available.",
-    sources: [
-      {
-        label: "Avalanche Ecosystem Updates",
-        url: "https://avax.network/ecosystem-updates",
-      },
-      { label: "Chainlink Blog", url: "https://blog.chain.link/" },
-    ],
-    tags: ["Protocol Integration", "Oracle Services"],
-  },
-  {
-    id: "opp_003",
-    category: "Emerging Markets & Regional Expansion",
-    typeTag: "Market Expansion",
-    confidence: 78,
-    entities: "Arbitrum",
-    title: "APAC Institutional Adoption Acceleration",
-    summary:
-      "APAC institutions are accelerating adoption of L2 infrastructure, creating partnership opportunities for exchanges and fintechs.",
-    detectedAgo: "1 day ago",
-    whyItMatters:
-      "Arbitrum can secure early partnership positions with exchanges and fintechs, establishing market leadership in the region.",
-    outreachAngle:
-      "Lead with cost efficiency and developer incentives for regional partners.",
-    whoToContact: "APAC Ecosystem Lead / Exchange Partnership Teams",
-    contactNote:
-      "Roles may be suggested when exact contacts are not available.",
-    sources: [
-      {
-        label: "Arbitrum Foundation News",
-        url: "https://arbitrum.foundation/news",
-      },
-      {
-        label: "APAC Blockchain Report",
-        url: "https://www.example.com/apac-report",
-      },
-    ],
-    tags: ["Market Expansion", "Institutional"],
-  },
-];
-
 const HOME_URL = "[[homeURL]]";
 
 const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
@@ -394,6 +309,15 @@ const loadOpportunitiesForUser = async (categories) => {
             category.unshift(matchedCat);
           }
 
+          categoryNames = [];
+          for (cat in category) {
+            Object.values(
+              loadedCategories.find((categoryDetails) => {
+                return Object.values(categoryDetails)[1] == cat;
+              }),
+            )[0];
+          }
+
           // Convert confidence from decimal (0-1) to percentage (0-100)
           const confidence = Math.round((opp.confidence || 0) * 100);
 
@@ -458,12 +382,12 @@ const formatTimeAgo = (timestamp) => {
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 60)
-    return `${diffMins} minute${diffMins !== 1 ? "s" : ""} ago`;
-  if (diffHours < 24)
-    return `${diffHours} hour${diffHours !== 1 ? "s" : ""} ago`;
-  if (diffDays === 1) return "1 day ago";
-  if (diffDays < 30) return `${diffDays} days ago`;
+  // if (diffMins < 60)
+  //   return `${diffMins} minute${diffMins !== 1 ? "s" : ""} ago`;
+  // if (diffHours < 24)
+  //   return `${diffHours} hour${diffHours !== 1 ? "s" : ""} ago`;
+  // if (diffDays === 1) return "1 day ago";
+  // if (diffDays < 30) return `${diffDays} days ago`;
   return time.toLocaleDateString();
 };
 
@@ -591,11 +515,7 @@ const renderDashboard = () => {
 
     categorySection.innerHTML = `
             <h2 class="text-lg md:text-xl font-bold mb-5" style="color: var(--electric-violet)">
-              ${toTitleCase(
-                loadedCategories.find((categoryData) => {
-                  return Object.values(categoryData).includes(category);
-                })?.[0] || category,
-              )} (${opportunities.length} ${
+              ${toTitleCase(category)} (${opportunities.length} ${
                 opportunities.length === 1 ? "opportunity" : "opportunities"
               })
             </h2>
@@ -611,11 +531,7 @@ const renderDashboard = () => {
 // Create Opportunity Card HTML
 const createOpportunityCard = (opp) => {
   const confidenceClass =
-    opp.confidence >= 85
-      ? "confidence-high"
-      : opp.confidence >= 70
-        ? "confidence-medium"
-        : "confidence-low";
+    opp.confidence >= 85 ? "confidence-high" : "confidence-medium";
 
   return `
           <div class="pb-5 border-b border-gray-800">
@@ -627,6 +543,23 @@ const createOpportunityCard = (opp) => {
               ${opp.title}
             </h4>
 
+            <!-- Meta Row -->
+            <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
+              ${opportunity.tags
+                .map(
+                  (tag) => `
+                <span class="text-xs font-semibold">${tag.toUpperCase()}</span>
+              `,
+                )
+                .join(" • ")}
+              <span class="text-xs text-gray-200">• ${toTitleCase(
+                opportunity.category.join(", "),
+              )}</span>
+              <span class="text-xs text-gray-500">• ${
+                opportunity.detectedAgo
+              }</span>
+            </div>
+
             <div class="mb-2">
               <p class="text-sm" style="color: var(--soft-white)">
                 <strong>Summary:</strong>
@@ -636,22 +569,24 @@ const createOpportunityCard = (opp) => {
               }</p>
             </div>
 
-            <div class="mb-2">
-              <p class="text-sm font-semibold" style="color: var(--soft-white)">
-                Tags: ${toTitleCase(opp.tags.join(", "))}
-              </p>
-            </div>
+            <div class="display: none">
+              <div class="mb-2">
+                <p class="text-sm font-semibold" style="color: var(--soft-white)">
+                  Tags: ${toTitleCase(opp.tags.join(", "))}
+                </p>
+              </div>
 
-            <div class="mb-2">
-              <p class="text-sm font-semibold" style="color: var(--soft-white)">
-                Opportunity Categories: ${toTitleCase(opp.category.join(", "))}
-              </p>
-            </div>
+              <div class="mb-2">
+                <p class="text-sm font-semibold" style="color: var(--soft-white)">
+                  Opportunity Categories: ${toTitleCase(opp.category.join(", "))}
+                </p>
+              </div>
 
-            <div class="mb-3">
-              <p class="text-sm font-semibold ${confidenceClass}">
-                Confidence: ${opp.confidence}%
-              </p>
+              <div class="mb-3">
+                <p class="text-sm font-semibold ${confidenceClass}">
+                  Confidence: ${opp.confidence}%
+                </p>
+              </div>
             </div>
 
             <a
@@ -687,11 +622,7 @@ const renderOpportunityDetails = (oppId) => {
   }
 
   const confidenceClass =
-    opportunity.confidence >= 85
-      ? "confidence-high"
-      : opportunity.confidence >= 70
-        ? "confidence-medium"
-        : "confidence-low";
+    opp.confidence >= 85 ? "confidence-high" : "confidence-medium";
 
   container.innerHTML = `
           <!-- Entities Header -->
@@ -757,6 +688,14 @@ const renderOpportunityDetails = (oppId) => {
             <p class="text-xs text-gray-500 italic">${
               opportunity.contactNote
             }</p>
+          </div>
+
+          <!-- Opportunity Categories -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Opportunity Categories</h2>
+            <p class="text-sm text-gray-300 leading-relaxed mb-1">${toTitleCase(
+              opportunity.category.join(", "),
+            )}</p>
           </div>
 
           <!-- Source Material Section -->

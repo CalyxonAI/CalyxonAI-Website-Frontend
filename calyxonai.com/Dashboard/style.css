@@ -64,11 +64,11 @@ body {
 
 /* Confidence badges */
 .confidence-high {
-  color: #a8ffce;
+  color: #60e298;
 }
 
 .confidence-medium {
-  color: #ffb454;
+  color: #eba141;
 }
 
 .confidence-low {
