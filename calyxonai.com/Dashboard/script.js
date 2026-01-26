@@ -556,7 +556,7 @@ const createOpportunityCard = (opp) => {
             </h4>
 
             <!-- Meta Row -->
-            <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
+            <div class="flex flex-wrap items-center gap-2 mb-2 pb-4 border-2">
               ${opp.tags
                 .map(
                   (tag) => `
