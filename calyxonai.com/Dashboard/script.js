@@ -559,7 +559,7 @@ const createOpportunityCard = (opp) => {
 
             <!-- Meta Row -->
             <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="text-sm font-semibold ${confidenceClass}">• Confidence: ${opp.confidence}%</span>
+              <span class="text-xs font-semibold ${confidenceClass}">Confidence: ${opp.confidence}% • </span>
               ${opp.tags
                 .map(
                   (tag) => `
