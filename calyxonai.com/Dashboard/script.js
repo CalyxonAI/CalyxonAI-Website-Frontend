@@ -40,12 +40,12 @@ const parseReason = (reasonText) => {
     let formatted =
       '<ul class="list-disc list-inside space-y-2 text-sm text-gray-300">';
 
-    if (evidenceTypeMatch && evidenceTypeMatch[1]) {
-      formatted += `<li><strong>Evidence type:</strong> ${evidenceTypeMatch[1].trim()}</li>`;
-    }
+    // if (evidenceTypeMatch && evidenceTypeMatch[1]) {
+    //   formatted += `<li><strong>Evidence type:</strong> ${evidenceTypeMatch[1].trim()}</li>`;
+    // }
 
     if (evidenceSnippetMatch && evidenceSnippetMatch[1]) {
-      formatted += `<li><strong>Evidence snippet:</strong> ${evidenceSnippetMatch[1].trim()}</li>`;
+      formatted += `<li><strong>Evidence (quoted from target company):</strong> "${evidenceSnippetMatch[1].trim()}"</li>`;
     }
 
     if (reasonMatch && reasonMatch[1]) {
