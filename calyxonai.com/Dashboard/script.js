@@ -428,7 +428,7 @@ const updateDashboardStats = () => {
           ${totalOpps}
         </p>
       </div>
-      <div class="text-right">
+      <div class="text-right hidden">
         <p class="text-sm text-gray-400">Exceptionals</p>
         <p
           class="text-2xl font-bold"
@@ -452,7 +452,7 @@ const updateDashboardStats = () => {
               ${totalOpps}
             </p>
           </div>
-          <div class="opportunity-card p-4 rounded-xl">
+          <div class="opportunity-card p-4 rounded-xl hidden">
             <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
             <p
               class="text-2xl font-bold"
@@ -549,7 +549,7 @@ const createOpportunityCard = (opp) => {
 
   return `
           <div class="pb-5 border-b border-gray-800">
-            <h3 class="text-sm md:text-base font-bold mb-2" style="color: var(--soft-white)">
+            <h3 class="text-sm md:text-base text-gray-400 mb-2">
               ${opp.entities}
             </h3>
 
@@ -563,7 +563,7 @@ const createOpportunityCard = (opp) => {
               ${opp.tags
                 .map(
                   (tag) => `
-                <span class="text-xs font-semibold">${tag.toUpperCase()}</span>
+                <span class="text-xs font-semibold">${toTitleCase(tag)}</span>
               `,
                 )
                 .join(" • ")}
@@ -641,23 +641,23 @@ const renderOpportunityDetails = (oppId) => {
           </div>
 
           <!-- Title -->
-          <h1 class="text-xl md:text-2xl font-bold mb-4 text-white">
+          <h1 class="text-lg md:text-xl font-bold mb-4 text-white">
             ${opportunity.title}
           </h1>
 
           <!-- Meta Row -->
           <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
+            <span class="text-xs ${confidenceClass} font-semibold">• Confidence: ${
+              opportunity.confidence
+            }% •</span>
             ${opportunity.tags
               .map(
                 (tag) => `
-              <span class="text-xs font-semibold">${tag.toUpperCase()}</span>
+              <span class="text-xs font-semibold">${toTitleCase(tag)}</span>
             `,
               )
               .join(" • ")}
-            <span class="text-xs ${confidenceClass} font-semibold">• Confidence: ${
-              opportunity.confidence
-            }%</span>
-            <span class="text-xs text-gray-500">• ${
+            <span class="text-xs text-gray-400">• ${
               opportunity.detectedAgo
             }</span>
           </div>
