@@ -70,22 +70,12 @@ const apiRequest = async (endpoint, options = {}) => {
     if (!response.ok) {
       if (["404", "502"].includes(response.status)) {
         alert("The Server is down; Please wait until server is back up");
-        setElementText(
-          document.getElementById("settingsErrorMessage").querySelector("p"),
-          `ERROR: Server Down; Please try after few seconds`,
-        );
-      } else {
-        setElementText(
-          document.getElementById("settingsErrorMessage").querySelector("p"),
-          `ERROR: ${data.body.errorCode} ${data.body.error}` ||
+
+        console.error(
+          `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
             `HTTP ${response.status}`,
         );
       }
-      showElement("settingsErrorMessage");
-      throw Error(
-        `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
-          `HTTP ${response.status}`,
-      );
     }
     return data;
   } catch (error) {
@@ -182,11 +172,20 @@ const handleSettingsSubmit = async (event) => {
       categories: categories,
     };
 
-    await apiRequest(editUserEndpoint, {
+    const res = await apiRequest(editUserEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),
     });
+
+    if (!res.body.success) {
+      setElementText(
+        document.getElementById("settingsErrorMessage").querySelector("p"),
+        `ERROR: ${res.body.errorCode} ${res.body.error}` ||
+          `HTTP ${res.status}`,
+      );
+      showElement("settingsErrorMessage");
+    }
 
     const successMsg = document.getElementById("settingsSuccessMessage");
     showElement(successMsg);
@@ -221,7 +220,7 @@ const handleLogout = async () => {
     console.error("Logout error:", error);
   } finally {
     notAuthenticated();
-    // window.location.href = HOME_URL;
+    window.location.href = HOME_URL;
   }
 };
 
@@ -232,10 +231,14 @@ function notAuthenticated() {
   const headerOpp = document.getElementById("headerOpp");
   const subheaderOpp = document.getElementById("subheaderOpp");
   const statsOpp = document.getElementById("statsOpp");
+  const opportunitiesByCategory = document.getElementById(
+    "opportunitiesByCategory",
+  );
 
   headerOpp.innerText = "Not Accessible!";
   subheaderOpp.innerText = "Log In to see your dashboard!";
   hideElement(statsOpp);
+  hideElement(opportunitiesByCategory);
 
   if (authButtons) {
     const notAuthenticated = authButtons.querySelector("#notAuthenticated");
@@ -647,7 +650,7 @@ const renderOpportunityDetails = (oppId) => {
 
           <!-- Meta Row -->
           <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
-            <span class="text-xs ${confidenceClass} font-semibold">• Confidence: ${
+            <span class="text-xs ${confidenceClass} font-semibold">Confidence: ${
               opportunity.confidence
             }% •</span>
             ${opportunity.tags
@@ -735,10 +738,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     const data = await apiRequest(getUserEndpoint);
     if (!data.success) {
-      if (data?.body?.errorCode) {
+      if (data?.body?.errorCode == "ERR_AUTH_003") {
         notAuthenticated();
         // alert("You are not logged in. Please login first.");
-        // window.location.href = HOME_URL;
+        window.location.href = `${HOME_URL}/?isAuth=true&isLogin=true`;
       }
       return;
     }

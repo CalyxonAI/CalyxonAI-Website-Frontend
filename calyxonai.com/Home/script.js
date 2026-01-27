@@ -46,9 +46,26 @@ const apiRequest = async (endpoint, options = {}) => {
       ...options,
     });
     const data = await response.json();
-    if (!response.ok)
-      throw Error(data.body?.error || `HTTP ${response.status}`);
-    if (!data.success) throw Error(data.body?.error || "Request failed");
+    if (!response.ok) {
+      if (["404", "502"].includes(response.status)) {
+        alert("The Server is down; Please wait until server is back up");
+        setElementText(
+          document.getElementById("settingsErrorMessage").querySelector("p"),
+          `ERROR: Server Down; Please try after few seconds`,
+        );
+      } else {
+        setElementText(
+          document.getElementById("settingsErrorMessage").querySelector("p"),
+          `ERROR: ${data.body.errorCode} ${data.body.error}` ||
+            `HTTP ${response.status}`,
+        );
+      }
+      showElement("settingsErrorMessage");
+      throw Error(
+        `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
+          `HTTP ${response.status}`,
+      );
+    }
     return data;
   } catch (error) {
     console.error(`API Error (${endpoint}):`, error);
@@ -214,7 +231,7 @@ const verifyLoginOtp = async () => {
   localStorage.setItem("isLoggedIn", "true");
   setTimeout(
     () => (window.location.href = "https://calyxonai.com/dashboard"),
-    1000
+    1000,
   );
 };
 
@@ -298,7 +315,7 @@ const verifySignupOtp = async () => {
   showElement($("successMessage"));
   setTimeout(
     () => (window.location.href = "https://calyxonai.com/dashboard"),
-    1000
+    1000,
   );
 };
 
@@ -334,7 +351,7 @@ const validateSignupForm = () => {
 // Accessibility
 const trapFocus = (container) => {
   const focusable = container.querySelectorAll(
-    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
   );
   if (!focusable.length) return;
   const first = focusable[0];
@@ -368,14 +385,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = $("signupForm");
   if (form) {
     const inputs = form.querySelectorAll(
-      'input[type="text"], input[type="email"], input[type="url"]'
+      'input[type="text"], input[type="email"], input[type="url"]',
     );
     inputs.forEach((input) =>
-      input.addEventListener("input", validateSignupForm)
+      input.addEventListener("input", validateSignupForm),
     );
     const checkboxes = form.querySelectorAll('input[type="checkbox"]');
     checkboxes.forEach((checkbox) =>
-      checkbox.addEventListener("change", validateSignupForm)
+      checkbox.addEventListener("change", validateSignupForm),
     );
     validateSignupForm();
   }
@@ -456,10 +473,10 @@ function notAuthenticated() {
   }
   if (authButtonsMobile) {
     const notAuthenticated = authButtonsMobile.querySelector(
-      "#notAuthenticatedMobile"
+      "#notAuthenticatedMobile",
     );
     const Authenticated = authButtonsMobile.querySelector(
-      "#authenticatedMobile"
+      "#authenticatedMobile",
     );
 
     hideElement(Authenticated);
