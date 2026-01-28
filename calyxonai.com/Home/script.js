@@ -336,6 +336,7 @@ const validateSignupForm = () => {
   const companyInput = form.querySelector('input[name="company"]');
   const websiteInput = form.querySelector('input[name="website"]');
   const termsCheckbox = $("termsAcceptance");
+  const privacyCheckbox = $("privacyAcceptance");
   const categoryCheckboxes = form.querySelectorAll('input[name="categories"]');
   const isFormValid =
     firstNameInput?.value.trim() &&
@@ -344,6 +345,7 @@ const validateSignupForm = () => {
     companyInput?.value.trim() &&
     websiteInput?.value.trim() &&
     termsCheckbox?.checked &&
+    privacyCheckbox?.checked &&
     Array.from(categoryCheckboxes).some((cb) => cb.checked);
   submitButton.disabled = !isFormValid;
 };

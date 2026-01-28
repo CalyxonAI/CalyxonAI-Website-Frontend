@@ -49,7 +49,10 @@
           <p class="text-sm text-gray-400">
             Already have an account?
             <button
-              onclick="closeModal(); openLoginModal();"
+              onclick="
+                closeModal();
+                openLoginModal();
+              "
               class="text-purple-400 hover:text-purple-300 underline transition-colors"
             >
               Log In
@@ -237,9 +240,36 @@
                   I have read and accept the
                   <a
                     href="#"
-                    onclick="openTermsModal(); return false;"
+                    onclick="
+                      openTermsModal();
+                      return false;
+                    "
                     class="text-purple-400 hover:text-purple-300 underline"
                     >terms and conditions</a
+                  >
+                </span>
+              </label>
+            </div>
+            <!-- Privacy Acceptance -->
+            <div class="mb-6">
+              <label class="flex items-start gap-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  id="privacyAcceptance"
+                  name="privacyAcceptance"
+                  required
+                  class="custom-checkbox w-5 h-5 rounded border-gray-600 text-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
+                />
+                <span class="text-sm">
+                  I have read and accept the
+                  <a
+                    href="#"
+                    onclick="
+                      openPrivacyModal();
+                      return false;
+                    "
+                    class="text-purple-400 hover:text-purple-300 underline"
+                    >Privacy Policy</a
                   >
                 </span>
               </label>
