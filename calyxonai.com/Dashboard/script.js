@@ -178,13 +178,13 @@ const handleSettingsSubmit = async (event) => {
       body: JSON.stringify(userData),
     });
 
-    if (!res.body.success) {
+    if (!res.success) {
       setElementText(
-        document.getElementById("settingsErrorMessage").querySelector("p"),
+        errorMsg.querySelector("p"),
         `ERROR: ${res.body.errorCode} ${res.body.error}` ||
           `HTTP ${res.status}`,
       );
-      showElement("settingsErrorMessage");
+      showElement(errorMsg);
     }
 
     const successMsg = document.getElementById("settingsSuccessMessage");
