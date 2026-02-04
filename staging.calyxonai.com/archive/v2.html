@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calyxon - The intelligence engine for Web3 companies. We track the industry so you don't have to. Discover integrations, customers, and ecosystem opportunities before competitors."
+    />
+    <title>Calyxon — Web3 Opportunity Intelligence</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "deep-indigo": "#2A2B5F",
+              "electric-violet": "#6B5AFF",
+              "neo-mint": "#A2FFDC",
+              "sun-glow": "#FFB454",
+              "warm-gray": "#D3D3D8",
+              "soft-black": "#0C0C11",
+              cloud: "#F7F7FC",
+            },
+            fontFamily: {
+              sora: ["Sora", "sans-serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Global Styles */
+      :root {
+        --sparkle1-x: 0px;
+        --sparkle1-y: 0px;
+        --sparkle2-x: 0px;
+        --sparkle2-y: 0px;
+        --sparkle3-x: 0px;
+        --sparkle3-y: 0px;
+        --sparkle4-x: 0px;
+        --sparkle4-y: 0px;
+        --sparkle5-x: 0px;
+        --sparkle5-y: 0px;
+      }
+
+      * {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #0c0c11 0%, #2a2b5f 100%);
+        color: #f7f7fc;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Sora", sans-serif;
+      }
+
+      /* Glassmorphism Utility */
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      .glass-strong {
+        background: rgba(42, 43, 95, 0.6);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 40px 0 rgba(0, 0, 0, 0.5);
+      }
+
+      /* Animated Background */
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .gradient-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        animation: float 10s ease-in-out infinite;
+      }
+
+      .orb-1 {
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, #6b5aff 0%, transparent 70%);
+        top: -10%;
+        right: -5%;
+        animation-delay: 0s;
+      }
+
+      .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, #a2ffdc 0%, transparent 70%);
+        bottom: 10%;
+        left: -5%;
+        animation-delay: 5s;
+      }
+
+      .orb-3 {
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, #ffb454 0%, transparent 70%);
+        top: 40%;
+        left: 30%;
+        animation-delay: 10s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        25% {
+          transform: translate(50px, -50px) scale(1.3);
+        }
+        50% {
+          transform: translate(-50px, 50px) scale(0.8);
+        }
+        75% {
+          transform: translate(50px, 25px) scale(1.15);
+        }
+      }
+
+      /* Button Styles */
+      .btn-primary {
+        background: #6b5aff;
+        color: white;
+        padding: 0.35rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .btn-primary:hover {
+        background: #5a49e5;
+        transform: translateY(-2px);
+        box-shadow: -11px 7px 6px 2px rgba(107, 90, 255, 0.4);
+        transform: perspective(800px) rotateX(15deg) rotateY(10deg);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #6b5aff;
+        padding: 0.75rem 2rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        border: 2px solid #6b5aff;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(107, 90, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .hero-tagline-anim {
+        font-weight: bold;
+        background-size: 200%;
+        animation: hero-tagline-animation 2s ease-in-out infinite;
+      }
+
+      @keyframes hero-tagline-animation {
+        0%,
+        100% {
+          background-position: 0% center;
+        }
+        50% {
+          background-position: 100% center;
+        }
+      }
+
+      /* Badge Styles */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 0.875rem;
+      }
+
+      .badge-mint {
+        background: #a2ffdc;
+        color: #0c0c11;
+        box-shadow: 0 4px 20px rgba(162, 255, 220, 0.4);
+      }
+
+      .badge-glow {
+        background: #ffb454;
+        color: #0c0c11;
+        box-shadow: 0 4px 20px rgba(255, 180, 84, 0.4);
+      }
+
+      /* Card Hover Effects */
+      .card-lift {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .card-lift:hover {
+        transition-delay: 0ms !important;
+        transform: translateY(-4px) scale(1.02) !important;
+        box-shadow: 0 20px 60px rgba(107, 90, 255, 0.3);
+      }
+
+      #how-it-works .card-lift:hover {
+        transform: scale(1.1) translateY(-40px) translateZ(0) perspective(800px)
+          rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) !important;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+
+      #services .card-lift:hover {
+        transform: translateY(-40px) scale(1.05) rotate(5deg) !important;
+      }
+
+      /* Sticky Navbar Shadow */
+      .navbar-scrolled {
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Modal Styles */
+      .modal-overlay {
+        background: rgba(12, 12, 17, 0.8);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      /* Infinite Scroller */
+      .scroller {
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+      }
+
+      .scroller-content {
+        display: flex;
+        animation: scroll 30s linear infinite;
+      }
+
+      .scroller-content.paused {
+        animation-play-state: paused;
+      }
+
+      .scroller-reverse .scroller-content {
+        animation-direction: reverse;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .scroller-item {
+        flex-shrink: 0;
+        margin-right: 2rem;
+      }
+
+      /* Floating Animation */
+      .float {
+        animation: floating 6s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0%,
+        100% {
+          transform: translateY(0px) perspective(800px) rotateX(30deg)
+            rotateY(-30deg) scale(1.15);
+        }
+        50% {
+          transform: translateY(-40px) perspective(800px) rotateX(30deg)
+            rotateY(-30deg) scale(1.15);
+        }
+      }
+
+      /* Fade In On Scroll */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Radar Animation */
+      .radar-wave {
+        stroke: #6b5aff;
+        fill: none;
+        stroke-width: 2;
+        opacity: 0.6;
+        animation: radar-pulse 3s ease-out infinite;
+      }
+
+      @keyframes radar-pulse {
+        0% {
+          stroke-width: 2;
+          opacity: 0.6;
+          transform: scale(0.8);
+        }
+        50% {
+          stroke-width: 1;
+          opacity: 0.3;
+        }
+        100% {
+          stroke-width: 0.5;
+          opacity: 0;
+          transform: scale(1.5);
+        }
+      }
+
+      /* Mobile menu */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(42, 43, 95, 0);
+        backdrop-filter: blur(15px);
+        transition: right 0.3s ease;
+        z-index: 999;
+        padding: 2rem;
+      }
+
+      .mobile-menu.active {
+        right: 0;
+      }
+
+      .sparkle-grad {
+        fill: url(#sparkle-gradient);
+        stroke: none;
+        position: relative;
+        animation: sparkleScale 1000ms ease infinite;
+      }
+
+      @keyframes sparkleScale {
+        0% {
+          transform: scale(0) rotate(0deg);
+        }
+        50% {
+          transform: scale(1) rotate(90deg);
+        }
+        100% {
+          transform: scale(0) rotate(180deg);
+        }
+      }
+      @keyframes sparkleRotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(180deg);
+        }
+      }
+
+      .sparkle-grad:nth-child(1) {
+        left: var(--sparkle1-x);
+        top: var(--sparkle1-y);
+        animation-delay: 0ms;
+      }
+      .sparkle-grad:nth-child(2) {
+        left: var(--sparkle2-x);
+        top: var(--sparkle2-y);
+        animation-delay: 200ms;
+      }
+      .sparkle-grad:nth-child(3) {
+        left: var(--sparkle3-x);
+        top: var(--sparkle3-y);
+        animation-delay: 400ms;
+      }
+      .sparkle-grad:nth-child(4) {
+        left: var(--sparkle4-x);
+        top: var(--sparkle4-y);
+        animation-delay: 600ms;
+      }
+      .sparkle-grad:nth-child(5) {
+        left: var(--sparkle5-x);
+        top: var(--sparkle5-y);
+        animation-delay: 800ms;
+      }
+
+      /* Input Styles */
+      input,
+      select,
+      textarea {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #f7f7fc;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #6b5aff;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 3px rgba(107, 90, 255, 0.2);
+      }
+
+      input::placeholder {
+        color: rgba(247, 247, 252, 0.5);
+      }
+
+      /* Checkbox Styles */
+      input[type="checkbox"] {
+        width: 1.25rem;
+        height: 1.25rem;
+        cursor: pointer;
+        accent-color: #6b5aff;
+      }
+
+      .pipeline-step {
+        transition: all 0.1s ease-out;
+      }
+
+      /* Pipeline Flow */
+      .pipeline-step::after {
+        content: "→";
+        position: absolute;
+        right: -2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        color: #6b5aff;
+        opacity: 0.5;
+      }
+
+      .pipeline-step:last-child::after {
+        content: "";
+      }
+
+      .pipeline-step:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+
+      .pipeline-step p {
+        z-index: 1000;
+      }
+
+      .hidden-content span,
+      p {
+        color: transparent;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+      }
+
+      /* Success Toast */
+      .success-toast {
+        animation: slideIn 0.3s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .gradient-orb {
+          filter: blur(60px);
+        }
+
+        .pipeline-step::after {
+          content: "↓";
+          right: 50%;
+          bottom: -2rem;
+          top: auto;
+          transform: translateX(50%);
+        }
+      }
+    </style>
+  </head>
+  <body class="font-inter">
+    <!-- ========================================
+         NAVBAR (Sticky, Glass Effect)
+    ========================================= -->
+    <nav
+      id="navbar"
+      class="navbarGlass fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <div class="flex items-center space-x-3">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="20"
+                cy="20"
+                r="18"
+                stroke="#6B5AFF"
+                stroke-width="2"
+              />
+              <path
+                d="M20 10 L20 30 M10 20 L30 20"
+                stroke="#A2FFDC"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle cx="20" cy="20" r="3" fill="#FFB454" />
+            </svg>
+            <span class="text-2xl font-heading font-bold text-neo-mint"
+              >Calyxon</span
+            >
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden lg:flex items-center space-x-8">
+            <a
+              href="#home"
+              class="text-white hover:text-sun-glow transition-colors font-medium"
+              >Home</a
+            >
+            <a
+              href="#partners"
+              class="text-white hover:text-sun-glow transition-colors font-medium"
+              >Testimonials</a
+            >
+            <a
+              href="#how-it-works"
+              class="text-white hover:text-sun-glow transition-colors font-medium"
+              >How it works</a
+            >
+            <a
+              href="#pricing"
+              class="text-white hover:text-sun-glow transition-colors font-medium"
+              >Pricing</a
+            >
+            <a
+              href="#about-calyxon"
+              class="text-white hover:text-sun-glow transition-colors font-medium"
+              >About</a
+            >
+            <button
+              onclick="openModal()"
+              class="btn-primary"
+              aria-label="Sign up for Calyxon"
+            >
+              Sign up
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-btn"
+            class="lg:hidden text-soft-black"
+            aria-label="Open mobile menu"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="flex items-center space-x-3">
+        <svg
+          width="40"
+          height="40"
+          viewBox="0 0 40 40"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="20" cy="20" r="18" stroke="#6B5AFF" stroke-width="2" />
+          <path
+            d="M20 10 L20 30 M10 20 L30 20"
+            stroke="#A2FFDC"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <circle cx="20" cy="20" r="3" fill="#FFB454" />
+        </svg>
+        <span class="text-2xl font-heading font-bold text-neo-mint"
+          >Calyxon</span
+        >
+      </div>
+      <button
+        id="mobile-menu-close"
+        class="absolute top-6 right-6 text-white"
+        aria-label="Close mobile menu"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="flex flex-col space-y-6 mt-16">
+        <a
+          href="#home"
+          class="text-white text-xl font-heading hover:text-neo-mint transition-colors"
+          >Home</a
+        >
+        <a
+          href="#partners"
+          class="text-white text-xl font-heading hover:text-neo-mint transition-colors"
+          >Partners & Testimonials</a
+        >
+        <a
+          href="#how-it-works"
+          class="text-white text-xl font-heading hover:text-neo-mint transition-colors"
+          >How it works</a
+        >
+        <a
+          href="#pricing"
+          class="text-white text-xl font-heading hover:text-neo-mint transition-colors"
+          >Pricing</a
+        >
+        <a
+          href="#about-calyxon"
+          class="text-white text-xl font-heading hover:text-neo-mint transition-colors"
+          >About Calyxon</a
+        >
+        <a
+          href="#about-us"
+          class="text-white text-xl font-heading hover:text-neo-mint transition-colors"
+          >About Us</a
+        >
+        <button onclick="openModal()" class="btn-primary mt-4">Sign up</button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         HOME / HERO SECTION
+    ========================================= -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4 overflow-hidden"
+    >
+      <!-- Animated Background -->
+      <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+
+        <!-- Radar SVG Animation -->
+        <svg
+          class="absolute top-1/4 right-1/4 w-64 h-64 opacity-20"
+          viewBox="0 0 200 200"
+        >
+          <circle
+            class="radar-wave"
+            cx="100"
+            cy="100"
+            r="30"
+            style="animation-delay: 0s"
+          />
+          <circle
+            class="radar-wave"
+            cx="100"
+            cy="100"
+            r="30"
+            style="animation-delay: 1s"
+          />
+          <circle
+            class="radar-wave"
+            cx="100"
+            cy="100"
+            r="30"
+            style="animation-delay: 2s"
+          />
+        </svg>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="container mx-auto relative z-10 py-20 px-4">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Column: Text -->
+          <div class="text-center lg:text-left">
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-sora font-bold mb-6 leading-tight relative"
+            >
+              <div class="w-full h-full absolute">
+                <i
+                  data-lucide="sparkle"
+                  class="w-[35px] h-[35px] sparkle-grad"
+                ></i>
+                <i
+                  data-lucide="sparkle"
+                  class="w-[35px] h-[35px] sparkle-grad"
+                ></i>
+                <i
+                  data-lucide="sparkle"
+                  class="w-[35px] h-[35px] sparkle-grad"
+                ></i>
+                <i
+                  data-lucide="sparkle"
+                  class="w-[35px] h-[35px] sparkle-grad"
+                ></i>
+                <i
+                  data-lucide="sparkle"
+                  class="w-[35px] h-[35px] sparkle-grad"
+                ></i>
+                <svg width="0" height="0">
+                  <defs>
+                    <linearGradient id="sparkle-gradient" x1="0" x2="1">
+                      <stop offset="0%" stop-color="#6b5aff" />
+                      <stop offset="100%" stop-color="#fdd35f" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="text-cloud">Calyxon</span>
+              <br />
+              <span
+                class="bg-gradient-to-r from-electric-violet to-neo-mint bg-clip-text text-transparent"
+                >Your Web3 Opportunity Engine</span
+              >
+            </h1>
+
+            <p
+              class="text-xl sm:text-2xl bg-gradient-to-r from-neo-mint via-sun-glow to-neo-mint bg-clip-text text-transparent font-semibold mb-4 hero-tagline-anim"
+            >
+              We track the industry — so you don't have to.
+            </p>
+
+            <p class="text-lg text-warm-gray mb-3 italic">
+              Always searching for opportunities.
+            </p>
+
+            <p
+              class="text-base sm:text-lg text-cloud/80 mb-8 max-w-xl mx-auto lg:mx-0"
+            >
+              The intelligence engine for Web3 companies, helping Business
+              Development, partnerships, and growth teams discover integrations,
+              customers, and ecosystem opportunities before competitors.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            >
+              <button onclick="openModal()" class="btn-primary">
+                Get Private Beta
+              </button>
+              <a href="#how-it-works" class="btn-secondary">See How it Works</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Animated Opportunity Card -->
+          <div class="flex justify-center lg:justify-end">
+            <div class="glass card-lift float p-6 rounded-2xl max-w-md w-full">
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-br from-electric-violet to-neo-mint flex items-center justify-center text-2xl font-bold"
+                  >
+                    A
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-sora font-bold text-cloud">
+                      Acme Protocol
+                    </h3>
+                    <p class="text-sm text-warm-gray">DeFi Infrastructure</p>
+                  </div>
+                </div>
+                <div class="badge badge-glow">94</div>
+              </div>
+
+              <div class="mb-4">
+                <span
+                  class="inline-block px-3 py-1 bg-neo-mint/20 text-neo-mint text-xs font-semibold rounded-full border border-neo-mint/30 mb-2"
+                >
+                  High Priority
+                </span>
+                <span
+                  class="inline-block px-3 py-1 bg-sun-glow/20 text-sun-glow text-xs font-semibold rounded-full border border-sun-glow/30 mb-2 ml-2"
+                >
+                  Partnership
+                </span>
+              </div>
+
+              <p class="text-sm text-cloud/90 mb-4">
+                Launched new SDK targeting multi-chain integrations. Public
+                roadmap shows compatibility layer release in Q1. Engineering
+                team actively hiring integration specialists.
+              </p>
+
+              <div
+                class="flex items-center justify-between text-xs text-warm-gray"
+              >
+                <span>3 signals detected</span>
+                <a href="#" class="text-electric-violet hover:underline"
+                  >View Details →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         OUR SERVICES SECTION
+    ========================================= -->
+    <section id="services" class="py-20 px-4 relative">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl sm:text-5xl font-sora font-bold text-cloud mb-4">
+            Our Services
+          </h2>
+          <p class="text-lg text-warm-gray max-w-2xl mx-auto">
+            Comprehensive intelligence solutions designed to accelerate your
+            Web3 growth
+          </p>
+        </div>
+
+        <!-- Service Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <!-- Service 1 -->
+          <div class="glass card-lift p-6 rounded-xl fade-in">
+            <div
+              class="w-14 h-14 rounded-lg bg-electric-violet/20 flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-electric-violet"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Automated Signal Collection
+            </h3>
+            <p class="text-warm-gray">
+              Continuous monitoring across GitHub, social channels, news, and
+              on-chain activity to capture every opportunity.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div
+            class="glass card-lift p-6 rounded-xl fade-in"
+            style="transition-delay: 0.1s"
+          >
+            <div
+              class="w-14 h-14 rounded-lg bg-neo-mint/20 flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-neo-mint"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              AI Scoring & Reasoning
+            </h3>
+            <p class="text-warm-gray">
+              Machine learning models rank opportunities by relevance and
+              provide clear reasoning for every recommendation.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div
+            class="glass card-lift p-6 rounded-xl fade-in"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              class="w-14 h-14 rounded-lg bg-sun-glow/20 flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-sun-glow"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Weekly Opportunity Digest
+            </h3>
+            <p class="text-warm-gray">
+              Curated insights delivered directly to your inbox, saving hours of
+              manual research every week.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div
+            class="glass card-lift p-6 rounded-xl fade-in"
+            style="transition-delay: 0.3s"
+          >
+            <div
+              class="w-14 h-14 rounded-lg bg-electric-violet/20 flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-electric-violet"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Source-Traceable Evidence
+            </h3>
+            <p class="text-warm-gray">
+              Every insight includes direct links to original sources for
+              verification and deeper research.
+            </p>
+          </div>
+
+          <!-- Service 5 -->
+          <div
+            class="glass card-lift p-6 rounded-xl fade-in"
+            style="transition-delay: 0.4s"
+          >
+            <div
+              class="w-14 h-14 rounded-lg bg-neo-mint/20 flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-neo-mint"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Custom Watchlists
+            </h3>
+            <p class="text-warm-gray">
+              Track specific protocols, ecosystems, or technologies that matter
+              most to your business strategy.
+            </p>
+          </div>
+
+          <!-- Service 6 -->
+          <div
+            class="glass card-lift p-6 rounded-xl fade-in"
+            style="transition-delay: 0.5s"
+          >
+            <div
+              class="w-14 h-14 rounded-lg bg-sun-glow/20 flex items-center justify-center mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-sun-glow"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Pilot Onboarding & Support
+            </h3>
+            <p class="text-warm-gray">
+              White-glove setup and training to ensure your team extracts
+              maximum value from day one.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pipeline Visualization -->
+        <div
+          class="glass-strong p-8 rounded-2xl max-w-4xl mx-auto relative overflow-hidden"
+        >
+          <div
+            class="absolute w-full h-full top-0 right-0 z-[100]"
+            id="pipeline-hover-gradient"
+          >
+            <div
+              class="relative w-[100px] h-[100px] rounded-full bg-[radial-gradient(circle_at_center,_#A2FFDC_25%,_rgba(42,43,95,0)_60%)] hidden"
+            ></div>
+            <script>
+              let pl_hov_grad = document.getElementById(
+                "pipeline-hover-gradient"
+              );
+              let child = pl_hov_grad.children[0];
+              pl_hov_grad.onmousemove = (e) => {
+                child.classList.remove("hidden");
+                const parentRect = pl_hov_grad.getBoundingClientRect();
+                const childRect = child.getBoundingClientRect();
+                const mouseX = e.clientX - parentRect.left;
+                const mouseY = e.clientY - parentRect.top;
+                child.style.top = mouseY - childRect.height / 2 + "px";
+                child.style.left = mouseX - childRect.width / 2 + "px";
+              };
+              pl_hov_grad.onmouseleave = (e) => {
+                child.classList.add("hidden");
+              };
+            </script>
+          </div>
+          <h3 class="text-2xl font-sora font-bold text-center text-cloud mb-8">
+            Our Intelligence Pipeline
+          </h3>
+          <div class="grid md:grid-cols-3 gap-8 md:gap-4 relative">
+            <div class="pipeline-step relative">
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 mx-auto rounded-full bg-electric-violet/30 flex items-center justify-center mb-4 text-2xl"
+                >
+                  📡
+                </div>
+                <h4 class="text-lg font-sora font-bold text-cloud mb-2">
+                  Collect
+                </h4>
+                <p class="text-sm text-warm-gray">Scan 10,000+ sources daily</p>
+              </div>
+            </div>
+            <div class="pipeline-step relative">
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 mx-auto rounded-full bg-neo-mint/30 flex items-center justify-center mb-4 text-2xl"
+                >
+                  🧠
+                </div>
+                <h4 class="text-lg font-sora font-bold text-cloud mb-2">
+                  Analyze
+                </h4>
+                <p class="text-sm text-warm-gray">AI scoring & filtering</p>
+              </div>
+            </div>
+            <div class="pipeline-step relative">
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 mx-auto rounded-full bg-sun-glow/30 flex items-center justify-center mb-4 text-2xl"
+                >
+                  📬
+                </div>
+                <h4 class="text-lg font-sora font-bold text-cloud mb-2">
+                  Deliver
+                </h4>
+                <p class="text-sm text-warm-gray">Weekly curated digest</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PARTNERS & TESTIMONIALS SECTION
+    ========================================= -->
+    <section id="partners" class="py-20 px-4 relative overflow-hidden">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl sm:text-5xl font-sora font-bold text-cloud mb-4">
+            Trusted by Web3 Leaders
+          </h2>
+          <p class="text-lg text-warm-gray">
+            Partnering with innovative teams across the ecosystem
+          </p>
+        </div>
+
+        <!-- Partners Infinite Scroller -->
+        <div class="mb-20">
+          <h3
+            class="text-2xl font-sora font-semibold text-center text-cloud mb-8"
+          >
+            Our Partners
+          </h3>
+          <div class="scroller" id="partners-scroller">
+            <div class="scroller-content">
+              <!-- Partners will be injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials Infinite Scroller (Reverse Direction) -->
+        <div>
+          <h3
+            class="text-2xl font-sora font-semibold text-center text-cloud mb-8"
+          >
+            What Teams Are Saying
+          </h3>
+          <div class="scroller scroller-reverse" id="testimonials-scroller">
+            <div class="scroller-content">
+              <!-- Testimonials will be injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         HOW IT WORKS SECTION
+    ========================================= -->
+    <section id="how-it-works" class="py-20 px-4 relative">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl sm:text-5xl font-sora font-bold text-cloud mb-4">
+            How It Works
+          </h2>
+          <p class="text-lg text-warm-gray max-w-2xl mx-auto">
+            Three simple steps to transform how your team discovers
+            opportunities
+          </p>
+        </div>
+
+        <!-- Steps -->
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <!-- Step 1 -->
+          <div
+            class="glass card-lift p-8 rounded-2xl fade-in text-center relative"
+          >
+            <div
+              class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-electric-violet flex items-center justify-center text-white font-bold text-xl"
+            >
+              1
+            </div>
+            <div
+              class="w-20 h-20 mx-auto rounded-full bg-electric-violet/20 flex items-center justify-center mb-6 mt-4"
+            >
+              <svg
+                class="w-10 h-10 text-electric-violet"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"
+                />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-4">
+              Collect
+            </h3>
+            <p class="text-warm-gray mb-4">
+              Our engine continuously monitors thousands of sources across Web3:
+            </p>
+            <ul class="text-sm text-cloud/80 text-left space-y-2">
+              <li>• GitHub repositories & commits</li>
+              <li>• Social media & community forums</li>
+              <li>• Protocol announcements</li>
+              <li>• On-chain activity & events</li>
+            </ul>
+            <div
+              class="mt-6 p-3 bg-soft-black/50 rounded-lg border border-electric-violet/30"
+            >
+              <code class="text-xs text-neo-mint"
+                >→ 10,000+ sources scanned daily</code
+              >
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="glass card-lift p-8 rounded-2xl fade-in text-center relative"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-neo-mint flex items-center justify-center text-soft-black font-bold text-xl"
+            >
+              2
+            </div>
+            <div
+              class="w-20 h-20 mx-auto rounded-full bg-neo-mint/20 flex items-center justify-center mb-6 mt-4"
+            >
+              <svg
+                class="w-10 h-10 text-neo-mint"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-4">
+              Analyze
+            </h3>
+            <p class="text-warm-gray mb-4">
+              AI-powered scoring and reasoning filters signal from noise:
+            </p>
+            <ul class="text-sm text-cloud/80 text-left space-y-2">
+              <li>• Relevance scoring (0-100)</li>
+              <li>• Intent classification</li>
+              <li>• Contextual reasoning</li>
+              <li>• Priority ranking</li>
+            </ul>
+            <div
+              class="mt-6 p-3 bg-soft-black/50 rounded-lg border border-neo-mint/30"
+            >
+              <code class="text-xs text-sun-glow">→ 97% noise reduction</code>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="glass card-lift p-8 rounded-2xl fade-in text-center relative"
+            style="transition-delay: 0.4s"
+          >
+            <div
+              class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-sun-glow flex items-center justify-center text-soft-black font-bold text-xl"
+            >
+              3
+            </div>
+            <div
+              class="w-20 h-20 mx-auto rounded-full bg-sun-glow/20 flex items-center justify-center mb-6 mt-4"
+            >
+              <svg
+                class="w-10 h-10 text-sun-glow"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
+                />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-4">
+              Deliver
+            </h3>
+            <p class="text-warm-gray mb-4">
+              Receive curated insights in your inbox every week:
+            </p>
+            <ul class="text-sm text-cloud/80 text-left space-y-2">
+              <li>• Top 10 opportunities</li>
+              <li>• AI-generated summaries</li>
+              <li>• Direct source links</li>
+              <li>• Action recommendations</li>
+            </ul>
+            <div
+              class="mt-6 p-3 bg-soft-black/50 rounded-lg border border-sun-glow/30"
+            >
+              <code class="text-xs text-electric-violet"
+                >→ 15+ hours saved weekly</code
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PRICING SECTION
+    ========================================= -->
+    <section id="pricing" class="py-20 px-4 relative">
+      <div class="container mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl sm:text-5xl font-sora font-bold text-cloud mb-4">
+            Simple, Transparent Pricing
+          </h2>
+          <p class="text-lg text-warm-gray">
+            Choose the plan that fits your team size and growth stage
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto relative">
+          <!-- Starter -->
+          <div class="glass card-lift p-8 rounded-2xl fade-in">
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-2">
+              Starter
+            </h3>
+            <p class="text-warm-gray mb-6">
+              Perfect for small teams getting started
+            </p>
+            <div class="mb-6">
+              <span class="text-5xl font-bold text-cloud">Free</span>
+              <span class="text-warm-gray"></span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start">
+                <svg
+                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">Weekly opportunity digest</span>
+              </li>
+              <li class="flex items-start">
+                <svg
+                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">Up to 5 opportunities/week</span>
+              </li>
+              <li class="flex items-start">
+                <svg
+                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">Basic Opportunity Scanning</span>
+              </li>
+              <li class="flex items-start">
+                <svg
+                  class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">Email support</span>
+              </li>
+            </ul>
+            <button onclick="openModal()" class="w-full btn-primary">
+              Join Alpha
+            </button>
+          </div>
+
+          <!-- Pro (Featured) -->
+          <div
+            class="glass-strong card-lift p-8 rounded-2xl fade-in border-2 border-electric-violet relative"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              class="absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-electric-violet rounded-full text-xs font-bold text-white"
+            >
+              Coming Soon
+            </div>
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-2">Pro</h3>
+            <p class="text-warm-gray mb-6">
+              For growing teams scaling their BD efforts
+            </p>
+            <div
+              class="absolute w-[90%] h-[70%] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-32%] rounded-xl backdrop-blur-[10px] bg-[rgba(0,0,0,0.55)]"
+            ></div>
+            <div class="hidden-content">
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-cloud">$XXX</span>
+                <span class="text-warm-gray">/month</span>
+              </div>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Daily opportunity updates</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Unlimited opportunities</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">10 custom watchlists</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Priority support & onboarding</span>
+                </li>
+              </ul>
+              <button onclick="openModal()" class="w-full btn-primary">
+                Start Free Trial
+              </button>
+            </div>
+          </div>
+
+          <!-- Team -->
+          <div
+            class="glass card-lift p-8 rounded-2xl fade-in relative"
+            style="transition-delay: 0.4s"
+          >
+            <div
+              class="absolute -top-3 right-4 px-3 py-1 bg-sun-glow/20 border border-sun-glow rounded-full text-xs font-bold text-sun-glow"
+            >
+              Coming Soon
+            </div>
+            <h3 class="text-2xl font-sora font-bold text-cloud mb-2">
+              Enterprise
+            </h3>
+            <p class="text-warm-gray mb-6">
+              For organizations with complex needs
+            </p>
+            <div
+              class="absolute w-[90%] h-[70%] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-32%] rounded-xl backdrop-blur-[10px] bg-[rgba(0,0,0,0.7)]"
+            ></div>
+            <div class="hidden-content">
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-cloud">$XXX</span>
+              </div>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Real-time opportunity alerts</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Custom AI model training</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Unlimited watchlists & users</span>
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="w-6 h-6 text-neo-mint mr-2 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span class="text-cloud">Dedicated success manager</span>
+                </li>
+              </ul>
+              <button onclick="openModal()" class="w-full btn-primary">
+                Start Free Trial
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-warm-gray mt-8 text-sm">
+          All plans include a 14-day free trial. No credit card required.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================
+         ABOUT CALYXON SECTION
+    ========================================= -->
+    <section id="about-calyxon" class="py-20 px-4 relative">
+      <div class="container mx-auto max-w-4xl">
+        <div class="glass-strong p-10 rounded-2xl">
+          <h2
+            class="text-4xl sm:text-5xl font-sora font-bold text-cloud mb-6 text-center"
+          >
+            About Calyxon
+          </h2>
+
+          <p class="text-lg text-cloud/90 mb-6 leading-relaxed">
+            Calyxon is the intelligence engine for Web3 companies, helping
+            Business Development, partnerships, and growth teams discover
+            integrations, customers, and ecosystem opportunities before
+            competitors. By combining automated data collection with AI-driven
+            signal scoring, we deliver clear, actionable weekly insights that
+            save time, reduce noise, and accelerate growth.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-6 mt-8">
+            <div class="glass p-6 rounded-xl">
+              <h3
+                class="text-xl font-sora font-bold text-cloud mb-3 flex items-center"
+              >
+                <span class="text-2xl mr-2">🎯</span> Our Mission
+              </h3>
+              <p class="text-warm-gray">
+                To empower Web3 teams with the intelligence they need to
+                identify and act on opportunities faster than ever before.
+              </p>
+            </div>
+
+            <div class="glass p-6 rounded-xl">
+              <h3
+                class="text-xl font-sora font-bold text-cloud mb-3 flex items-center"
+              >
+                <span class="text-2xl mr-2">⚡</span> Why Calyxon?
+              </h3>
+              <p class="text-warm-gray">
+                Traditional research is too slow. We automate the discovery
+                process so your team can focus on building relationships.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 p-6 bg-soft-black/40 rounded-xl border border-electric-violet/30"
+          >
+            <h3 class="text-xl font-sora font-bold text-cloud mb-4">
+              Key Benefits
+            </h3>
+            <ul class="grid sm:grid-cols-2 gap-3">
+              <li class="flex items-start">
+                <svg
+                  class="w-5 h-5 text-neo-mint mr-2 flex-shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud"
+                  >Weekly email digest of opportunities</span
+                >
+              </li>
+              <li class="flex items-start">
+                <svg
+                  class="w-5 h-5 text-neo-mint mr-2 flex-shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">AI-powered scoring and reasoning</span>
+              </li>
+              <li class="flex items-start">
+                <svg
+                  class="w-5 h-5 text-neo-mint mr-2 flex-shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">Source-traceable evidence</span>
+              </li>
+              <li class="flex items-start">
+                <svg
+                  class="w-5 h-5 text-neo-mint mr-2 flex-shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span class="text-cloud">Manual pilot onboarding support</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         ABOUT US SECTION
+    ========================================= -->
+    <section id="about-us" class="py-20 px-4 relative">
+      <div class="container mx-auto max-w-4xl">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl sm:text-5xl font-sora font-bold text-cloud mb-4">
+            About Us
+          </h2>
+          <p class="text-lg text-warm-gray">
+            Built by Web3 natives, for Web3 builders
+          </p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl mb-8">
+          <p class="text-lg text-cloud/90 mb-4 leading-relaxed">
+            We're a team of engineers, data scientists, and business development
+            professionals who have experienced the pain of manual opportunity
+            research firsthand. After spending countless hours scouring GitHub,
+            Twitter, Discord, and news sites looking for partnership
+            opportunities, we knew there had to be a better way.
+          </p>
+          <p class="text-lg text-cloud/90 leading-relaxed">
+            That's why we built Calyxon: to automate the tedious parts of
+            business development and surface the insights that matter. Our
+            mission is to help Web3 teams move faster, make better decisions,
+            and focus on what they do best—building relationships and growing
+            their ecosystems.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="glass p-6 rounded-xl text-center">
+            <div class="text-4xl mb-3">🚀</div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Innovation First
+            </h3>
+            <p class="text-sm text-warm-gray">
+              Pushing the boundaries of what's possible with AI and data
+            </p>
+          </div>
+          <div class="glass p-6 rounded-xl text-center">
+            <div class="text-4xl mb-3">🤝</div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Customer Obsessed
+            </h3>
+            <p class="text-sm text-warm-gray">
+              Your success is our success. We're here to help you grow
+            </p>
+          </div>
+          <div class="glass p-6 rounded-xl text-center">
+            <div class="text-4xl mb-3">🌐</div>
+            <h3 class="text-xl font-sora font-bold text-cloud mb-2">
+              Web3 Native
+            </h3>
+            <p class="text-sm text-warm-gray">
+              We understand the ecosystem because we live and breathe it
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <p class="text-cloud mb-4">
+            Interested in learning more or have questions?
+          </p>
+          <a
+            href="mailto:hello@calyxon.io"
+            class="text-electric-violet hover:text-neo-mint transition-colors font-semibold text-lg"
+          >
+            hello@calyxon.io
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+    <footer class="py-12 px-4 border-t border-warm-gray/20">
+      <div class="container mx-auto">
+        <!-- Main Footer Content -->
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <!-- Left: Logo & Motto -->
+          <div>
+            <div class="flex items-center space-x-3 mb-4">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="18" cy="18" r="16" fill="#6B5AFF" opacity="0.2" />
+                <path
+                  d="M18 6 L28 16 L18 26 L8 16 Z"
+                  fill="#A2FFDC"
+                  opacity="0.8"
+                />
+                <circle cx="18" cy="16" r="4" fill="#FFB454" />
+              </svg>
+              <span class="text-xl font-sora font-bold text-cloud"
+                >Calyxon</span
+              >
+            </div>
+            <p class="text-warm-gray text-sm italic mb-4">
+              Always searching for opportunities.
+            </p>
+            <p class="text-warm-gray/70 text-sm">
+              The intelligence engine for Web3 growth teams.
+            </p>
+          </div>
+
+          <!-- Middle: Quick Links -->
+          <div>
+            <h4 class="font-sora font-bold text-cloud mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#home"
+                  class="text-warm-gray hover:text-electric-violet transition-colors text-sm"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-warm-gray hover:text-electric-violet transition-colors text-sm"
+                  >Our Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#how-it-works"
+                  class="text-warm-gray hover:text-electric-violet transition-colors text-sm"
+                  >How it Works</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#pricing"
+                  class="text-warm-gray hover:text-electric-violet transition-colors text-sm"
+                  >Pricing</a
+                >
+              </li>
+            </ul>
+            <div class="mt-4 space-y-2">
+              <a
+                href="#"
+                class="text-warm-gray/70 hover:text-electric-violet transition-colors text-xs block"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-warm-gray/70 hover:text-electric-violet transition-colors text-xs block"
+                >Terms of Service</a
+              >
+            </div>
+          </div>
+
+          <!-- Right: Newsletter & Social -->
+          <div>
+            <h4 class="font-sora font-bold text-cloud mb-4">Stay Updated</h4>
+            <p class="text-warm-gray text-sm mb-3">
+              Join our mailing list for product updates
+            </p>
+            <div class="flex gap-2 mb-6">
+              <input
+                type="email"
+                placeholder="your@email.com"
+                class="flex-1 text-sm"
+              />
+              <button
+                class="px-4 py-2 bg-electric-violet hover:bg-electric-violet/80 text-white rounded-lg text-sm font-semibold transition-colors"
+              >
+                Subscribe
+              </button>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-electric-violet/20 transition-colors"
+                aria-label="Twitter"
+              >
+                <svg
+                  class="w-5 h-5 text-cloud"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-electric-violet/20 transition-colors"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  class="w-5 h-5 text-cloud"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+                  />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-electric-violet/20 transition-colors"
+                aria-label="Discord"
+              >
+                <svg
+                  class="w-5 h-5 text-cloud"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="pt-8 border-t border-warm-gray/20 text-center">
+          <p class="text-warm-gray/70 text-sm">
+            &copy; 2024 Calyxon. All rights reserved. Built for the Web3
+            ecosystem.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========================================
+         EMAIL SIGNUP MODAL
+    ========================================= -->
+    <div
+      id="signup-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4"
+      role="dialog"
+      aria-labelledby="modal-title"
+      aria-modal="true"
+    >
+      <div
+        class="glass-strong rounded-2xl max-w-2xl w-full modal-content p-8 relative"
+      >
+        <!-- Close Button -->
+        <button
+          onclick="closeModal()"
+          class="absolute top-4 right-4 text-warm-gray hover:text-cloud transition-colors focus:outline-none focus:ring-2 focus:ring-electric-violet rounded"
+          aria-label="Close modal"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <!-- Modal Content -->
+        <div id="signup-form-container">
+          <h2
+            id="modal-title"
+            class="text-3xl font-sora font-bold text-cloud mb-2"
+          >
+            Join the Calyxon Beta
+          </h2>
+          <p class="text-warm-gray mb-6">
+            Get early access to the Web3 opportunity engine
+          </p>
+
+          <form id="signup-form" class="space-y-4">
+            <!-- Email -->
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Email Address *</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="you@company.com"
+                class="w-full"
+              />
+            </div>
+
+            <!-- Company Name -->
+            <div>
+              <label
+                for="company"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Company Name *</label
+              >
+              <input
+                type="text"
+                id="company"
+                name="company"
+                required
+                placeholder="Your Company"
+                class="w-full"
+              />
+            </div>
+
+            <!-- Role/Title -->
+            <div>
+              <label
+                for="role"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Role / Title *</label
+              >
+              <input
+                type="text"
+                id="role"
+                name="role"
+                required
+                placeholder="e.g., Head of BD, Partner Manager"
+                class="w-full"
+              />
+            </div>
+
+            <!-- Company Size -->
+            <div>
+              <label
+                for="company-size"
+                class="block text-sm font-semibold text-cloud mb-2"
+                >Company Size</label
+              >
+              <select id="company-size" name="company-size" class="w-full">
+                <option value="">Select size</option>
+                <option value="1-10">1-10 employees</option>
+                <option value="11-50">11-50 employees</option>
+                <option value="51-200">51-200 employees</option>
+                <option value="201-1000">201-1000 employees</option>
+                <option value="1000+">1000+ employees</option>
+              </select>
+            </div>
+
+            <!-- Main Interest (Checkboxes) -->
+            <div>
+              <label class="block text-sm font-semibold text-cloud mb-2"
+                >Main Interest (select all that apply)</label
+              >
+              <div class="space-y-2">
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="partnerships"
+                    class="mr-2"
+                  />
+                  <span>Partnerships</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="integrations"
+                    class="mr-2"
+                  />
+                  <span>Integrations</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="developer-tools"
+                    class="mr-2"
+                  />
+                  <span>Developer Tools</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="defi-leads"
+                    class="mr-2"
+                  />
+                  <span>DeFi Leads</span>
+                </label>
+                <label class="flex items-center text-cloud cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="interest"
+                    value="other"
+                    class="mr-2"
+                  />
+                  <span>Other</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- GDPR Consent -->
+            <div>
+              <label class="flex items-start text-cloud cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="gdpr-consent"
+                  name="gdpr-consent"
+                  required
+                  class="mr-2 mt-1"
+                />
+                <span class="text-sm"
+                  >I agree to receive communications from Calyxon and understand
+                  that I can unsubscribe at any time. *</span
+                >
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full btn-primary mt-6">
+              Join the Waitlist
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Message (Hidden by Default) -->
+        <div id="success-message" class="hidden">
+          <div class="text-center">
+            <div
+              class="w-20 h-20 mx-auto rounded-full bg-neo-mint/20 flex items-center justify-center mb-6"
+            >
+              <svg
+                class="w-10 h-10 text-neo-mint"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 class="text-3xl font-sora font-bold text-cloud mb-4">
+              You're on the Waitlist!
+            </h3>
+            <div
+              class="inline-block px-6 py-2 bg-neo-mint/20 text-neo-mint font-semibold rounded-full border border-neo-mint/30 mb-6"
+            >
+              Beta Access Pending
+            </div>
+            <p class="text-warm-gray mb-6">
+              Thank you for your interest in Calyxon. We'll be in touch soon
+              with your early access credentials.
+            </p>
+
+            <!-- Weekly Email Preview -->
+            <div class="glass p-6 rounded-xl text-left mt-6">
+              <h4 class="text-xl font-sora font-bold text-cloud mb-4">
+                Here's a preview of your weekly digest:
+              </h4>
+              <div id="email-preview" class="space-y-3">
+                <!-- Opportunities will be injected by JS -->
+              </div>
+            </div>
+
+            <button onclick="closeModal()" class="mt-6 btn-primary">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script>
+      function getRandomInt(min, max) {
+        min = Math.ceil(min);
+        max = Math.floor(max);
+        return Math.floor(Math.random() * (max - min)) + min;
+      }
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      lucide.createIcons({
+        attrs: { class: ["sparkle-grad"] },
+      });
+      setInterval(() => {
+        const root = document.documentElement;
+        const sparkleDiv =
+          document.getElementsByClassName("lucide-sparkle")[0].parentElement;
+        root.style.setProperty("--sparkle1-x", getRandomInt(-5, 70) + "%");
+        root.style.setProperty("--sparkle1-y", getRandomInt(-20, 0) + "px");
+        sleep(200);
+        root.style.setProperty("--sparkle2-x", getRandomInt(-5, 70) + "%");
+        root.style.setProperty("--sparkle2-y", getRandomInt(-20, 0) + "px");
+        sleep(400);
+        root.style.setProperty("--sparkle3-x", getRandomInt(-5, 70) + "%");
+        root.style.setProperty("--sparkle3-y", getRandomInt(-20, 0) + "px");
+        sleep(600);
+        root.style.setProperty("--sparkle4-x", getRandomInt(-5, 70) + "%");
+        root.style.setProperty("--sparkle4-y", getRandomInt(30, 40) + "%");
+        sleep(800);
+        root.style.setProperty("--sparkle5-x", getRandomInt(-5, 70) + "%");
+        root.style.setProperty("--sparkle5-y", getRandomInt(30, 40) + "%");
+      }, 1000);
+
+      // ============================================
+      // DATA: Partners & Testimonials
+      // TODO: Replace with real data from API/CMS
+      // ============================================
+
+      const partnersData = [
+        { name: "Ethereum Foundation", logo: "EF" },
+        { name: "Polygon Labs", logo: "PL" },
+        { name: "Chainlink", logo: "CL" },
+        { name: "Uniswap Labs", logo: "UL" },
+        { name: "Arbitrum", logo: "AR" },
+        { name: "Optimism", logo: "OP" },
+        { name: "Avalanche", logo: "AV" },
+        { name: "Cosmos Hub", logo: "CH" },
+        { name: "Near Protocol", logo: "NP" },
+        { name: "Solana Foundation", logo: "SF" },
+        { name: "Polkadot", logo: "PD" },
+        { name: "Filecoin", logo: "FC" },
+      ];
+
+      const testimonialsData = [
+        {
+          quote:
+            "Calyxon has transformed how we identify partnership opportunities. We're reaching out to the right teams weeks before our competitors.",
+          name: "Sarah Chen",
+          title: "Head of BD, DeFi Protocol",
+        },
+        {
+          quote:
+            "The AI scoring is incredibly accurate. We've tripled our qualified leads while spending less time on research.",
+          name: "Marcus Rodriguez",
+          title: "Partnerships Lead, Layer 2 Solution",
+        },
+        {
+          quote:
+            "Finally, a tool that understands the Web3 ecosystem. The weekly digest has become essential reading for our entire team.",
+          name: "Emily Nakamoto",
+          title: "VP Growth, NFT Platform",
+        },
+        {
+          quote:
+            "We closed three major integrations last quarter, all discovered through Calyxon. The ROI is undeniable.",
+          name: "David Kim",
+          title: "Co-founder, Cross-chain Bridge",
+        },
+        {
+          quote:
+            "The source-traceable evidence gives us confidence that every opportunity is legitimate. No more chasing ghosts.",
+          name: "Lisa Anderson",
+          title: "Director of Strategy, DAO Tooling",
+        },
+        {
+          quote:
+            "Calyxon helped us identify an emerging ecosystem before it exploded. That early positioning was game-changing.",
+          name: "James Wu",
+          title: "Business Development, Wallet Provider",
+        },
+      ];
+
+      const sampleOpportunities = [
+        {
+          company: "Acme Protocol",
+          badge: 94,
+          category: "Partnership",
+          summary:
+            "Launched new SDK targeting multi-chain integrations. Public roadmap shows compatibility layer release in Q1.",
+        },
+        {
+          company: "Vertex Network",
+          badge: 89,
+          category: "Integration",
+          summary:
+            "Announced developer grants program. Actively seeking infrastructure partners for mainnet launch.",
+        },
+        {
+          company: "Prism Labs",
+          badge: 87,
+          category: "Customer",
+          summary:
+            "Raised Series A to expand enterprise offerings. Team hiring for BD roles focused on protocol partnerships.",
+        },
+      ];
+
+      // ============================================
+      // NAVBAR: Sticky Shadow on Scroll
+      // ============================================
+
+      window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("navbar-scrolled");
+        } else {
+          navbar.classList.remove("navbar-scrolled");
+        }
+      });
+
+      // ============================================
+      // MOBILE MENU: Toggle
+      // ============================================
+
+      // ========== MOBILE MENU ==========
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileMenuClose = document.getElementById("mobile-menu-close");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.add("active");
+      });
+
+      mobileMenuClose.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+        });
+      });
+
+      // ============================================
+      // MODAL: Open/Close with Keyboard Support
+      // ============================================
+
+      const modal = document.getElementById("signup-modal");
+      const modalFocusableElements =
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+      let firstFocusableElement;
+      let lastFocusableElement;
+
+      function openModal() {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+
+        // Reset form and show signup form
+        document.getElementById("signup-form").reset();
+        document
+          .getElementById("signup-form-container")
+          .classList.remove("hidden");
+        document.getElementById("success-message").classList.add("hidden");
+
+        // Focus trap setup
+        const focusableContent = modal.querySelectorAll(modalFocusableElements);
+        firstFocusableElement = focusableContent[0];
+        lastFocusableElement = focusableContent[focusableContent.length - 1];
+        firstFocusableElement.focus();
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "auto";
+      }
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeModal();
+        }
+
+        // Focus trap
+        if (!modal.classList.contains("hidden")) {
+          if (e.key === "Tab") {
+            if (e.shiftKey) {
+              if (document.activeElement === firstFocusableElement) {
+                lastFocusableElement.focus();
+                e.preventDefault();
+              }
+            } else {
+              if (document.activeElement === lastFocusableElement) {
+                firstFocusableElement.focus();
+                e.preventDefault();
+              }
+            }
+          }
+        }
+      });
+
+      // Close modal on overlay click
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      const cards = Array.from(
+        document.getElementById("how-it-works").getElementsByClassName("glass")
+      );
+
+      cards.forEach((card) => {
+        let raf = null;
+        let targetX = 0,
+          targetY = 0;
+
+        function writeVars() {
+          card.style.setProperty("--tilt-x", `${targetX.toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${targetY.toFixed(2)}deg`);
+        }
+
+        function onMove(e) {
+          const rect = card.getBoundingClientRect();
+          const xRatio = (e.clientX - rect.left) / rect.width;
+          const yRatio = (e.clientY - rect.top) / rect.height;
+
+          const minXTilt = -10,
+            maxXTilt = 10; // rotateX range
+          const minYTilt = -10,
+            maxYTilt = 10; // rotateY range
+
+          const xTilt = yRatio * (maxXTilt - minXTilt) + minXTilt;
+          const yTilt = xRatio * (maxYTilt - minYTilt) + minYTilt;
+
+          // invert X if you prefer natural direction
+          targetX = -xTilt;
+          targetY = yTilt;
+
+          if (!raf) {
+            raf = requestAnimationFrame(() => {
+              writeVars();
+              raf = null;
+            });
+          }
+        }
+
+        function onLeave() {
+          // reset variables (CSS transition will animate)
+          targetX = 0;
+          targetY = 0;
+          if (!raf) {
+            raf = requestAnimationFrame(() => {
+              writeVars();
+              raf = null;
+            });
+          }
+        }
+
+        card.addEventListener("pointermove", onMove, { passive: true });
+        card.addEventListener("pointerleave", onLeave);
+      });
+
+      // ============================================
+      // FORM: Validation & Submission
+      // TODO: Connect to actual API endpoint for signup
+      // ============================================
+
+      const signupForm = document.getElementById("signup-form");
+
+      signupForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form data
+        const formData = new FormData(signupForm);
+        const data = {
+          email: formData.get("email"),
+          company: formData.get("company"),
+          role: formData.get("role"),
+          companySize: formData.get("company-size"),
+          interests: formData.getAll("interest"),
+          gdprConsent: formData.get("gdpr-consent") === "on",
+          timestamp: new Date().toISOString(),
+        };
+
+        // Basic email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(data.email)) {
+          alert("Please enter a valid email address");
+          return;
+        }
+
+        // Check required fields
+        if (!data.email || !data.company || !data.role || !data.gdprConsent) {
+          alert("Please fill in all required fields");
+          return;
+        }
+
+        // Save to localStorage (prototype only)
+        // TODO: POST to actual backend/email service provider
+        const existingSignups = JSON.parse(
+          localStorage.getItem("calyxon-signups") || "[]"
+        );
+        existingSignups.push(data);
+        localStorage.setItem(
+          "calyxon-signups",
+          JSON.stringify(existingSignups)
+        );
+
+        console.log("Signup data saved:", data);
+        console.log("All signups:", existingSignups);
+
+        // Generate email preview
+        generateEmailPreview();
+
+        // Show success message
+        document
+          .getElementById("signup-form-container")
+          .classList.add("hidden");
+        document.getElementById("success-message").classList.remove("hidden");
+      });
+
+      // ============================================
+      // EMAIL PREVIEW: Generate Sample Weekly Digest
+      // ============================================
+
+      function generateEmailPreview() {
+        const previewContainer = document.getElementById("email-preview");
+        previewContainer.innerHTML = "";
+
+        sampleOpportunities.forEach((opp, index) => {
+          const oppCard = document.createElement("div");
+          oppCard.className =
+            "bg-soft-black/40 p-4 rounded-lg border border-electric-violet/20";
+          oppCard.innerHTML = `
+                          <div class="flex items-start justify-between mb-2">
+                              <div class="flex items-center space-x-2">
+                                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-electric-violet to-neo-mint flex items-center justify-center text-xs font-bold">
+                                      ${opp.company.charAt(0)}
+                                  </div>
+                                  <h5 class="font-sora font-bold text-cloud">${
+                                    opp.company
+                                  }</h5>
+                              </div>
+                              <span class="text-sm font-bold px-3 py-1 rounded-full ${
+                                opp.badge >= 90
+                                  ? "bg-sun-glow/20 text-sun-glow"
+                                  : "bg-neo-mint/20 text-neo-mint"
+                              }">${opp.badge}</span>
+                          </div>
+                          <span class="inline-block px-2 py-1 bg-electric-violet/20 text-electric-violet text-xs font-semibold rounded mb-2">${
+                            opp.category
+                          }</span>
+                          <p class="text-sm text-warm-gray">${opp.summary}</p>
+                      `;
+          previewContainer.appendChild(oppCard);
+        });
+      }
+
+      // ============================================
+      // INFINITE SCROLLERS: Partners & Testimonials
+      // ============================================
+
+      function initializeScroller(containerId, data, type) {
+        const scroller = document.getElementById(containerId);
+        const scrollerContent = scroller.querySelector(".scroller-content");
+
+        // Generate items
+        let itemsHTML = "";
+        data.forEach((item) => {
+          if (type === "partner") {
+            itemsHTML += `
+                              <div class="scroller-item">
+                                  <div class="glass px-8 py-6 rounded-xl flex items-center justify-center min-w-[200px]">
+                                      <div class="w-12 h-12 rounded-full bg-gradient-to-br from-electric-violet to-neo-mint flex items-center justify-center text-white font-bold text-lg mr-3">
+                                          ${item.logo}
+                                      </div>
+                                      <span class="font-semibold text-cloud">${item.name}</span>
+                                  </div>
+                              </div>
+                          `;
+          } else if (type === "testimonial") {
+            itemsHTML += `
+                              <div class="scroller-item">
+                                  <div class="glass p-6 rounded-xl min-w-[350px] max-w-[400px] min-h-[215px] relative">
+                                      <p class="text-cloud/90 mb-4 italic">"${item.quote}"</p>
+                                      <div class="flex absolute bottom-0 mb-4">
+                                          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neo-mint to-sun-glow mr-3"></div>
+                                          <div>
+                                              <p class="font-semibold text-cloud">${item.name}</p>
+                                              <p class="text-sm text-warm-gray">${item.title}</p>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          `;
+          }
+        });
+
+        // Duplicate content for seamless loop
+        scrollerContent.innerHTML = itemsHTML + itemsHTML;
+
+        // Pause on hover
+        scroller.addEventListener("mouseenter", () => {
+          scrollerContent.classList.add("paused");
+        });
+
+        scroller.addEventListener("mouseleave", () => {
+          scrollerContent.classList.remove("paused");
+        });
+      }
+
+      // Initialize scrollers
+      initializeScroller("partners-scroller", partnersData, "partner");
+      initializeScroller(
+        "testimonials-scroller",
+        testimonialsData,
+        "testimonial"
+      );
+
+      // ============================================
+      // FADE-IN ON SCROLL: Intersection Observer
+      // ============================================
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+
+      // ============================================
+      // SMOOTH SCROLL: Anchor Links
+      // ============================================
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href !== "#" && href !== "") {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              const offsetTop = target.offsetTop - 80;
+              window.scrollTo({
+                top: offsetTop,
+                behavior: "smooth",
+              });
+            }
+          }
+        });
+      });
+
+      // ============================================
+      // CONSOLE MESSAGE
+      // ============================================
+
+      console.log(
+        "%c🚀 Calyxon Landing Page Prototype",
+        "color: #6B5AFF; font-size: 20px; font-weight: bold;"
+      );
+      console.log(
+        "%cAlways searching for opportunities.",
+        "color: #A2FFDC; font-size: 14px; font-style: italic;"
+      );
+      console.log(
+        "%c\nTODO for production:",
+        "color: #FFB454; font-size: 14px; font-weight: bold;"
+      );
+      console.log(
+        "- Connect signup form to email service provider (e.g., Mailchimp, SendGrid)"
+      );
+      console.log("- Replace partner logos with actual images");
+      console.log(
+        "- Add analytics tracking (e.g., Google Analytics, Mixpanel)"
+      );
+      console.log("- Implement proper backend API for data persistence");
+      console.log("- Add cookie consent banner if required by region");
+      console.log("- Optimize images and assets for production");
+    </script>
+  </body>
+</html>

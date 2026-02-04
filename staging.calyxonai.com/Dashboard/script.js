@@ -1,0 +1,793 @@
+// Constants
+const HOME_URL = "[[homeURL]]";
+
+const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
+const getOpportunitiesEndpoint = "[[getOpportunitiesEndpoint]]";
+const logoutEndpoint = "[[logoutEndpoint]]";
+const getUserEndpoint = "[[getUserEndpoint]]";
+const editUserEndpoint = "[[editUserEndpoint]]";
+
+// Utility Functions
+const showElement = (element) => element && element.classList.remove("hidden");
+const hideElement = (element) => element && element.classList.add("hidden");
+const setElementText = (element, text) => {
+  if (element) element.textContent = text;
+};
+
+const toTitleCase = (str) =>
+  str
+    .toLowerCase() // Normalize the string to lowercase first
+    .split(" ")
+    .map((word) => {
+      // Capitalize the first character of each word and lowercase the rest
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(" "); // Join the words back with spaces
+
+const parseReason = (reasonText) => {
+  if (!reasonText) return reasonText;
+
+  // Extract Evidence type, Evidence snippet, and Reason using regex
+  const evidenceTypeMatch = reasonText.match(
+    /Evidence type:\s*([^\n]+?)(?=\s+Evidence snippet:|$)/i,
+  );
+  const evidenceSnippetMatch = reasonText.match(
+    /Evidence snippet:\s*([^\n]+?)(?=\s+Reason:|$)/i,
+  );
+  const reasonMatch = reasonText.match(/Reason:\s*(.+)$/is);
+
+  if (evidenceTypeMatch || evidenceSnippetMatch || reasonMatch) {
+    let formatted =
+      '<ul class="list-disc list-inside space-y-2 text-sm text-gray-300">';
+
+    // if (evidenceTypeMatch && evidenceTypeMatch[1]) {
+    //   formatted += `<li><strong>Evidence type:</strong> ${evidenceTypeMatch[1].trim()}</li>`;
+    // }
+
+    if (evidenceSnippetMatch && evidenceSnippetMatch[1]) {
+      formatted += `<li><strong>Evidence (quoted from target company):</strong> "${evidenceSnippetMatch[1].trim()}"</li>`;
+    }
+
+    if (reasonMatch && reasonMatch[1]) {
+      formatted += `<li><strong>Reason:</strong> ${reasonMatch[1].trim()}</li>`;
+    }
+
+    formatted += "</ul>";
+    return formatted;
+  }
+
+  return reasonText;
+};
+
+// API Helpers
+const apiRequest = async (endpoint, options = {}) => {
+  try {
+    const response = await fetch(`${endpoint}`, {
+      credentials: "include",
+      ...options,
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      if (["404", "502"].includes(response.status)) {
+        alert("The Server is down; Please wait until server is back up");
+
+        console.error(
+          `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
+            `HTTP ${response.status}`,
+        );
+      }
+    }
+    return data;
+  } catch (error) {
+    console.error(`API Error (${endpoint}):`, error);
+    throw error;
+  }
+};
+
+// UI Helpers
+const toggleMobileMenu = () => {
+  const menu = document.getElementById("mobileMenu");
+  menu && menu.classList.toggle("hidden");
+};
+
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+const openSettingsModal = () => {
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
+  showElement(modal);
+  document.body.style.overflow = "hidden";
+  loadUserSettings();
+  hideElement(document.getElementById("settingsSuccessMessage"));
+  hideElement(document.getElementById("settingsErrorMessage"));
+  validateSettingsForm();
+};
+
+const closeSettingsModal = () => {
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
+  hideElement(modal);
+  document.body.style.overflow = "auto";
+};
+
+// Settings Functions
+const loadUserSettings = () => {
+  // Load from localStorage as fallback
+  const savedData = localStorage.getItem("userData");
+  if (savedData) {
+    try {
+      const data = JSON.parse(savedData);
+      const fields = [
+        "settingsFirstName",
+        "settingsLastName",
+        "settingsEmail",
+        "settingsCompany",
+        "settingsWebsite",
+      ];
+      fields.forEach((field) => {
+        const element = document.getElementById(field);
+        if (element)
+          element.value =
+            data[field.replace("settings", "").toLowerCase()] || "";
+      });
+    } catch (error) {
+      console.error("Error parsing saved user data:", error);
+    }
+  }
+};
+
+const validateSettingsForm = () => {
+  const form = document.getElementById("settingsForm");
+  const saveButton = document.getElementById("settingsSaveButton");
+  if (!form || !saveButton) return;
+
+  const requiredFields = [
+    "settingsFirstName",
+    "settingsLastName",
+    "settingsEmail",
+    "settingsCompany",
+    "settingsWebsite",
+  ];
+  const isValid = requiredFields.every((id) => {
+    const element = document.getElementById(id);
+    return element && element.value.trim() !== "";
+  });
+  saveButton.disabled = !isValid;
+};
+
+const handleSettingsSubmit = async (event) => {
+  event.preventDefault();
+  const errorMsg = document.getElementById("settingsErrorMessage");
+  hideElement(errorMsg);
+
+  try {
+    const formData = new FormData(event.target);
+    const categories = formData.getAll("categories").join(",");
+    const userData = {
+      name: `${formData.get("firstName")} ${formData.get("lastName")}`,
+      company: formData.get("company"),
+      website: formData.get("website"),
+      categories: categories,
+    };
+
+    const res = await apiRequest(editUserEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(userData),
+    });
+
+    if (!res.success) {
+      setElementText(
+        errorMsg.querySelector("p"),
+        `ERROR: ${res.body.errorCode} ${res.body.error}` ||
+          `HTTP ${res.status}`,
+      );
+      showElement(errorMsg);
+    }
+
+    const successMsg = document.getElementById("settingsSuccessMessage");
+    showElement(successMsg);
+    setTimeout(() => hideElement(successMsg), 3000);
+  } catch (error) {
+    setElementText(
+      errorMsg.querySelector("p"),
+      errorMsg.querySelector("p").text ||
+        "An error occurred while saving settings.",
+    );
+    showElement(errorMsg);
+  }
+};
+
+const selectAllCategories = () => {
+  document
+    .querySelectorAll('input[name="categories"]')
+    .forEach((cb) => (cb.checked = true));
+};
+
+const clearAllCategories = () => {
+  document
+    .querySelectorAll('input[name="categories"]')
+    .forEach((cb) => (cb.checked = false));
+};
+
+// Logout Function
+const handleLogout = async () => {
+  try {
+    await apiRequest(logoutEndpoint);
+  } catch (error) {
+    console.error("Logout error:", error);
+  } finally {
+    notAuthenticated();
+    window.location.href = HOME_URL;
+  }
+};
+
+function notAuthenticated() {
+  const authButtons = document.getElementById("authButtons");
+  const authButtonsMobile = document.getElementById("authButtonsMobile");
+
+  const headerOpp = document.getElementById("headerOpp");
+  const subheaderOpp = document.getElementById("subheaderOpp");
+  const statsOpp = document.getElementById("statsOpp");
+  const opportunitiesByCategory = document.getElementById(
+    "opportunitiesByCategory",
+  );
+
+  headerOpp.innerText = "Not Accessible!";
+  subheaderOpp.innerText = "Log In to see your dashboard!";
+  hideElement(statsOpp);
+  hideElement(opportunitiesByCategory);
+
+  if (authButtons) {
+    const notAuthenticated = authButtons.querySelector("#notAuthenticated");
+    const Authenticated = authButtons.querySelector("#Authenticated");
+
+    hideElement(Authenticated);
+    showElement(notAuthenticated);
+  }
+  if (authButtonsMobile) {
+    const notAuthenticated = authButtonsMobile.querySelector(
+      "#notAuthenticatedMobile",
+    );
+    const Authenticated = authButtonsMobile.querySelector(
+      "#authenticatedMobile",
+    );
+
+    hideElement(Authenticated);
+    showElement(notAuthenticated);
+  }
+}
+
+// Opportunities Functions
+let loadedCategories = [];
+let userOpportunities = [];
+
+const getCategoriesFromBackend = async () => {
+  try {
+    const data = await apiRequest(getAvailCategoriesEndpoint);
+    if (Array.isArray(data?.body?.categories)) {
+      loadedCategories = data.body.categories;
+      initCategories();
+    }
+  } catch (error) {
+    console.error("Failed to load categories:", error);
+    // Optionally alert user, but since no UI, just log
+  }
+};
+
+const loadOpportunitiesForUser = async (categories) => {
+  try {
+    const data = await apiRequest(getOpportunitiesEndpoint);
+    if (data?.success && Array.isArray(data?.body?.opportunities)) {
+      // Transform backend opportunities to frontend format
+      userOpportunities = data.body.opportunities
+        .map((opp) => {
+          try {
+            // Parse sources array (format: "Source Name: URL")
+            const sources = (opp.sources || []).map((sourceStr) => {
+              const parts = sourceStr.split(": ");
+              if (parts.length >= 2) {
+                return {
+                  label: parts[0],
+                  url: parts.slice(1).join(": "),
+                };
+              }
+              return {
+                label: sourceStr,
+                url: "#",
+              };
+            });
+
+            // Join all categories into 1 string
+            const category = opp.categories.split(",") || "Uncategorized";
+
+            skip = true;
+            let matchedIndex = -1;
+            for (let i = 0; i < category.length; i++) {
+              if (categories.includes(category[i])) {
+                skip = false; // Don't skip this opportunity
+                matchedIndex = i;
+                break;
+              }
+            }
+            if (skip) return null;
+
+            // Move matched category to first position
+            if (matchedIndex > 0) {
+              const matchedCat = category[matchedIndex];
+              category.splice(matchedIndex, 1);
+              category.unshift(matchedCat);
+            }
+
+            try {
+              categoryNames = [];
+              for (cat of category) {
+                categoryNames.push(
+                  Object.values(
+                    loadedCategories.find((categoryDetails) => {
+                      return Object.values(categoryDetails).includes(cat);
+                    }),
+                  )[0],
+                );
+              }
+            } catch (err) {}
+
+            // Convert confidence from decimal (0-1) to percentage (0-100)
+            const confidence = Math.round((opp.confidence || 0) * 100);
+
+            // Determine type tag from categories
+            const typeTag = determineTypeTag(category);
+
+            return {
+              id: opp.opportunity_id,
+              category: categoryNames,
+              typeTag: typeTag,
+              confidence: confidence,
+              entities: opp.target_company || "Unknown",
+              title: opp.title,
+              summary: opp.summary,
+              detectedAgo: formatTimeAgo(opp.time_found),
+              whyItMatters: opp.reason,
+              outreachAngle: opp.suggested_outreach_angle,
+              whoToContact: opp.who_to_contact || "NA",
+              contactNote: opp.who_to_contact
+                ? ""
+                : "Contact details couldn't be suggested",
+              sources: sources,
+              tags: opp.tags || [],
+            };
+          } catch (err) {}
+        })
+        .filter((opp) => opp !== null);
+
+      // Update dashboard stats
+      updateDashboardStats();
+
+      // Render dashboard if we're on that view
+      if (window.location.hash === "#/dashboard" || !window.location.hash) {
+        renderDashboard();
+      }
+    } else {
+      console.error("Invalid opportunities data structure");
+      userOpportunities = [];
+    }
+  } catch (error) {
+    console.error("Failed to load opportunities:", error);
+    userOpportunities = [];
+  }
+};
+
+const determineTypeTag = (categories) => {
+  const categoryLower = categories.map((c) => c.toLowerCase()).join(" ");
+  if (categoryLower.includes("partnership")) return "Partnership";
+  if (categoryLower.includes("integration")) return "Integration";
+  if (categoryLower.includes("funding")) return "Funding";
+  if (categoryLower.includes("collaboration")) return "Collaboration";
+  if (categoryLower.includes("market") || categoryLower.includes("expansion"))
+    return "Market Expansion";
+  return "Opportunity";
+};
+
+const formatTimeAgo = (timestamp) => {
+  if (!timestamp) return "Recently";
+  const now = new Date();
+  const time = new Date(timestamp);
+  const diffMs = now - time;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  // if (diffMins < 60)
+  //   return `${diffMins} minute${diffMins !== 1 ? "s" : ""} ago`;
+  // if (diffHours < 24)
+  //   return `${diffHours} hour${diffHours !== 1 ? "s" : ""} ago`;
+  // if (diffDays === 1) return "1 day ago";
+  // if (diffDays < 30) return `${diffDays} days ago`;
+  return time.toLocaleDateString();
+};
+
+const updateDashboardStats = () => {
+  const statsOpp = document.getElementById("statsOpp");
+  const statsOppMobile = document.getElementById("statsOppMobile");
+  if (!statsOpp || !statsOppMobile) return;
+
+  const totalOpps = userOpportunities.length;
+  const highConfidence = userOpportunities.filter(
+    (o) => o.confidence >= 85,
+  ).length;
+  const categories = new Set(userOpportunities.map((o) => o.category)).size;
+
+  statsOpp.innerHTML = `
+    <div class="flex items-center gap-4">
+      <div class="text-right">
+        <p class="text-sm text-gray-400">Total Opportunities</p>
+        <p
+          class="text-2xl font-bold"
+          style="color: var(--neo-mint)"
+          id="totalOpportunities"
+        >
+          ${totalOpps}
+        </p>
+      </div>
+      <div class="text-right hidden">
+        <p class="text-sm text-gray-400">Exceptionals</p>
+        <p
+          class="text-2xl font-bold"
+          style="color: var(--sun-glow)"
+          id="thisWeekOpportunities"
+        >
+          ${highConfidence}
+        </p>
+      </div>
+    </div>
+  `;
+
+  statsOppMobile.innerHTML = `
+    <div class="opportunity-card p-4 rounded-xl">
+            <p class="text-xs text-gray-400 mb-1">Total Opportunities</p>
+            <p
+              class="text-2xl font-bold"
+              style="color: var(--neo-mint)"
+              id="totalOpportunitiesMobile"
+            >
+              ${totalOpps}
+            </p>
+          </div>
+          <div class="opportunity-card p-4 rounded-xl hidden">
+            <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
+            <p
+              class="text-2xl font-bold"
+              style="color: var(--sun-glow)"
+              id="thisWeekOpportunitiesMobile"
+            >
+              ${highConfidence}
+            </p>
+          </div>
+  `;
+};
+
+const initCategories = () => {
+  const grid = document.getElementById("availCategories");
+  if (!grid) return;
+  grid.innerHTML = "";
+  loadedCategories.forEach((category) => {
+    const [category_name, category_id] = Object.values(category);
+    const label = document.createElement("label");
+    label.className = "flex gap-3 cursor-pointer group";
+    label.innerHTML = `
+      <input type="checkbox" name="categories" value="${category_id}" class="custom-checkbox w-5 h-5" />
+      <span class="text-sm group-hover:text-purple-400">${category_name}</span>
+    `;
+    grid.appendChild(label);
+  });
+};
+
+// Router Functions
+const router = () => {
+  const hash = window.location.hash || "#/dashboard";
+
+  if (hash.startsWith("#/opportunity?id=")) {
+    const urlParams = new URLSearchParams(hash.split("?")[1]);
+    const oppId = urlParams.get("id");
+    renderOpportunityDetails(oppId);
+  } else {
+    renderDashboard();
+  }
+
+  scrollToTop();
+};
+
+// Render Dashboard
+const renderDashboard = () => {
+  document.getElementById("dashboardView").classList.add("active");
+  document.getElementById("opportunityDetailsView").classList.remove("active");
+
+  const groupedOpportunities = {};
+  userOpportunities.forEach((opp) => {
+    if (!groupedOpportunities[opp.category[0]]) {
+      groupedOpportunities[opp.category[0]] = [];
+    }
+    groupedOpportunities[opp.category[0]].push(opp);
+  });
+
+  const container = document.getElementById("opportunitiesByCategory");
+  container.innerHTML = "";
+
+  if (userOpportunities.length === 0) {
+    container.innerHTML = `
+      <div class="opportunity-card p-8 rounded-xl text-center">
+        <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">No Opportunities Yet</h2>
+        <p class="text-gray-400 mb-6">We're analyzing events to find personalized opportunities for your business. Check back soon!</p>
+      </div>
+    `;
+    return;
+  }
+
+  Object.keys(groupedOpportunities).forEach((category) => {
+    const opportunities = groupedOpportunities[category];
+    const categorySection = document.createElement("div");
+    categorySection.className = "mb-10";
+
+    categorySection.innerHTML = `
+            <h2 class="text-lg md:text-xl font-bold mb-5" style="color: var(--electric-violet)">
+              ${toTitleCase(category)} (${opportunities.length} ${
+                opportunities.length === 1 ? "opportunity" : "opportunities"
+              })
+            </h2>
+            <div class="space-y-8">
+              ${opportunities.map((opp) => createOpportunityCard(opp)).join("")}
+            </div>
+          `;
+
+    container.appendChild(categorySection);
+  });
+};
+
+// Create Opportunity Card HTML
+const createOpportunityCard = (opp) => {
+  const confidenceClass =
+    opp.confidence >= 85 ? "confidence-high" : "confidence-medium";
+
+  return `
+          <div class="pb-5 border-b border-gray-800">
+            <h3 class="text-sm md:text-base text-gray-400 mb-2">
+              ${opp.entities}
+            </h3>
+
+            <h4 class="text-sm md:text-base font-semibold mb-1" style="color: var(--soft-white)">
+              ${opp.title}
+            </h4>
+
+            <!-- Meta Row -->
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-xs font-semibold ${confidenceClass}">Confidence: ${opp.confidence}% • </span>
+              ${opp.tags
+                .map(
+                  (tag) => `
+                <span class="text-xs font-semibold">${toTitleCase(tag)}</span>
+              `,
+                )
+                .join(" • ")}
+                <span class="text-xs font-semibold text-gray-400">• ${opp.detectedAgo}</span>
+            </div>
+
+            <div class="mb-2">
+              <p class="text-sm" style="color: var(--soft-white)">
+                <strong>Summary:</strong>
+              </p>
+              <p class="text-sm" style="color: var(--soft-white)">${
+                opp.summary
+              }</p>
+            </div>
+
+            <div style="display: none">
+              <div class="mb-2">
+                <p class="text-sm font-semibold" style="color: var(--soft-white)">
+                  Tags: ${toTitleCase(opp.tags.join(", "))}
+                </p>
+              </div>
+
+              <div class="mb-2">
+                <p class="text-sm font-semibold" style="color: var(--soft-white)">
+                  Opportunity Categories: ${toTitleCase(opp.category.join(", "))}
+                </p>
+              </div>
+
+              <div class="mb-3">
+                <p class="text-sm font-semibold ${confidenceClass}">
+                  Confidence: ${opp.confidence}%
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="#/opportunity?id=${opp.id}"
+              class="inline-flex items-center text-sm font-semibold transition-colors hover:opacity-80"
+              style="color: var(--sun-glow)"
+            >
+              👉 View full opportunity & outreach guidance
+            </a>
+          </div>
+        `;
+};
+
+// Render Opportunity Details
+const renderOpportunityDetails = (oppId) => {
+  document.getElementById("dashboardView").classList.remove("active");
+  document.getElementById("opportunityDetailsView").classList.add("active");
+
+  const opportunity = userOpportunities.find((opp) => opp.id === oppId);
+  const container = document.getElementById("opportunityDetailsContent");
+
+  if (!opportunity) {
+    container.innerHTML = `
+            <div class="opportunity-card p-8 rounded-xl text-center">
+              <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">Opportunity Not Found</h2>
+              <p class="text-gray-400 mb-6">The opportunity you're looking for doesn't exist or has been removed.</p>
+              <a href="#/dashboard" class="btn-primary px-6 py-3 rounded-full inline-block">
+                Return to Dashboard
+              </a>
+            </div>
+          `;
+    return;
+  }
+
+  const confidenceClass =
+    opportunity.confidence >= 85 ? "confidence-high" : "confidence-medium";
+
+  container.innerHTML = `
+          <!-- Entities Header -->
+          <div class="mb-3">
+            <p class="text-base text-gray-400">${opportunity.entities}</p>
+          </div>
+
+          <!-- Title -->
+          <h1 class="text-lg md:text-xl font-bold mb-4 text-white">
+            ${opportunity.title}
+          </h1>
+
+          <!-- Meta Row -->
+          <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
+            <span class="text-xs ${confidenceClass} font-semibold">Confidence: ${
+              opportunity.confidence
+            }% •</span>
+            ${opportunity.tags
+              .map(
+                (tag) => `
+              <span class="text-xs font-semibold">${toTitleCase(tag)}</span>
+            `,
+              )
+              .join(" • ")}
+            <span class="text-xs text-gray-400">• ${
+              opportunity.detectedAgo
+            }</span>
+          </div>
+
+          <!-- Summary Section -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Summary</h2>
+            <p class="text-sm text-gray-300 leading-relaxed">${
+              opportunity.summary
+            }</p>
+          </div>
+
+          <!-- Why It Matters Section -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Why It Matters</h2>
+            <div class="text-sm text-gray-300 leading-relaxed">${parseReason(
+              opportunity.whyItMatters,
+            )}</div>
+          </div>
+
+          <!-- Suggested Outreach Angle Section -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Suggested Outreach Angle</h2>
+            <p class="text-sm text-gray-300 leading-relaxed">${
+              opportunity.outreachAngle
+            }</p>
+          </div>
+
+          <!-- Who to Contact Section -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Who to Contact</h2>
+            <p class="text-sm text-gray-300 leading-relaxed mb-1">${
+              opportunity.whoToContact
+            }</p>
+            <p class="text-xs text-gray-500 italic">${
+              opportunity.contactNote
+            }</p>
+          </div>
+
+          <!-- Opportunity Categories -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Opportunity Categories</h2>
+            <p class="text-sm text-gray-300 leading-relaxed mb-1">${toTitleCase(
+              opportunity.category.join(", "),
+            )}</p>
+          </div>
+
+          <!-- Source Material Section -->
+          <div class="mb-4">
+            <h2 class="text-base font-bold mb-2" style="color: var(--neo-mint)">Source Material</h2>
+            <div class="space-y-2">
+              ${opportunity.sources
+                .map(
+                  (source) => `
+                <div>
+                  <a href="${source.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium transition-colors inline-flex items-center gap-2" style="color: #FFB454;" onmouseover="this.style.color='#FFCB85'" onmouseout="this.style.color='#FFB454'">
+                    ${source.label}
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                  </a>
+                  <p class="text-xs text-gray-500 mt-0.5">${source.url}</p>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+};
+
+// Initialization
+document.addEventListener("DOMContentLoaded", async () => {
+  // Load user data
+  try {
+    const data = await apiRequest(getUserEndpoint);
+    if (!data.success) {
+      if (data?.body?.errorCode == "ERR_AUTH_003") {
+        notAuthenticated();
+        // alert("You are not logged in. Please login first.");
+        window.location.href = `${HOME_URL}/?isAuth=true&isLogin=true`;
+      }
+      return;
+    }
+    const { email, name, company, website, categories } = data.body;
+    const nameParts = name ? name.split(" ") : [];
+    document.getElementById("settingsFirstName").value = nameParts[0] || "";
+    document.getElementById("settingsLastName").value = nameParts[1] || "";
+    document.getElementById("settingsEmail").value = email || "";
+    document.getElementById("settingsCompany").value = company || "";
+    document.getElementById("settingsWebsite").value = website || "";
+
+    // Load Categories
+    await getCategoriesFromBackend();
+
+    if (categories) {
+      const selectedIds = categories.split(",");
+      document.querySelectorAll('input[name="categories"]').forEach((cb) => {
+        if (selectedIds.includes(cb.value)) cb.checked = true;
+      });
+    }
+
+    await loadOpportunitiesForUser(categories.split(","));
+  } catch (error) {
+    notAuthenticated();
+    console.error("Failed to load user data:", error);
+    alert("Failed to load user data. Please try refreshing the page.");
+    // window.location.reload();
+  }
+
+  // Attach form validation
+  const settingsForm = document.getElementById("settingsForm");
+  if (settingsForm) {
+    const inputs = settingsForm.querySelectorAll(
+      'input[type="text"], input[type="email"], input[type="url"]',
+    );
+    inputs.forEach((input) =>
+      input.addEventListener("input", validateSettingsForm),
+    );
+  }
+
+  router();
+});
+
+// Global event listeners
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSettingsModal();
+});
+
+window.addEventListener("hashchange", router);

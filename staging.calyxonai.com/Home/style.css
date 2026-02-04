@@ -1,0 +1,307 @@
+* {
+  font-family: "Inter", sans-serif;
+}
+
+/* Custom color palette */
+:root {
+  --electric-violet: #8b5cf6;
+  --neo-mint: #a8ffce;
+  --sun-glow: #ffb454;
+  --rich-black: #0a0a0f;
+  --soft-white: #f5f7fa;
+}
+
+body {
+  background-color: var(--rich-black);
+  color: var(--soft-white);
+}
+
+/* Animated gradient background for hero */
+.hero-gradient {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a0b2e 50%, #0a0a0f 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Space drifting effect - stars */
+.space-stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.star-small {
+  width: 1px;
+  height: 1px;
+  animation: driftSlow 60s linear infinite;
+}
+
+.star-small.twinkle {
+  animation: driftSlow 60s linear infinite, twinkle 4s ease-in-out infinite;
+}
+
+.star-medium {
+  width: 2px;
+  height: 2px;
+  animation: driftMedium 45s linear infinite;
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.star-medium.twinkle {
+  animation: driftMedium 45s linear infinite, twinkle 5s ease-in-out infinite;
+}
+
+.star-large {
+  width: 3px;
+  height: 3px;
+  animation: driftFast 30s linear infinite;
+  box-shadow: 0 0 4px rgba(139, 92, 246, 0.6);
+}
+
+.star-large.twinkle {
+  animation: driftFast 30s linear infinite, twinkle 6s ease-in-out infinite;
+}
+
+.star-glow {
+  width: 4px;
+  height: 4px;
+  animation: driftFast 25s linear infinite, twinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(168, 255, 206, 0.8);
+  background: rgba(168, 255, 206, 0.9);
+}
+
+@keyframes driftSlow {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(
+        calc(var(--tx) * 120vw - 30vw),
+        calc(var(--ty) * 120vh)
+      )
+      scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes driftMedium {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(
+        calc(var(--tx) * 100vw - 25vw),
+        calc(var(--ty) * 100vh)
+      )
+      scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes driftFast {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--tx) * 80vw - 20vw), calc(var(--ty) * 80vh))
+      scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Subtle signal animation */
+.signal-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--electric-violet);
+  border-radius: 50%;
+  position: absolute;
+  opacity: 0;
+  animation: signalPulse 4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.5);
+  }
+}
+
+/* Feature card hover effect */
+.feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+}
+
+/* Opportunity card styling */
+.opportunity-card {
+  background: rgba(245, 247, 250, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.opportunity-card:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  background: rgba(10, 10, 15, 0.85);
+}
+
+/* Modal content */
+.modal-content {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 11, 46, 0.95) 0%,
+    rgba(10, 10, 15, 0.95) 100%
+  );
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--electric-violet);
+  outline-offset: 2px;
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(
+    to right,
+    var(--electric-violet) 0%,
+    var(--sun-glow) 100%
+  );
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary {
+  border: 2px solid var(--electric-violet);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(139, 92, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Badge styles */
+.badge-beta {
+  background: linear-gradient(135deg, var(--sun-glow) 0%, #ff9a3c 100%);
+  color: var(--rich-black);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-opportunity {
+  background: var(--sun-glow);
+  color: var(--rich-black);
+  font-weight: 600;
+}
+
+/* Confidence rating colors */
+.confidence-high {
+  color: var(--neo-mint);
+}
+
+.confidence-medium {
+  color: #ffb454;
+}
+
+.confidence-low {
+  color: #ff6b6b;
+}
+
+/* Checkbox custom styling */
+.custom-checkbox:checked {
+  background-color: var(--electric-violet);
+  border-color: var(--electric-violet);
+}
+
+/* Hide scrollbar but keep functionality */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.5);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.7);
+}
+
+/* Blurred text for sensitive information */
+.blurred-info {
+  filter: blur(4px);
+  user-select: none;
+  cursor: default;
+}
