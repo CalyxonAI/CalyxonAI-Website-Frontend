@@ -167,13 +167,16 @@ const handleSearchInput = (event) => {
 
 function search(searchStr) {
   document
-    .querySelectorAll("#opportunitiesByCategory")
+    .getElementById("opportunitiesByCategory")
+    .querySelectorAll("[opportunityID]")
     .forEach((opportunity) => {
       passOpportunity = false;
 
       if (searchStr == "") passOpportunity = true;
       else {
-        opportunity.innerText.includes(searchStr);
+        passOpportunity = opportunity.innerText
+          .toLowerCase()
+          .includes(searchStr.toLowerCase());
       }
 
       passOpportunity
@@ -937,27 +940,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   router();
-
-  // Add styles for fancy clear button interaction
-  const style = document.createElement("style");
-  style.textContent = `
-  .search .absolute {
-    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-    border-radius: 50%;
-    padding: 2px;
-  }
-  .clear-btn-hovered {
-    background: linear-gradient(90deg, var(--neo-mint), var(--electric-violet));
-    box-shadow: 0 0 8px var(--electric-violet);
-    transform: scale(1.15);
-  }
-  .clear-btn-clicked {
-    background: var(--sun-glow);
-    transform: scale(0.95);
-    box-shadow: 0 0 12px var(--sun-glow);
-  }
-  `;
-  document.head.appendChild(style);
 });
 
 // Global event listeners
