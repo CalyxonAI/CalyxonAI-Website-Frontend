@@ -40,10 +40,6 @@ const parseReason = (reasonText) => {
     let formatted =
       '<ul class="list-disc list-inside space-y-2 text-sm text-gray-300">';
 
-    // if (evidenceTypeMatch && evidenceTypeMatch[1]) {
-    //   formatted += `<li><strong>Evidence type:</strong> ${evidenceTypeMatch[1].trim()}</li>`;
-    // }
-
     if (evidenceSnippetMatch && evidenceSnippetMatch[1]) {
       formatted += `<li><strong>Evidence (quoted from target company):</strong> "${evidenceSnippetMatch[1].trim()}"</li>`;
     }
@@ -58,6 +54,133 @@ const parseReason = (reasonText) => {
 
   return reasonText;
 };
+
+// Search & Filter State
+const filterState = {
+  searchText: "",
+  reportPeriod: "Last week",
+  filter1: [],
+  filter2: [],
+  filter3: [],
+};
+
+// Search & Filter Functions
+const toggleDropdown = (dropdownId) => {
+  const menu = document.getElementById(`${dropdownId}Menu`);
+  const button = document.getElementById(`${dropdownId}Button`);
+  const icon = button.querySelector(".dropdown-icon");
+
+  // Close all other dropdowns
+  document.querySelectorAll(".filter-dropdown-menu").forEach((m) => {
+    if (m.id !== `${dropdownId}Menu`) {
+      m.classList.remove("show");
+    }
+  });
+  document.querySelectorAll(".filter-button").forEach((b) => {
+    if (b.id !== `${dropdownId}Button`) {
+      b.classList.remove("active");
+      const i = b.querySelector(".dropdown-icon");
+      if (i) i.classList.remove("rotate");
+    }
+  });
+
+  // Toggle current dropdown
+  menu.classList.toggle("show");
+  button.classList.toggle("active");
+  icon.classList.toggle("rotate");
+};
+
+const selectReportPeriod = (period) => {
+  filterState.reportPeriod = period;
+  const button = document.getElementById("reportPeriodButton");
+  button.querySelector("span").textContent = period;
+
+  // Update radio buttons
+  document.querySelectorAll('input[name="reportPeriod"]').forEach((radio) => {
+    radio.checked = radio.parentElement.textContent.trim() === period;
+  });
+
+  // Close dropdown
+  toggleDropdown("reportPeriod");
+  console.log("Report period changed:", filterState);
+};
+
+const toggleFilterOption = (filterId, optionId) => {
+  const checkbox = document.getElementById(`${filterId}_${optionId}`);
+  checkbox.checked = !checkbox.checked;
+
+  // Update filter state
+  const filterKey = filterId;
+  if (checkbox.checked) {
+    if (!filterState[filterKey].includes(optionId)) {
+      filterState[filterKey].push(optionId);
+    }
+  } else {
+    filterState[filterKey] = filterState[filterKey].filter(
+      (id) => id !== optionId,
+    );
+  }
+
+  // Update button badge
+  updateFilterBadge(filterId);
+  console.log("Filter state updated:", filterState);
+};
+
+const updateFilterBadge = (filterId) => {
+  const button = document.getElementById(`${filterId}Button`);
+  const span = button.querySelector("span");
+  const count = filterState[filterId].length;
+
+  // Remove existing badge
+  const existingBadge = button.querySelector(".filter-badge");
+  if (existingBadge) {
+    existingBadge.remove();
+  }
+
+  // Add badge if there are selected items
+  if (count > 0) {
+    const badge = document.createElement("span");
+    badge.className = "filter-badge";
+    badge.textContent = count;
+    span.appendChild(badge);
+  }
+};
+
+// Close dropdowns when clicking outside
+const closeAllDropdowns = (event) => {
+  if (!event.target.closest(".filter-dropdown")) {
+    document.querySelectorAll(".filter-dropdown-menu").forEach((menu) => {
+      menu.classList.remove("show");
+    });
+    document.querySelectorAll(".filter-button").forEach((button) => {
+      button.classList.remove("active");
+      const icon = button.querySelector(".dropdown-icon");
+      if (icon) icon.classList.remove("rotate");
+    });
+  }
+};
+
+const handleSearchInput = (event) => {
+  filterState.searchText = event.target.value;
+  console.log("Search text updated:", filterState);
+};
+
+function search(searchStr) {
+  document
+    .querySelectorAll("#opportunitiesByCategory")
+    .forEach((opportunity) => {
+      passOpportunity = false;
+
+      if (searchStr == "") passOpportunity = true;
+      else {
+        opportunity.innerText.includes(searchStr);
+      }
+
+      passOpportunity
+        ? opportunity.classList.remove("hidden")
+        : opportunity.classList.add("hidden");
+    });
+}
 
 // API Helpers
 const apiRequest = async (endpoint, options = {}) => {
@@ -551,7 +674,7 @@ const createOpportunityCard = (opp) => {
     opp.confidence >= 85 ? "confidence-high" : "confidence-medium";
 
   return `
-          <div class="pb-5 border-b border-gray-800">
+          <div class="pb-5 border-b border-gray-800" opportunityID="${opp.id}">
             <h3 class="text-sm md:text-base text-gray-400 mb-2">
               ${opp.entities}
             </h3>
@@ -782,7 +905,59 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
   }
 
+  // Attach search input event
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      handleSearchInput(e);
+      search(e.target.value);
+    });
+  }
+
+  // Attach clear button event
+  const clearBtn = document.querySelector(".search .absolute");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      if (searchInput) {
+        searchInput.value = "";
+        handleSearchInput({ target: searchInput });
+        search("");
+      }
+      // Add click effect
+      clearBtn.classList.add("clear-btn-clicked");
+      setTimeout(() => clearBtn.classList.remove("clear-btn-clicked"), 150);
+    });
+    // Add hover effect
+    clearBtn.addEventListener("mouseenter", () => {
+      clearBtn.classList.add("clear-btn-hovered");
+    });
+    clearBtn.addEventListener("mouseleave", () => {
+      clearBtn.classList.remove("clear-btn-hovered");
+    });
+  }
+
   router();
+
+  // Add styles for fancy clear button interaction
+  const style = document.createElement("style");
+  style.textContent = `
+  .search .absolute {
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    border-radius: 50%;
+    padding: 2px;
+  }
+  .clear-btn-hovered {
+    background: linear-gradient(90deg, var(--neo-mint), var(--electric-violet));
+    box-shadow: 0 0 8px var(--electric-violet);
+    transform: scale(1.15);
+  }
+  .clear-btn-clicked {
+    background: var(--sun-glow);
+    transform: scale(0.95);
+    box-shadow: 0 0 12px var(--sun-glow);
+  }
+  `;
+  document.head.appendChild(style);
 });
 
 // Global event listeners

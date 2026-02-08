@@ -70,10 +70,10 @@
 
         <!-- Search & Filter Bar -->
         <div class="search-filter-bar mb-8">
-          <div class="flex flex-wrap gap-3">
+          <div class="flex flex-wrap gap-3 justify-between">
             <!-- Report Period Dropdown -->
             <div class="filter-bar-item report-period">
-              <div class="filter-dropdown">
+              <div class="filter-dropdown h-full">
                 <button
                   type="button"
                   class="filter-button"
@@ -291,7 +291,7 @@
             </div>
 
             <!-- Search Input -->
-            <div class="filter-bar-item search">
+            <div class="filter-bar-item search relative">
               <input
                 type="text"
                 id="searchInput"
@@ -299,6 +299,27 @@
                 placeholder="Search opportunities…"
                 maxlength="50"
               />
+              <div
+                class="absolute right-2 top-1/2 transform -translate-y-1/2 font-semibold cursor-pointer"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-trash"
+                  style="color: var(--electric-violet)"
+                >
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
