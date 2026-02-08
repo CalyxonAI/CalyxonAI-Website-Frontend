@@ -7,6 +7,9 @@ const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
 
+const opportunitiesPerPage = 20;
+currentPage = 1;
+
 // Utility Functions
 const showElement = (element) => element && element.classList.remove("hidden");
 const hideElement = (element) => element && element.classList.add("hidden");
@@ -183,6 +186,41 @@ function search(searchStr) {
         ? opportunity.classList.remove("hidden")
         : opportunity.classList.add("hidden");
     });
+}
+
+// Pagination
+function renderPagination() {
+  totalOpps = userOpportunities.length;
+  totalPages = totalOpps;
+
+  const paginationContainer = document.getElementById("paginationControls");
+
+  // Hide pagination if total opportunities <= items per page
+  if (totalOpportunities <= opportunitiesPerPage) {
+    paginationContainer.classList.add("hidden");
+    return;
+  }
+
+  paginationContainer.classList.remove("hidden");
+  paginationContainer.innerHTML = "";
+
+  // Left arrow
+  const leftArrow = document.createElement("button");
+  leftArrow.className = "pagination-btn";
+  leftArrow.innerHTML = '<span class="pagination-arrow">←</span>';
+  leftArrow.disabled = currentPage === 1;
+  leftArrow.onclick = () => goToPage(currentPage - 1);
+  paginationContainer.appendChild(leftArrow);
+
+  // Page numbers (show max 7 pages with ellipsis)
+  const maxPagesToShow = 7;
+  let startPage = Math.max(1, currentPage - 3);
+  let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+
+  // Adjust start if we're near the end
+  if (endPage - startPage < maxPagesToShow - 1) {
+    startPage = Math.max(1, endPage - maxPagesToShow + 1);
+  }
 }
 
 // API Helpers
