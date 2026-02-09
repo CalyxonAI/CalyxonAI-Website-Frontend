@@ -199,6 +199,7 @@ const goToPage = (pageNumber) => {
   }
   currentPage = pageNumber;
   renderDashboard();
+  renderPagination();
   scrollToTop();
 };
 
@@ -733,22 +734,22 @@ const renderDashboard = () => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
   let filteredOpportunities = userOpportunities;
-  // If report period is 'Last week', filter to only the latest time_found opportunities
+  // If report period is 'Last week', filter to only the latest detectedAgo opportunities
   if (filterState.reportPeriod.toLowerCase() === "last week") {
-    // Find the latest time_found value
+    // Find the latest detectedAgo value
     let maxTime = null;
     filteredOpportunities.forEach((opp) => {
-      if (opp.time_found) {
-        const oppTime = new Date(opp.time_found).getTime();
+      if (opp.detectedAgo) {
+        const oppTime = new Date(opp.detectedAgo).getTime();
         if (maxTime === null || oppTime > maxTime) {
           maxTime = oppTime;
         }
       }
     });
-    // Filter to only those with the latest time_found
+    // Filter to only those with the latest detectedAgo
     if (maxTime !== null) {
       filteredOpportunities = filteredOpportunities.filter(
-        (opp) => new Date(opp.time_found).getTime() === maxTime,
+        (opp) => new Date(opp.detectedAgo).getTime() === maxTime,
       );
     }
   }
