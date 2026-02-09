@@ -206,7 +206,7 @@ const createPageButton = (pageNumber) => {
   // Create Page Button
   const btn = document.createElement("button");
   btn.className = "pagination-btn";
-  if (pageNumber === currentPage) {
+  if (pageNumber == currentPage) {
     btn.classList.add("active");
   }
   btn.textContent = pageNumber;
@@ -732,7 +732,27 @@ const router = () => {
 const renderDashboard = () => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
-  userOppsFiltered = userOpportunities.slice(
+  let filteredOpportunities = userOpportunities;
+  // If report period is 'Last week', filter to only the latest time_found opportunities
+  if (filterState.reportPeriod.toLowerCase() === "last week") {
+    // Find the latest time_found value
+    let maxTime = null;
+    filteredOpportunities.forEach((opp) => {
+      if (opp.time_found) {
+        const oppTime = new Date(opp.time_found).getTime();
+        if (maxTime === null || oppTime > maxTime) {
+          maxTime = oppTime;
+        }
+      }
+    });
+    // Filter to only those with the latest time_found
+    if (maxTime !== null) {
+      filteredOpportunities = filteredOpportunities.filter(
+        (opp) => new Date(opp.time_found).getTime() === maxTime,
+      );
+    }
+  }
+  userOppsFiltered = filteredOpportunities.slice(
     (currentPage - 1) * opportunitiesPerPage,
     currentPage * opportunitiesPerPage,
   );
