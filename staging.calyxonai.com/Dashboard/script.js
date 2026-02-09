@@ -189,9 +189,34 @@ function search(searchStr) {
 }
 
 // Pagination
+const goToPage = (pageNumber) => {
+  // Go to Page
+  if (
+    pageNumber < 1 ||
+    pageNumber > Math.ceil(userOpportunities.length / opportunitiesPerPage)
+  ) {
+    return;
+  }
+  currentPage = pageNumber;
+  renderDashboard();
+  scrollToTop();
+};
+
+const createPageButton = (pageNumber) => {
+  // Create Page Button
+  const btn = document.createElement("button");
+  btn.className = "pagination-btn";
+  if (pageNumber === currentPage) {
+    btn.classList.add("active");
+  }
+  btn.textContent = pageNumber;
+  btn.onclick = () => goToPage(pageNumber);
+  return btn;
+};
+
 function renderPagination() {
   totalOpps = userOpportunities.length;
-  totalPages = totalOpps;
+  totalPages = Math.ceil(totalOpps / opportunitiesPerPage);
 
   const paginationContainer = document.getElementById("paginationControls");
 
@@ -221,6 +246,46 @@ function renderPagination() {
   if (endPage - startPage < maxPagesToShow - 1) {
     startPage = Math.max(1, endPage - maxPagesToShow + 1);
   }
+
+  // Always show first page
+  if (startPage > 1) {
+    const firstPageBtn = createPageButton(1);
+    paginationContainer.appendChild(firstPageBtn);
+    if (startPage > 2) {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "pagination-ellipsis";
+      ellipsis.textContent = "...";
+      ellipsis.style.color = "var(--soft-white)";
+      paginationContainer.appendChild(ellipsis);
+    }
+  }
+
+  // Page numbers
+  for (let i = startPage; i <= endPage; i++) {
+    const pageBtn = createPageButton(i);
+    paginationContainer.appendChild(pageBtn);
+  }
+
+  // Always show last page
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "pagination-ellipsis";
+      ellipsis.textContent = "...";
+      ellipsis.style.color = "var(--soft-white)";
+      paginationContainer.appendChild(ellipsis);
+    }
+    const lastPageBtn = createPageButton(totalPages);
+    paginationContainer.appendChild(lastPageBtn);
+  }
+
+  // Right arrow
+  const rightArrow = document.createElement("button");
+  rightArrow.className = "pagination-btn";
+  rightArrow.innerHTML = '<span class="pagination-arrow">→</span>';
+  rightArrow.disabled = currentPage === totalPages;
+  rightArrow.onclick = () => goToPage(currentPage + 1);
+  paginationContainer.appendChild(rightArrow);
 }
 
 // API Helpers
@@ -667,6 +732,10 @@ const router = () => {
 const renderDashboard = () => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
+  userOppsFiltered = userOpportunities.slice(
+    (currentPage - 1) * opportunitiesPerPage,
+    currentPage * opportunitiesPerPage,
+  );
 
   const groupedOpportunities = {};
   userOpportunities.forEach((opp) => {
