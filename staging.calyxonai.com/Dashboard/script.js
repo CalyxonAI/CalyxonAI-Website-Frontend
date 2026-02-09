@@ -738,7 +738,7 @@ const renderDashboard = () => {
   );
 
   const groupedOpportunities = {};
-  userOpportunities.forEach((opp) => {
+  userOppsFiltered.forEach((opp) => {
     if (!groupedOpportunities[opp.category[0]]) {
       groupedOpportunities[opp.category[0]] = [];
     }
