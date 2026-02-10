@@ -63,8 +63,6 @@ const filterState = {
   searchText: "",
   reportPeriod: "Last week",
   filter1: [],
-  filter2: [],
-  filter3: [],
 };
 
 // Search & Filter Functions
@@ -126,6 +124,8 @@ const toggleFilterOption = (filterId, optionId) => {
 
   // Update button badge
   updateFilterBadge(filterId);
+  renderDashboard();
+  resetPagination();
   console.log("Filter state updated:", filterState);
 };
 
@@ -287,6 +287,12 @@ function renderPagination() {
   rightArrow.disabled = currentPage === totalPages;
   rightArrow.onclick = () => goToPage(currentPage + 1);
   paginationContainer.appendChild(rightArrow);
+}
+
+function resetPagination() {
+  currentPage = 1;
+  renderPagination();
+  renderDashboard();
 }
 
 // API Helpers
