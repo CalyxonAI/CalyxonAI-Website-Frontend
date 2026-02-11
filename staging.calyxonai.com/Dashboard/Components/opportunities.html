@@ -30,16 +30,16 @@
                   0
                 </p>
               </div>
-              <!-- <div class="text-right">
+              <div class="text-right">
                 <p class="text-sm text-gray-400">Exceptionals</p>
                 <p
                   class="text-2xl font-bold"
                   style="color: var(--sun-glow)"
-                  id="thisWeekOpportunities"
+                  id="filteredOpportunities"
                 >
                   0
                 </p>
-              </div> -->
+              </div>
             </div>
           </div>
         </div>
@@ -56,27 +56,27 @@
               0
             </p>
           </div>
-          <!-- <div class="opportunity-card p-4 rounded-xl">
+          <div class="opportunity-card p-4 rounded-xl">
             <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
             <p
               class="text-2xl font-bold"
               style="color: var(--sun-glow)"
-              id="thisWeekOpportunitiesMobile"
+              id="filteredOpportunitiesMobile"
             >
               0
             </p>
-          </div> -->
+          </div>
         </div>
 
         <!-- Search & Filter Bar -->
         <div class="search-filter-bar mb-8">
-          <div class="flex flex-wrap gap-3 justify-between">
+          <div class="flex flex-wrap gap-3">
             <!-- Report Period Dropdown -->
             <div class="filter-bar-item report-period">
-              <div class="filter-dropdown h-full">
+              <div class="filter-dropdown">
                 <button
                   type="button"
-                  class="filter-button"
+                  class="filter-button h-full"
                   onclick="toggleDropdown('reportPeriod')"
                   id="reportPeriodButton"
                 >
@@ -186,7 +186,7 @@
                 maxlength="50"
               />
               <div
-                class="absolute right-2 top-1/2 transform -translate-y-1/2 font-semibold cursor-pointer"
+                class="absolute right-2 top-1/2 -translate-y-1/2 font-semibold cursor-pointer"
                 style="color: var(--electric-violet)"
               >
                 <svg

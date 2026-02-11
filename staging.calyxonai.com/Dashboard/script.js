@@ -128,6 +128,7 @@ const toggleFilterOption = (filterId, optionId) => {
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
+  toggleDropdown(filterId); // Close dropdown after selecting option
   console.log("Filter state updated:", filterState);
 };
 
@@ -201,7 +202,7 @@ const goToPage = (pageNumber) => {
   }
   currentPage = pageNumber;
   renderDashboard();
-  renderPagination();
+  // renderPagination();
   scrollToTop();
 };
 
@@ -217,14 +218,14 @@ const createPageButton = (pageNumber) => {
   return btn;
 };
 
-function renderPagination() {
-  totalOpps = userOpportunities.length;
+function renderPagination(totalOpps = userOpportunities.length) {
+  // totalOpps = userOpportunities.length;
   totalPages = Math.ceil(totalOpps / opportunitiesPerPage);
 
   const paginationContainer = document.getElementById("paginationControls");
 
   // Hide pagination if total opportunities <= items per page
-  if (totalOpportunities <= opportunitiesPerPage) {
+  if (totalOpps <= opportunitiesPerPage) {
     paginationContainer.classList.add("hidden");
     return;
   }
@@ -293,7 +294,7 @@ function renderPagination() {
 
 function resetPagination() {
   currentPage = 1;
-  renderPagination();
+  // renderPagination();
   renderDashboard();
 }
 
@@ -766,6 +767,8 @@ const renderDashboard = () => {
     currentPage * opportunitiesPerPage,
   );
 
+  renderPagination(filteredOpportunities.length);
+
   const groupedOpportunities = {};
   userOppsFiltered.forEach((opp) => {
     if (!groupedOpportunities[opp.category[0]]) {
@@ -1026,7 +1029,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     await loadOpportunitiesForUser(categories.split(","));
-    renderPagination();
+    // renderPagination();
   } catch (error) {
     notAuthenticated();
     console.error("Failed to load user data:", error);
@@ -1054,6 +1057,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
+  // Attach global click listener to close dropdowns when clicking outside
+  document.addEventListener("click", closeAllDropdowns);
+
   // Attach clear button event
   const clearBtn = document.querySelector(".search .absolute");
   if (clearBtn) {
@@ -1077,7 +1083,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   router();
-});
+};);
 
 // Global event listeners
 document.addEventListener("keydown", (e) => {
