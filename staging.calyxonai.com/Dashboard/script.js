@@ -174,20 +174,31 @@ const handleSearchInput = (event) => {
 function search(searchStr) {
   document
     .getElementById("opportunitiesByCategory")
-    .querySelectorAll("[opportunityID]")
-    .forEach((opportunity) => {
-      passOpportunity = false;
-
-      if (searchStr == "") passOpportunity = true;
+    .querySelectorAll(":scope > div")
+    .forEach((category) => {
+      passCategory = false;
+      if (searchStr == "") passCategory = true;
       else {
-        passOpportunity = opportunity.innerText
-          .toLowerCase()
-          .includes(searchStr.toLowerCase());
-      }
+        category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
+          passOpportunity = false;
 
-      passOpportunity
-        ? opportunity.classList.remove("hidden")
-        : opportunity.classList.add("hidden");
+          if (searchStr == "") passOpportunity = true;
+          else {
+            passOpportunity = opportunity.innerText
+              .toLowerCase()
+              .includes(searchStr.toLowerCase());
+          }
+
+          passOpportunity
+            ? opportunity.classList.remove("hidden")
+            : opportunity.classList.add("hidden");
+
+          passCategory = passOpportunity || passCategory;
+        });
+        passCategory
+          ? category.classList.remove("hidden")
+          : category.classList.add("hidden");
+      }
     });
 }
 
