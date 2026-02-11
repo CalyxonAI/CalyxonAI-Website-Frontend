@@ -1083,7 +1083,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   router();
-};);
+});
 
 // Global event listeners
 document.addEventListener("keydown", (e) => {
