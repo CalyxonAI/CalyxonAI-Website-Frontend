@@ -66,7 +66,7 @@ const filterState = {
 };
 
 // Search & Filter Functions
-const toggleDropdown = (dropdownId) => {
+const toggleDropdown = (dropdownId, open = null) => {
   const menu = document.getElementById(`${dropdownId}Menu`);
   const button = document.getElementById(`${dropdownId}Button`);
   const icon = button.querySelector(".dropdown-icon");
@@ -85,6 +85,13 @@ const toggleDropdown = (dropdownId) => {
     }
   });
 
+  if (!open) {
+    open ? menu.classList.add("show") : menu.classList.remove("show");
+    button ? menu.classList.add("active") : button.classList.remove("active");
+    icon ? menu.classList.add("rotate") : icon.classList.remove("rotate");
+    return;
+  }
+
   // Toggle current dropdown
   menu.classList.toggle("show");
   button.classList.toggle("active");
@@ -102,7 +109,7 @@ const selectReportPeriod = (period) => {
   });
 
   // Close dropdown
-  toggleDropdown("reportPeriod");
+  toggleDropdown("reportPeriod", false);
   renderDashboard();
   resetPagination();
   closeAllDropdowns();
