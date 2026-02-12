@@ -85,7 +85,7 @@ const toggleDropdown = (dropdownId, open = null) => {
     }
   });
 
-  if (open) {
+  if (open != null) {
     open ? menu.classList.add("show") : menu.classList.remove("show");
     button ? menu.classList.add("active") : button.classList.remove("active");
     icon ? menu.classList.add("rotate") : icon.classList.remove("rotate");
@@ -112,7 +112,6 @@ const selectReportPeriod = (period) => {
   toggleDropdown("reportPeriod", false);
   renderDashboard();
   resetPagination();
-  closeAllDropdowns();
   console.log("Report period changed:", filterState);
 };
 
@@ -200,6 +199,13 @@ function search(searchStr) {
           passOpportunity
             ? opportunity.classList.remove("hidden")
             : opportunity.classList.add("hidden");
+
+          if (!passOpportunity) {
+            updateDashboardStats(
+              document.getElementById("totalOpportunities").innerText,
+              document.getElementById("filteredOpportunities").innerText - 1,
+            );
+          }
 
           passCategory = passOpportunity || passCategory;
         });
@@ -666,12 +672,14 @@ const formatTimeAgo = (timestamp) => {
   return time.toLocaleDateString();
 };
 
-const updateDashboardStats = () => {
+const updateDashboardStats = (
+  totalOpps = userOpportunities.length,
+  filteredOpps = userOpportunities.length,
+) => {
   const statsOpp = document.getElementById("statsOpp");
   const statsOppMobile = document.getElementById("statsOppMobile");
   if (!statsOpp || !statsOppMobile) return;
 
-  const totalOpps = userOpportunities.length;
   const highConfidence = userOpportunities.filter(
     (o) => o.confidence >= 85,
   ).length;
@@ -689,14 +697,14 @@ const updateDashboardStats = () => {
           ${totalOpps}
         </p>
       </div>
-      <div class="text-right hidden">
-        <p class="text-sm text-gray-400">Exceptionals</p>
+      <div class="text-right">
+        <p class="text-sm text-gray-400">Filtered Opportunities</p>
         <p
           class="text-2xl font-bold"
           style="color: var(--sun-glow)"
           id="thisWeekOpportunities"
         >
-          ${highConfidence}
+          ${filteredOpps} <span class="text-base">/${totalOpps}</span>
         </p>
       </div>
     </div>
@@ -713,14 +721,14 @@ const updateDashboardStats = () => {
               ${totalOpps}
             </p>
           </div>
-          <div class="opportunity-card p-4 rounded-xl hidden">
-            <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
+          <div class="opportunity-card p-4 rounded-xl">
+            <p class="text-xs text-gray-400 mb-1">Filtered Opportunities</p>
             <p
               class="text-2xl font-bold"
               style="color: var(--sun-glow)"
               id="thisWeekOpportunitiesMobile"
             >
-              ${highConfidence}
+              ${filteredOpps} <span class="text-base">/${totalOpps}</span>
             </p>
           </div>
   `;
@@ -787,6 +795,10 @@ const renderDashboard = () => {
   );
 
   renderPagination(filteredOpportunities.length);
+  updateDashboardStats(
+    filteredOpportunities.length,
+    filteredOpportunities.length,
+  );
 
   const groupedOpportunities = {};
   userOppsFiltered.forEach((opp) => {
