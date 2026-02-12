@@ -85,7 +85,7 @@ const toggleDropdown = (dropdownId, open = null) => {
     }
   });
 
-  if (!open) {
+  if (open) {
     open ? menu.classList.add("show") : menu.classList.remove("show");
     button ? menu.classList.add("active") : button.classList.remove("active");
     icon ? menu.classList.add("rotate") : icon.classList.remove("rotate");
