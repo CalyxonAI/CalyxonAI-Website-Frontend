@@ -179,11 +179,14 @@ const handleSearchInput = (event) => {
 };
 
 function search(searchStr) {
+  let passedOpps = 0;
+
   document
     .getElementById("opportunitiesByCategory")
     .querySelectorAll(":scope > div")
     .forEach((category) => {
-      passCategory = false;
+      let passCategory = false;
+
       if (searchStr == "") passCategory = true;
       else {
         category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
@@ -200,13 +203,8 @@ function search(searchStr) {
             ? opportunity.classList.remove("hidden")
             : opportunity.classList.add("hidden");
 
-          if (!passOpportunity) {
-            updateDashboardStats(
-              Number(document.getElementById("totalOpportunities").innerText),
-              Number(
-                document.getElementById("filteredOpportunities").innerText,
-              ) - 1,
-            );
+          if (passOpportunity) {
+            passedOpps += 1;
           }
 
           passCategory = passOpportunity || passCategory;
@@ -216,6 +214,11 @@ function search(searchStr) {
           : category.classList.add("hidden");
       }
     });
+
+  updateDashboardStats(
+    Number(document.getElementById("totalOpportunities").innerText),
+    passedOpps,
+  );
 }
 
 // Pagination
