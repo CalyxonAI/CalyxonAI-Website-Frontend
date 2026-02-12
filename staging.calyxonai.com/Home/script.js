@@ -230,7 +230,7 @@ const verifyLoginOtp = async () => {
   showElement($("loginSuccessMessage"));
   localStorage.setItem("isLoggedIn", "true");
   setTimeout(
-    () => (window.location.href = "https://calyxonai.com/dashboard"),
+    () => (window.location.href = "https://staging.calyxonai.com/dashboard"),
     1000,
   );
 };

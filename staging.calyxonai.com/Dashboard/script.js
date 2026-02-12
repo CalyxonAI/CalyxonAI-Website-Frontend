@@ -105,6 +105,7 @@ const selectReportPeriod = (period) => {
   toggleDropdown("reportPeriod");
   renderDashboard();
   resetPagination();
+  closeAllDropdowns();
   console.log("Report period changed:", filterState);
 };
 
