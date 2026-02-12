@@ -702,7 +702,7 @@ const updateDashboardStats = (
         <p
           class="text-2xl font-bold"
           style="color: var(--sun-glow)"
-          id="thisWeekOpportunities"
+          id="filteredOpportunities"
         >
           ${filteredOpps} <span class="text-base">/${totalOpps}</span>
         </p>
@@ -726,7 +726,7 @@ const updateDashboardStats = (
             <p
               class="text-2xl font-bold"
               style="color: var(--sun-glow)"
-              id="thisWeekOpportunitiesMobile"
+              id="filteredOpportunitiesMobile"
             >
               ${filteredOpps} <span class="text-base">/${totalOpps}</span>
             </p>
