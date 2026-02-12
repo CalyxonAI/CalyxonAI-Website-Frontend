@@ -706,7 +706,7 @@ const updateDashboardStats = (
           style="color: var(--sun-glow)"
           id="filteredOpportunities"
         >
-          ${filteredOpps} <span class="text-base">/${totalOpps}</span>
+          ${filteredOpps}
         </p>
       </div>
     </div>
@@ -730,7 +730,7 @@ const updateDashboardStats = (
               style="color: var(--sun-glow)"
               id="filteredOpportunitiesMobile"
             >
-              ${filteredOpps} <span class="text-base">/${totalOpps}</span>
+              ${filteredOpps} <!-- <span class="text-base">/${totalOpps}</span> -->
             </p>
           </div>
   `;
