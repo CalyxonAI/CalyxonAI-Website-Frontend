@@ -202,8 +202,10 @@ function search(searchStr) {
 
           if (!passOpportunity) {
             updateDashboardStats(
-              document.getElementById("totalOpportunities").innerText,
-              document.getElementById("filteredOpportunities").innerText - 1,
+              Number(document.getElementById("totalOpportunities").innerText),
+              Number(
+                document.getElementById("filteredOpportunities").innerText,
+              ) - 1,
             );
           }
 
