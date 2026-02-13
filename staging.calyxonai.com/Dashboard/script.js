@@ -112,6 +112,7 @@ const selectReportPeriod = (period) => {
   toggleDropdown("reportPeriod", false);
   renderDashboard();
   resetPagination();
+  document.getElementById("searchInput").value = "";
   console.log("Report period changed:", filterState);
 };
 
@@ -178,7 +179,7 @@ const handleSearchInput = (event) => {
   console.log("Search text updated:", filterState);
 };
 
-function search(searchStr) {
+function search(searchStr = filterState.searchText) {
   let passedOpps = 0;
 
   document
@@ -209,10 +210,11 @@ function search(searchStr) {
 
           passCategory = passOpportunity || passCategory;
         });
-        passCategory
-          ? category.classList.remove("hidden")
-          : category.classList.add("hidden");
       }
+
+      passCategory
+        ? category.classList.remove("hidden")
+        : category.classList.add("hidden");
     });
 
   updateDashboardStats(
