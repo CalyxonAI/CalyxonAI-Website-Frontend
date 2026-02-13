@@ -189,32 +189,34 @@ function search(searchStr = filterState.searchText) {
       let passCategory = false;
 
       if (searchStr == "") passCategory = true;
-      else {
-        category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
-          passOpportunity = false;
 
-          if (searchStr == "") passOpportunity = true;
-          else {
-            passOpportunity = opportunity.innerText
-              .toLowerCase()
-              .includes(searchStr.toLowerCase());
-          }
+      category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
+        passOpportunity = false;
 
-          passOpportunity
-            ? opportunity.classList.remove("hidden")
-            : opportunity.classList.add("hidden");
+        if (searchStr == "") passOpportunity = true;
+        else {
+          passOpportunity = opportunity.innerText
+            .toLowerCase()
+            .includes(searchStr.toLowerCase());
+        }
 
-          if (passOpportunity) {
-            passedOpps += 1;
-          }
+        passOpportunity
+          ? opportunity.classList.remove("hidden")
+          : opportunity.classList.add("hidden");
 
-          passCategory = passOpportunity || passCategory;
-        });
-      }
+        if (passOpportunity) {
+          passedOpps += 1;
+        }
+
+        passCategory = passOpportunity || passCategory;
+      });
 
       passCategory
         ? category.classList.remove("hidden")
         : category.classList.add("hidden");
+
+      if (passCategory) {
+      }
     });
 
   updateDashboardStats(
