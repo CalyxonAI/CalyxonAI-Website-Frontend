@@ -7,6 +7,9 @@ const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
 
+const opportunitiesPerPage = 20;
+currentPage = 1;
+
 // Utility Functions
 const showElement = (element) => element && element.classList.remove("hidden");
 const hideElement = (element) => element && element.classList.add("hidden");
@@ -40,10 +43,6 @@ const parseReason = (reasonText) => {
     let formatted =
       '<ul class="list-disc list-inside space-y-2 text-sm text-gray-300">';
 
-    // if (evidenceTypeMatch && evidenceTypeMatch[1]) {
-    //   formatted += `<li><strong>Evidence type:</strong> ${evidenceTypeMatch[1].trim()}</li>`;
-    // }
-
     if (evidenceSnippetMatch && evidenceSnippetMatch[1]) {
       formatted += `<li><strong>Evidence (quoted from target company):</strong> "${evidenceSnippetMatch[1].trim()}"</li>`;
     }
@@ -58,6 +57,280 @@ const parseReason = (reasonText) => {
 
   return reasonText;
 };
+
+// Search & Filter State
+const filterState = {
+  searchText: "",
+  reportPeriod: "Last week",
+  filter1: [],
+};
+
+// Search & Filter Functions
+const toggleDropdown = (dropdownId, open = null) => {
+  const menu = document.getElementById(`${dropdownId}Menu`);
+  const button = document.getElementById(`${dropdownId}Button`);
+  const icon = button.querySelector(".dropdown-icon");
+
+  // Close all other dropdowns
+  document.querySelectorAll(".filter-dropdown-menu").forEach((m) => {
+    if (m.id !== `${dropdownId}Menu`) {
+      m.classList.remove("show");
+    }
+  });
+  document.querySelectorAll(".filter-button").forEach((b) => {
+    if (b.id !== `${dropdownId}Button`) {
+      b.classList.remove("active");
+      const i = b.querySelector(".dropdown-icon");
+      if (i) i.classList.remove("rotate");
+    }
+  });
+
+  if (open != null) {
+    open ? menu.classList.add("show") : menu.classList.remove("show");
+    button ? menu.classList.add("active") : button.classList.remove("active");
+    icon ? menu.classList.add("rotate") : icon.classList.remove("rotate");
+    return;
+  }
+
+  // Toggle current dropdown
+  menu.classList.toggle("show");
+  button.classList.toggle("active");
+  icon.classList.toggle("rotate");
+};
+
+const selectReportPeriod = (period) => {
+  filterState.reportPeriod = period;
+  const button = document.getElementById("reportPeriodButton");
+  button.querySelector("span").textContent = period;
+
+  // Update radio buttons
+  document.querySelectorAll('input[name="reportPeriod"]').forEach((radio) => {
+    radio.checked = radio.parentElement.textContent.trim() === period;
+  });
+
+  // Close dropdown
+  toggleDropdown("reportPeriod", false);
+  renderDashboard();
+  resetPagination();
+  document.getElementById("searchInput").value = "";
+  console.log("Report period changed:", filterState);
+};
+
+const toggleFilterOption = (filterId, optionId) => {
+  const checkbox = document.getElementById(`${filterId}_${optionId}`);
+  checkbox.checked = !checkbox.checked;
+
+  // Update filter state
+  const filterKey = filterId;
+  if (checkbox.checked) {
+    if (!filterState[filterKey].includes(optionId)) {
+      filterState[filterKey].push(optionId);
+    }
+  } else {
+    filterState[filterKey] = filterState[filterKey].filter(
+      (id) => id !== optionId,
+    );
+  }
+
+  // Update button badge
+  updateFilterBadge(filterId);
+  renderDashboard();
+  resetPagination();
+  toggleDropdown(filterId); // Close dropdown after selecting option
+  console.log("Filter state updated:", filterState);
+};
+
+const updateFilterBadge = (filterId) => {
+  const button = document.getElementById(`${filterId}Button`);
+  const span = button.querySelector("span");
+  const count = filterState[filterId].length;
+
+  // Remove existing badge
+  const existingBadge = button.querySelector(".filter-badge");
+  if (existingBadge) {
+    existingBadge.remove();
+  }
+
+  // Add badge if there are selected items
+  if (count > 0) {
+    const badge = document.createElement("span");
+    badge.className = "filter-badge";
+    badge.textContent = count;
+    span.appendChild(badge);
+  }
+};
+
+// Close dropdowns when clicking outside
+const closeAllDropdowns = (event) => {
+  if (!event.target.closest(".filter-dropdown")) {
+    document.querySelectorAll(".filter-dropdown-menu").forEach((menu) => {
+      menu.classList.remove("show");
+    });
+    document.querySelectorAll(".filter-button").forEach((button) => {
+      button.classList.remove("active");
+      const icon = button.querySelector(".dropdown-icon");
+      if (icon) icon.classList.remove("rotate");
+    });
+  }
+};
+
+const handleSearchInput = (event) => {
+  filterState.searchText = event.target.value;
+  console.log("Search text updated:", filterState);
+};
+
+function search(searchStr = filterState.searchText) {
+  let passedOpps = 0;
+
+  document
+    .getElementById("opportunitiesByCategory")
+    .querySelectorAll(":scope > div")
+    .forEach((category) => {
+      let passCategory = false;
+
+      if (searchStr == "") passCategory = true;
+
+      category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
+        passOpportunity = false;
+
+        if (searchStr == "") passOpportunity = true;
+        else {
+          passOpportunity = opportunity.innerText
+            .toLowerCase()
+            .includes(searchStr.toLowerCase());
+        }
+
+        passOpportunity
+          ? opportunity.classList.remove("hidden")
+          : opportunity.classList.add("hidden");
+
+        if (passOpportunity) {
+          passedOpps += 1;
+        }
+
+        passCategory = passOpportunity || passCategory;
+      });
+
+      passCategory
+        ? category.classList.remove("hidden")
+        : category.classList.add("hidden");
+
+      if (passCategory) {
+      }
+    });
+
+  updateDashboardStats(
+    Number(document.getElementById("totalOpportunities").innerText),
+    passedOpps,
+  );
+}
+
+// Pagination
+const goToPage = (pageNumber) => {
+  // Go to Page
+  if (
+    pageNumber < 1 ||
+    pageNumber > Math.ceil(userOpportunities.length / opportunitiesPerPage)
+  ) {
+    return;
+  }
+  currentPage = pageNumber;
+  renderDashboard();
+  // renderPagination();
+  scrollToTop();
+};
+
+const createPageButton = (pageNumber) => {
+  // Create Page Button
+  const btn = document.createElement("button");
+  btn.className = "pagination-btn";
+  if (pageNumber == currentPage) {
+    btn.classList.add("active");
+  }
+  btn.textContent = pageNumber;
+  btn.onclick = () => goToPage(pageNumber);
+  return btn;
+};
+
+function renderPagination(totalOpps = userOpportunities.length) {
+  // totalOpps = userOpportunities.length;
+  totalPages = Math.ceil(totalOpps / opportunitiesPerPage);
+
+  const paginationContainer = document.getElementById("paginationControls");
+
+  // Hide pagination if total opportunities <= items per page
+  if (totalOpps <= opportunitiesPerPage) {
+    paginationContainer.classList.add("hidden");
+    return;
+  }
+
+  paginationContainer.classList.remove("hidden");
+  paginationContainer.innerHTML = "";
+
+  // Left arrow
+  const leftArrow = document.createElement("button");
+  leftArrow.className = "pagination-btn";
+  leftArrow.innerHTML = '<span class="pagination-arrow">←</span>';
+  leftArrow.disabled = currentPage === 1;
+  leftArrow.onclick = () => goToPage(currentPage - 1);
+  paginationContainer.appendChild(leftArrow);
+
+  // Page numbers (show max 7 pages with ellipsis)
+  const maxPagesToShow = 7;
+  let startPage = Math.max(1, currentPage - 3);
+  let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+
+  // Adjust start if we're near the end
+  if (endPage - startPage < maxPagesToShow - 1) {
+    startPage = Math.max(1, endPage - maxPagesToShow + 1);
+  }
+
+  // Always show first page
+  if (startPage > 1) {
+    const firstPageBtn = createPageButton(1);
+    paginationContainer.appendChild(firstPageBtn);
+    if (startPage > 2) {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "pagination-ellipsis";
+      ellipsis.textContent = "...";
+      ellipsis.style.color = "var(--soft-white)";
+      paginationContainer.appendChild(ellipsis);
+    }
+  }
+
+  // Page numbers
+  for (let i = startPage; i <= endPage; i++) {
+    const pageBtn = createPageButton(i);
+    paginationContainer.appendChild(pageBtn);
+  }
+
+  // Always show last page
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "pagination-ellipsis";
+      ellipsis.textContent = "...";
+      ellipsis.style.color = "var(--soft-white)";
+      paginationContainer.appendChild(ellipsis);
+    }
+    const lastPageBtn = createPageButton(totalPages);
+    paginationContainer.appendChild(lastPageBtn);
+  }
+
+  // Right arrow
+  const rightArrow = document.createElement("button");
+  rightArrow.className = "pagination-btn";
+  rightArrow.innerHTML = '<span class="pagination-arrow">→</span>';
+  rightArrow.disabled = currentPage === totalPages;
+  rightArrow.onclick = () => goToPage(currentPage + 1);
+  paginationContainer.appendChild(rightArrow);
+}
+
+function resetPagination() {
+  currentPage = 1;
+  // renderPagination();
+  renderDashboard();
+}
 
 // API Helpers
 const apiRequest = async (endpoint, options = {}) => {
@@ -408,12 +681,14 @@ const formatTimeAgo = (timestamp) => {
   return time.toLocaleDateString();
 };
 
-const updateDashboardStats = () => {
+const updateDashboardStats = (
+  totalOpps = userOpportunities.length,
+  filteredOpps = userOpportunities.length,
+) => {
   const statsOpp = document.getElementById("statsOpp");
   const statsOppMobile = document.getElementById("statsOppMobile");
   if (!statsOpp || !statsOppMobile) return;
 
-  const totalOpps = userOpportunities.length;
   const highConfidence = userOpportunities.filter(
     (o) => o.confidence >= 85,
   ).length;
@@ -431,14 +706,14 @@ const updateDashboardStats = () => {
           ${totalOpps}
         </p>
       </div>
-      <div class="text-right hidden">
-        <p class="text-sm text-gray-400">Exceptionals</p>
+      <div class="text-right">
+        <p class="text-sm text-gray-400">Filtered Opportunities</p>
         <p
           class="text-2xl font-bold"
           style="color: var(--sun-glow)"
-          id="thisWeekOpportunities"
+          id="filteredOpportunities"
         >
-          ${highConfidence}
+          ${filteredOpps}
         </p>
       </div>
     </div>
@@ -455,14 +730,14 @@ const updateDashboardStats = () => {
               ${totalOpps}
             </p>
           </div>
-          <div class="opportunity-card p-4 rounded-xl hidden">
-            <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
+          <div class="opportunity-card p-4 rounded-xl">
+            <p class="text-xs text-gray-400 mb-1">Filtered Opportunities</p>
             <p
               class="text-2xl font-bold"
               style="color: var(--sun-glow)"
-              id="thisWeekOpportunitiesMobile"
+              id="filteredOpportunitiesMobile"
             >
-              ${highConfidence}
+              ${filteredOpps} <!-- <span class="text-base">/${totalOpps}</span> -->
             </p>
           </div>
   `;
@@ -503,9 +778,39 @@ const router = () => {
 const renderDashboard = () => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
+  let filteredOpportunities = userOpportunities;
+  // If report period is 'Last week', filter to only the latest detectedAgo opportunities
+  if (filterState.reportPeriod.toLowerCase() === "last week") {
+    // Find the latest detectedAgo value
+    let maxTime = null;
+    filteredOpportunities.forEach((opp) => {
+      if (opp.detectedAgo) {
+        const oppTime = new Date(opp.detectedAgo).getTime();
+        if (maxTime === null || oppTime > maxTime) {
+          maxTime = oppTime;
+        }
+      }
+    });
+    // Filter to only those with the latest detectedAgo
+    if (maxTime !== null) {
+      filteredOpportunities = filteredOpportunities.filter(
+        (opp) => new Date(opp.detectedAgo).getTime() === maxTime,
+      );
+    }
+  }
+  userOppsFiltered = filteredOpportunities.slice(
+    (currentPage - 1) * opportunitiesPerPage,
+    currentPage * opportunitiesPerPage,
+  );
+
+  renderPagination(filteredOpportunities.length);
+  updateDashboardStats(
+    filteredOpportunities.length,
+    filteredOpportunities.length,
+  );
 
   const groupedOpportunities = {};
-  userOpportunities.forEach((opp) => {
+  userOppsFiltered.forEach((opp) => {
     if (!groupedOpportunities[opp.category[0]]) {
       groupedOpportunities[opp.category[0]] = [];
     }
@@ -551,7 +856,7 @@ const createOpportunityCard = (opp) => {
     opp.confidence >= 85 ? "confidence-high" : "confidence-medium";
 
   return `
-          <div class="pb-5 border-b border-gray-800">
+          <div class="pb-5 border-b border-gray-800" opportunityID="${opp.id}">
             <h3 class="text-sm md:text-base text-gray-400 mb-2">
               ${opp.entities}
             </h3>
@@ -764,6 +1069,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     await loadOpportunitiesForUser(categories.split(","));
+    // renderPagination();
   } catch (error) {
     notAuthenticated();
     console.error("Failed to load user data:", error);
@@ -780,6 +1086,40 @@ document.addEventListener("DOMContentLoaded", async () => {
     inputs.forEach((input) =>
       input.addEventListener("input", validateSettingsForm),
     );
+  }
+
+  // Attach search input event
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      handleSearchInput(e);
+      search(e.target.value);
+    });
+  }
+
+  // Attach global click listener to close dropdowns when clicking outside
+  document.addEventListener("click", closeAllDropdowns);
+
+  // Attach clear button event
+  const clearBtn = document.querySelector(".search .absolute");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      if (searchInput) {
+        searchInput.value = "";
+        handleSearchInput({ target: searchInput });
+        search("");
+      }
+      // Add click effect
+      clearBtn.classList.add("clear-btn-clicked");
+      setTimeout(() => clearBtn.classList.remove("clear-btn-clicked"), 150);
+    });
+    // Add hover effect
+    clearBtn.addEventListener("mouseenter", () => {
+      clearBtn.classList.add("clear-btn-hovered");
+    });
+    clearBtn.addEventListener("mouseleave", () => {
+      clearBtn.classList.remove("clear-btn-hovered");
+    });
   }
 
   router();
