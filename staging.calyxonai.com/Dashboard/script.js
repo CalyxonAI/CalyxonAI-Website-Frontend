@@ -180,49 +180,56 @@ const handleSearchInput = (event) => {
 };
 
 function search(searchStr = filterState.searchText) {
-  let passedOpps = 0;
+  // let passedOpps = 0;
+  let passedOpps = [];
 
-  document
-    .getElementById("opportunitiesByCategory")
-    .querySelectorAll(":scope > div")
-    .forEach((category) => {
-      let passCategory = false;
+  // document
+  //   .getElementById("opportunitiesByCategory")
+  //   .querySelectorAll(":scope > div")
+  // .forEach((category) => {
+  //   let passCategory = false;
 
-      if (searchStr == "") passCategory = true;
+  //   if (searchStr == "") passCategory = true;
 
-      category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
-        passOpportunity = false;
+  // category.querySelectorAll("[opportunityID]")
+  userOpportunities.forEach((opportunity) => {
+    passOpportunity = false;
 
-        if (searchStr == "") passOpportunity = true;
-        else {
-          passOpportunity = opportunity.innerText
-            .toLowerCase()
-            .includes(searchStr.toLowerCase());
-        }
+    if (searchStr == "") passOpportunity = true;
+    else {
+      passOpportunity = Object.values(opportunity)
+        .join(", ") // opportunity.innerText
+        .toLowerCase()
+        .includes(searchStr.toLowerCase());
+    }
 
-        passOpportunity
-          ? opportunity.classList.remove("hidden")
-          : opportunity.classList.add("hidden");
+    if (passOpportunity) {
+      passedOpps.push(opportunity);
+    }
 
-        if (passOpportunity) {
-          passedOpps += 1;
-        }
+    renderDashboard(passedOpps);
+    // ? opportunity.classList.remove("hidden")
+    // : opportunity.classList.add("hidden");
 
-        passCategory = passOpportunity || passCategory;
-      });
+    // if (passOpportunity) {
+    //   passedOpps += 1;
+    // }
 
-      passCategory
-        ? category.classList.remove("hidden")
-        : category.classList.add("hidden");
+    // passCategory = passOpportunity || passCategory;
+  });
 
-      if (passCategory) {
-      }
-    });
+  // passCategory
+  //   ? category.classList.remove("hidden")
+  //   : category.classList.add("hidden");
 
-  updateDashboardStats(
-    Number(document.getElementById("totalOpportunities").innerText),
-    passedOpps,
-  );
+  // if (passCategory) {
+  // }
+  //   });
+
+  // updateDashboardStats(
+  //   Number(document.getElementById("totalOpportunities").innerText),
+  //   passedOpps,
+  // );
 }
 
 // Pagination
@@ -775,10 +782,10 @@ const router = () => {
 };
 
 // Render Dashboard
-const renderDashboard = () => {
+const renderDashboard = (userOpps = userOpportunities) => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
-  let filteredOpportunities = userOpportunities;
+  let filteredOpportunities = userOpps;
   // If report period is 'Last week', filter to only the latest detectedAgo opportunities
   if (filterState.reportPeriod.toLowerCase() === "last week") {
     // Find the latest detectedAgo value
