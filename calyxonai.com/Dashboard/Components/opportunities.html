@@ -27,19 +27,19 @@
                   style="color: var(--neo-mint)"
                   id="totalOpportunities"
                 >
-                  0
+                  0 <span class="text-base">/0</span>
                 </p>
               </div>
-              <!-- <div class="text-right">
-                <p class="text-sm text-gray-400">Exceptionals</p>
+              <div class="text-right">
+                <p class="text-sm text-gray-400">Filtered Opportunities</p>
                 <p
                   class="text-2xl font-bold"
                   style="color: var(--sun-glow)"
-                  id="thisWeekOpportunities"
+                  id="filteredOpportunities"
                 >
-                  0
+                  0 <span class="text-base">/0</span>
                 </p>
-              </div> -->
+              </div>
             </div>
           </div>
         </div>
@@ -52,20 +52,158 @@
               class="text-2xl font-bold"
               style="color: var(--neo-mint)"
               id="totalOpportunitiesMobile"
-            >
-              0
-            </p>
+            ></p>
           </div>
-          <!-- <div class="opportunity-card p-4 rounded-xl">
-            <p class="text-xs text-gray-400 mb-1">Exceptionals</p>
+          <div class="opportunity-card p-4 rounded-xl">
+            <p class="text-xs text-gray-400 mb-1">Filtered Opportunities</p>
             <p
               class="text-2xl font-bold"
               style="color: var(--sun-glow)"
-              id="thisWeekOpportunitiesMobile"
-            >
-              0
-            </p>
-          </div> -->
+              id="filteredOpportunitiesMobile"
+            ></p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="search-filter-bar mb-8">
+          <div class="flex flex-wrap gap-3">
+            <!-- Report Period Dropdown -->
+            <div class="filter-bar-item report-period">
+              <div class="filter-dropdown h-full">
+                <button
+                  type="button"
+                  class="filter-button h-full"
+                  onclick="toggleDropdown('reportPeriod')"
+                  id="reportPeriodButton"
+                >
+                  <span>Last week</span>
+                  <svg
+                    class="dropdown-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </button>
+                <div class="filter-dropdown-menu" id="reportPeriodMenu">
+                  <div
+                    class="filter-option"
+                    onclick="selectReportPeriod('Last week')"
+                  >
+                    <input
+                      type="radio"
+                      name="reportPeriod"
+                      id="period1"
+                      checked
+                    />
+                    <label for="period1">Last week</label>
+                  </div>
+                  <div
+                    class="filter-option"
+                    onclick="selectReportPeriod('Last 30 days')"
+                  >
+                    <input type="radio" name="reportPeriod" id="period2" />
+                    <label for="period2">Last 30 days</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter 1 -->
+            <div class="filter-bar-item filter hidden">
+              <div class="filter-dropdown">
+                <button
+                  type="button"
+                  class="filter-button"
+                  onclick="toggleDropdown('filter1')"
+                  id="filter1Button"
+                >
+                  <span>Filter 1</span>
+                  <svg
+                    class="dropdown-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </button>
+                <div class="filter-dropdown-menu" id="filter1Menu">
+                  <div
+                    class="filter-option"
+                    onclick="toggleFilterOption('filter1', 'option1')"
+                  >
+                    <input type="checkbox" id="filter1_option1" />
+                    <label for="filter1_option1">Option 1</label>
+                  </div>
+                  <div
+                    class="filter-option"
+                    onclick="toggleFilterOption('filter1', 'option2')"
+                  >
+                    <input type="checkbox" id="filter1_option2" />
+                    <label for="filter1_option2">Option 2</label>
+                  </div>
+                  <div
+                    class="filter-option"
+                    onclick="toggleFilterOption('filter1', 'option3')"
+                  >
+                    <input type="checkbox" id="filter1_option3" />
+                    <label for="filter1_option3">Option 3</label>
+                  </div>
+                  <div
+                    class="filter-option"
+                    onclick="toggleFilterOption('filter1', 'option4')"
+                  >
+                    <input type="checkbox" id="filter1_option4" />
+                    <label for="filter1_option4">Option 4</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Input -->
+            <div class="filter-bar-item search relative">
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search opportunities…"
+                maxlength="50"
+              />
+              <div
+                class="absolute right-2 top-1/2 -translate-y-1/2 font-semibold cursor-pointer"
+                style="color: var(--electric-violet)"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-trash"
+                >
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -74,6 +212,7 @@
     <div class="px-4 sm:px-6 lg:px-8 pb-12">
       <div class="container mx-auto">
         <div id="opportunitiesByCategory"></div>
+        <div id="paginationControls" class="pagination-controls"></div>
       </div>
     </div>
   </section>
