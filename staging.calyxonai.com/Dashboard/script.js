@@ -831,13 +831,8 @@ const renderDashboard = (searchStr = "") => {
   const container = document.getElementById("opportunitiesByCategory");
   container.innerHTML = "";
 
-  if (userOpportunities.length === 0) {
-    container.innerHTML = `
-      <div class="opportunity-card p-8 rounded-xl text-center">
-        <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">No Opportunities Yet</h2>
-        <p class="text-gray-400 mb-6">We're analyzing events to find personalized opportunities for your business. Check back soon!</p>
-      </div>
-    `;
+  if (userOppsFiltered.length === 0) {
+    showNoOpportunities();
     return;
   }
 
@@ -860,6 +855,17 @@ const renderDashboard = (searchStr = "") => {
     container.appendChild(categorySection);
   });
 };
+
+function showNoOpportunities() {
+  const container = document.getElementById("opportunitiesByCategory");
+
+  container.innerHTML = `
+      <div class="opportunity-card p-8 rounded-xl text-center">
+        <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">No Opportunities Yet</h2>
+        <p class="text-gray-400 mb-6">We're analyzing events to find personalized opportunities for your business. Check back soon!</p>
+      </div>
+    `;
+}
 
 // Create Opportunity Card HTML
 const createOpportunityCard = (opp) => {
