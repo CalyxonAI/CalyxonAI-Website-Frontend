@@ -221,6 +221,8 @@ function search(
     // passCategory = passOpportunity || passCategory;
   });
 
+  return passedOpps;
+
   // passCategory
   //   ? category.classList.remove("hidden")
   //   : category.classList.add("hidden");
