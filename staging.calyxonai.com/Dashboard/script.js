@@ -185,7 +185,7 @@ function search(
 ) {
   // let passedOpps = 0;
   if (searchStr == "") return userOpps;
-  currentPagfe = 1;
+  currentPage = 1;
 
   let passedOpps = [];
 
