@@ -179,7 +179,10 @@ const handleSearchInput = (event) => {
   console.log("Search text updated:", filterState);
 };
 
-function search(searchStr = filterState.searchText) {
+function search(
+  userOpps = userOpportunities,
+  searchStr = filterState.searchText,
+) {
   // let passedOpps = 0;
   let passedOpps = [];
 
@@ -192,7 +195,7 @@ function search(searchStr = filterState.searchText) {
   //   if (searchStr == "") passCategory = true;
 
   // category.querySelectorAll("[opportunityID]")
-  userOpportunities.forEach((opportunity) => {
+  userOpps.forEach((opportunity) => {
     passOpportunity = false;
 
     if (searchStr == "") passOpportunity = true;
@@ -207,7 +210,7 @@ function search(searchStr = filterState.searchText) {
       passedOpps.push(opportunity);
     }
 
-    renderDashboard(passedOpps);
+    // renderDashboard(passedOpps);
     // ? opportunity.classList.remove("hidden")
     // : opportunity.classList.add("hidden");
 
@@ -782,7 +785,7 @@ const router = () => {
 };
 
 // Render Dashboard
-const renderDashboard = (userOpps = userOpportunities) => {
+const renderDashboard = (searchStr = "") => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
   let filteredOpportunities = userOpps;
@@ -805,16 +808,16 @@ const renderDashboard = (userOpps = userOpportunities) => {
       );
     }
   }
-  userOppsFiltered = filteredOpportunities.slice(
-    (currentPage - 1) * opportunitiesPerPage,
-    currentPage * opportunitiesPerPage,
+  userOppsFiltered = search(
+    filteredOpportunities.slice(
+      (currentPage - 1) * opportunitiesPerPage,
+      currentPage * opportunitiesPerPage,
+    ),
+    searchStr,
   );
 
   renderPagination(filteredOpportunities.length);
-  updateDashboardStats(
-    filteredOpportunities.length,
-    filteredOpportunities.length,
-  );
+  updateDashboardStats(filteredOpportunities.length, userOppsFiltered.length);
 
   const groupedOpportunities = {};
   userOppsFiltered.forEach((opp) => {
@@ -1100,7 +1103,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       handleSearchInput(e);
-      search(e.target.value);
+      // search(e.target.value);
+      renderDashboard(e.target.value);
     });
   }
 
@@ -1114,7 +1118,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (searchInput) {
         searchInput.value = "";
         handleSearchInput({ target: searchInput });
-        search("");
+        renderDashboard("");
       }
       // Add click effect
       clearBtn.classList.add("clear-btn-clicked");
