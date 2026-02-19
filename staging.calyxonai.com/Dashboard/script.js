@@ -184,6 +184,9 @@ function search(
   searchStr = filterState.searchText,
 ) {
   // let passedOpps = 0;
+  if (searchStr == "") return userOpps;
+  currentPagfe = 1;
+
   let passedOpps = [];
 
   // document
@@ -198,13 +201,10 @@ function search(
   userOpps.forEach((opportunity) => {
     passOpportunity = false;
 
-    if (searchStr == "") passOpportunity = true;
-    else {
-      passOpportunity = Object.values(opportunity)
-        .join(", ") // opportunity.innerText
-        .toLowerCase()
-        .includes(searchStr.toLowerCase());
-    }
+    passOpportunity = Object.values(opportunity)
+      .join(", ") // opportunity.innerText
+      .toLowerCase()
+      .includes(searchStr.toLowerCase());
 
     if (passOpportunity) {
       passedOpps.push(opportunity);
@@ -810,16 +810,15 @@ const renderDashboard = (searchStr = "") => {
       );
     }
   }
-  userOppsFiltered = search(
-    filteredOpportunities.slice(
-      (currentPage - 1) * opportunitiesPerPage,
-      currentPage * opportunitiesPerPage,
-    ),
-    searchStr,
-  );
+  userOppsFiltered = search(filteredOpportunities, searchStr);
 
-  renderPagination(filteredOpportunities.length);
+  renderPagination(userOppsFiltered.length);
   updateDashboardStats(filteredOpportunities.length, userOppsFiltered.length);
+
+  userOppsFiltered = userOppsFiltered.slice(
+    (currentPage - 1) * opportunitiesPerPage,
+    currentPage * opportunitiesPerPage,
+  );
 
   const groupedOpportunities = {};
   userOppsFiltered.forEach((opp) => {
