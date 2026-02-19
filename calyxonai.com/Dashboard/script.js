@@ -179,50 +179,62 @@ const handleSearchInput = (event) => {
   console.log("Search text updated:", filterState);
 };
 
-function search(searchStr = filterState.searchText) {
-  let passedOpps = 0;
+function search(
+  userOpps = userOpportunities,
+  searchStr = filterState.searchText,
+) {
+  // let passedOpps = 0;
+  if (searchStr == "") return userOpps;
+  currentPage = 1;
 
-  document
-    .getElementById("opportunitiesByCategory")
-    .querySelectorAll(":scope > div")
-    .forEach((category) => {
-      let passCategory = false;
+  let passedOpps = [];
 
-      if (searchStr == "") passCategory = true;
+  // document
+  //   .getElementById("opportunitiesByCategory")
+  //   .querySelectorAll(":scope > div")
+  // .forEach((category) => {
+  //   let passCategory = false;
 
-      category.querySelectorAll("[opportunityID]").forEach((opportunity) => {
-        passOpportunity = false;
+  //   if (searchStr == "") passCategory = true;
 
-        if (searchStr == "") passOpportunity = true;
-        else {
-          passOpportunity = opportunity.innerText
-            .toLowerCase()
-            .includes(searchStr.toLowerCase());
-        }
+  // category.querySelectorAll("[opportunityID]")
+  userOpps.forEach((opportunity) => {
+    passOpportunity = false;
 
-        passOpportunity
-          ? opportunity.classList.remove("hidden")
-          : opportunity.classList.add("hidden");
+    passOpportunity = Object.values(opportunity)
+      .join(", ") // opportunity.innerText
+      .toLowerCase()
+      .includes(searchStr.toLowerCase());
 
-        if (passOpportunity) {
-          passedOpps += 1;
-        }
+    if (passOpportunity) {
+      passedOpps.push(opportunity);
+    }
 
-        passCategory = passOpportunity || passCategory;
-      });
+    // renderDashboard(passedOpps);
+    // ? opportunity.classList.remove("hidden")
+    // : opportunity.classList.add("hidden");
 
-      passCategory
-        ? category.classList.remove("hidden")
-        : category.classList.add("hidden");
+    // if (passOpportunity) {
+    //   passedOpps += 1;
+    // }
 
-      if (passCategory) {
-      }
-    });
+    // passCategory = passOpportunity || passCategory;
+  });
 
-  updateDashboardStats(
-    Number(document.getElementById("totalOpportunities").innerText),
-    passedOpps,
-  );
+  return passedOpps;
+
+  // passCategory
+  //   ? category.classList.remove("hidden")
+  //   : category.classList.add("hidden");
+
+  // if (passCategory) {
+  // }
+  //   });
+
+  // updateDashboardStats(
+  //   Number(document.getElementById("totalOpportunities").innerText),
+  //   passedOpps,
+  // );
 }
 
 // Pagination
@@ -775,7 +787,7 @@ const router = () => {
 };
 
 // Render Dashboard
-const renderDashboard = () => {
+const renderDashboard = (searchStr = "") => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
   let filteredOpportunities = userOpportunities;
@@ -798,15 +810,14 @@ const renderDashboard = () => {
       );
     }
   }
-  userOppsFiltered = filteredOpportunities.slice(
+  userOppsFiltered = search(filteredOpportunities, searchStr);
+
+  renderPagination(userOppsFiltered.length);
+  updateDashboardStats(filteredOpportunities.length, userOppsFiltered.length);
+
+  userOppsFiltered = userOppsFiltered.slice(
     (currentPage - 1) * opportunitiesPerPage,
     currentPage * opportunitiesPerPage,
-  );
-
-  renderPagination(filteredOpportunities.length);
-  updateDashboardStats(
-    filteredOpportunities.length,
-    filteredOpportunities.length,
   );
 
   const groupedOpportunities = {};
@@ -820,13 +831,8 @@ const renderDashboard = () => {
   const container = document.getElementById("opportunitiesByCategory");
   container.innerHTML = "";
 
-  if (userOpportunities.length === 0) {
-    container.innerHTML = `
-      <div class="opportunity-card p-8 rounded-xl text-center">
-        <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">No Opportunities Yet</h2>
-        <p class="text-gray-400 mb-6">We're analyzing events to find personalized opportunities for your business. Check back soon!</p>
-      </div>
-    `;
+  if (userOppsFiltered.length === 0) {
+    showNoOpportunities();
     return;
   }
 
@@ -849,6 +855,17 @@ const renderDashboard = () => {
     container.appendChild(categorySection);
   });
 };
+
+function showNoOpportunities() {
+  const container = document.getElementById("opportunitiesByCategory");
+
+  container.innerHTML = `
+      <div class="opportunity-card p-8 rounded-xl text-center">
+        <h2 class="text-2xl font-bold mb-4" style="color: var(--sun-glow)">No Opportunities Yet</h2>
+        <p class="text-gray-400 mb-6">We're analyzing events to find personalized opportunities for your business. Check back soon!</p>
+      </div>
+    `;
+}
 
 // Create Opportunity Card HTML
 const createOpportunityCard = (opp) => {
@@ -1093,7 +1110,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       handleSearchInput(e);
-      search(e.target.value);
+      // search(e.target.value);
+      renderDashboard(e.target.value);
     });
   }
 
@@ -1107,7 +1125,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (searchInput) {
         searchInput.value = "";
         handleSearchInput({ target: searchInput });
-        search("");
+        renderDashboard("");
       }
       // Add click effect
       clearBtn.classList.add("clear-btn-clicked");
