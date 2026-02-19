@@ -788,7 +788,7 @@ const router = () => {
 const renderDashboard = (searchStr = "") => {
   document.getElementById("dashboardView").classList.add("active");
   document.getElementById("opportunityDetailsView").classList.remove("active");
-  let filteredOpportunities = userOpps;
+  let filteredOpportunities = userOpportunities;
   // If report period is 'Last week', filter to only the latest detectedAgo opportunities
   if (filterState.reportPeriod.toLowerCase() === "last week") {
     // Find the latest detectedAgo value
