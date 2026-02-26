@@ -73,8 +73,8 @@ async function loadFilters() {
     const filters = data.body.filters;
     filters.forEach((filter) => {
       const filterId = filter.filter_text_id;
-      const filterType = filter.type;
-      const filterName = filter.name;
+      const filterType = filter.filter_type;
+      const filterName = filter.filter_name;
 
       const container = document.getElementById(`${filterType}FilterMenu`);
       if (container) {
