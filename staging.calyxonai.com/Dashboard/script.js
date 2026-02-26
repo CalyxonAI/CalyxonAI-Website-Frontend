@@ -3,6 +3,7 @@ const HOME_URL = "[[homeURL]]";
 
 const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
 const getOpportunitiesEndpoint = "[[getOpportunitiesEndpoint]]";
+const getFiltersEndpoint = "[[getFiltersEndpoint]]";
 const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
@@ -66,6 +67,28 @@ const filterState = {
 };
 
 // Search & Filter Functions
+async function loadFilters() {
+  const data = await apiRequest(getFiltersEndpoint);
+  if (data?.success && Array.isArray(data?.body?.filters)) {
+    const filters = data.body.filters;
+    filters.forEach((filter) => {
+      const filterId = filter.filter_text_id;
+      const filterType = filter.type;
+      const filterName = filter.name;
+
+      const container = document.getElementById(`${filterType}FilterMenu`);
+      if (container) {
+        container.innerHTML += `<div class="filter-option">
+                    <input type="checkbox" id="${filterId}" /><label
+                      for="${filterId}"
+                      >${toTitleCase(filterName)}</label
+                    >
+                  </div>`;
+      }
+    });
+  }
+}
+
 const toggleDropdown = (dropdownId, open = null) => {
   const menu = document.getElementById(`${dropdownId}Menu`);
   const button = document.getElementById(`${dropdownId}Button`);
@@ -183,21 +206,10 @@ function search(
   userOpps = userOpportunities,
   searchStr = filterState.searchText,
 ) {
-  // let passedOpps = 0;
   if (searchStr == "") return userOpps;
   currentPage = 1;
 
   let passedOpps = [];
-
-  // document
-  //   .getElementById("opportunitiesByCategory")
-  //   .querySelectorAll(":scope > div")
-  // .forEach((category) => {
-  //   let passCategory = false;
-
-  //   if (searchStr == "") passCategory = true;
-
-  // category.querySelectorAll("[opportunityID]")
   userOpps.forEach((opportunity) => {
     passOpportunity = false;
 
@@ -209,32 +221,9 @@ function search(
     if (passOpportunity) {
       passedOpps.push(opportunity);
     }
-
-    // renderDashboard(passedOpps);
-    // ? opportunity.classList.remove("hidden")
-    // : opportunity.classList.add("hidden");
-
-    // if (passOpportunity) {
-    //   passedOpps += 1;
-    // }
-
-    // passCategory = passOpportunity || passCategory;
   });
 
   return passedOpps;
-
-  // passCategory
-  //   ? category.classList.remove("hidden")
-  //   : category.classList.add("hidden");
-
-  // if (passCategory) {
-  // }
-  //   });
-
-  // updateDashboardStats(
-  //   Number(document.getElementById("totalOpportunities").innerText),
-  //   passedOpps,
-  // );
 }
 
 // Pagination
@@ -1085,6 +1074,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
+    await loadFilters();
     await loadOpportunitiesForUser(categories.split(","));
     // renderPagination();
   } catch (error) {
