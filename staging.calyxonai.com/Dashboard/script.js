@@ -163,7 +163,7 @@ const toggleFilterOption = (filterId, optionId) => {
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
-  toggleDropdown(filterId); // Close dropdown after selecting option
+  // toggleDropdown(filterId); // Close dropdown after selecting option
   console.log("Filter state updated:", filterState);
 };
 
