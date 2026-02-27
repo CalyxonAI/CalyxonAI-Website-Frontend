@@ -82,8 +82,8 @@ async function loadFilters() {
       if (container) {
         container.innerHTML += `<div class="filter-option"
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
-                    <input type="checkbox" id="${filterType}Filter_${filterId}" onclick="event.preventDefault();toggleFilterOption('${filterType}Filter', '${filterId}')" /><label
-                      for="${filterType}Filter_${filterId}"
+                    <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
+                      for="${filterId}"
                       >${toTitleCase(filterName)}</label
                     >
                   </div>`;
@@ -144,9 +144,11 @@ const selectReportPeriod = (period) => {
 
 const toggleFilterOption = (filterId, optionId) => {
   const checkbox = document.getElementById(`${filterId}_${optionId}`);
-  // Do NOT toggle checked state automatically
-  // Instead, update filter state manually
+  // checkbox.checked = !checkbox.checked;
+
+  // Update filter state
   const filterKey = filterId;
+  // if (checkbox.checked) {
   if (!filterState[filterKey].includes(optionId)) {
     filterState[filterKey].push(optionId);
     checkbox.checked = true;
@@ -157,10 +159,11 @@ const toggleFilterOption = (filterId, optionId) => {
     checkbox.checked = false;
   }
 
+  // Update button badge
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
-  toggleDropdown(filterId);
+  toggleDropdown(filterId); // Close dropdown after selecting option
   console.log("Filter state updated:", filterState);
 };
 
