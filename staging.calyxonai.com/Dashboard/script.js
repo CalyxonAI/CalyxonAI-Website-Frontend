@@ -82,7 +82,7 @@ async function loadFilters() {
       if (container) {
         container.innerHTML += `<div class="filter-option"
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
-                    <input type="radio" id="${filterId}" /><label
+                    <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
                       for="${filterId}"
                       >${toTitleCase(filterName)}</label
                     >
@@ -634,6 +634,9 @@ const loadOpportunitiesForUser = async (categories) => {
                 : "Contact details couldn't be suggested",
               sources: sources,
               tags: opp.tags || [],
+              chain: opp.filter_chain,
+              sector: opp.filter_sector,
+              seeking: opp.filter_seeking,
             };
           } catch (err) {}
         })
@@ -803,6 +806,17 @@ const renderDashboard = (searchStr = "") => {
     }
   }
   userOppsFiltered = search(filteredOpportunities, searchStr);
+  userOppsFiltered.forEach((opportunity) => {
+    if (
+      !filterState.chain.includes(opportunity.chain) ||
+      !filterState.sector.includes(opportunity.sector) ||
+      !filterState.seeking.includes(opportunity.seeking)
+    ) {
+      userOppsFiltered = userOppsFiltered.filter(
+        (opp) => opp.id !== opportunity.id,
+      );
+    }
+  });
 
   renderPagination(userOppsFiltered.length);
   updateDashboardStats(filteredOpportunities.length, userOppsFiltered.length);
