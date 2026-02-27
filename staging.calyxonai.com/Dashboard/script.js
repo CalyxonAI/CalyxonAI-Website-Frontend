@@ -63,9 +63,9 @@ const parseReason = (reasonText) => {
 const filterState = {
   searchText: "",
   reportPeriod: "Last week",
-  chain: [],
-  sector: [],
-  seeking: [],
+  chainFilter: [],
+  sectorFilter: [],
+  seekingFilter: [],
 };
 
 // Search & Filter Functions
@@ -806,16 +806,29 @@ const renderDashboard = (searchStr = "") => {
     }
   }
   userOppsFiltered = search(filteredOpportunities, searchStr);
-  userOppsFiltered.forEach((opportunity) => {
+  userOppsFiltered = userOppsFiltered.filter((opportunity) => {
+    // Only filter by chain if filterState.chain is not empty
     if (
-      !filterState.chain.includes(opportunity.chain) ||
-      !filterState.sector.includes(opportunity.sector) ||
+      filterState.chain.length > 0 &&
+      !filterState.chain.includes(opportunity.chain)
+    ) {
+      return false;
+    }
+    // Only filter by sector if filterState.sector is not empty
+    if (
+      filterState.sector.length > 0 &&
+      !filterState.sector.includes(opportunity.sector)
+    ) {
+      return false;
+    }
+    // Only filter by seeking if filterState.seeking is not empty
+    if (
+      filterState.seeking.length > 0 &&
       !filterState.seeking.includes(opportunity.seeking)
     ) {
-      userOppsFiltered = userOppsFiltered.filter(
-        (opp) => opp.id !== opportunity.id,
-      );
+      return false;
     }
+    return true;
   });
 
   renderPagination(userOppsFiltered.length);
