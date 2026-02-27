@@ -809,22 +809,22 @@ const renderDashboard = (searchStr = "") => {
   userOppsFiltered = userOppsFiltered.filter((opportunity) => {
     // Only filter by chain if filterState.chain is not empty
     if (
-      filterState.chain.length > 0 &&
-      !filterState.chain.includes(opportunity.chain)
+      filterState.chainFilter.length > 0 &&
+      !filterState.chainFilter.includes(opportunity.chain)
     ) {
       return false;
     }
     // Only filter by sector if filterState.sector is not empty
     if (
-      filterState.sector.length > 0 &&
-      !filterState.sector.includes(opportunity.sector)
+      filterState.sectorFilter.length > 0 &&
+      !filterState.sectorFilter.includes(opportunity.sector)
     ) {
       return false;
     }
     // Only filter by seeking if filterState.seeking is not empty
     if (
-      filterState.seeking.length > 0 &&
-      !filterState.seeking.includes(opportunity.seeking)
+      filterState.seekingFilter.length > 0 &&
+      !filterState.seekingFilter.includes(opportunity.seeking)
     ) {
       return false;
     }
