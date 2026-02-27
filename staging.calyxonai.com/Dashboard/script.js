@@ -82,8 +82,8 @@ async function loadFilters() {
       if (container) {
         container.innerHTML += `<div class="filter-option"
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
-                    <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
-                      for="${filterId}"
+                    <input type="checkbox" id="${filterType}Filter_${filterId}" onclick="event.stopPropagation();" /><label
+                      for="${filterType}Filter_${filterId}"
                       >${toTitleCase(filterName)}</label
                     >
                   </div>`;
