@@ -144,25 +144,23 @@ const selectReportPeriod = (period) => {
 
 const toggleFilterOption = (filterId, optionId) => {
   const checkbox = document.getElementById(`${filterId}_${optionId}`);
-  checkbox.checked = !checkbox.checked;
-
-  // Update filter state
+  // Do NOT toggle checked state automatically
+  // Instead, update filter state manually
   const filterKey = filterId;
-  if (checkbox.checked) {
-    if (!filterState[filterKey].includes(optionId)) {
-      filterState[filterKey].push(optionId);
-    }
+  if (!filterState[filterKey].includes(optionId)) {
+    filterState[filterKey].push(optionId);
+    checkbox.checked = true;
   } else {
     filterState[filterKey] = filterState[filterKey].filter(
       (id) => id !== optionId,
     );
+    checkbox.checked = false;
   }
 
-  // Update button badge
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
-  toggleDropdown(filterId); // Close dropdown after selecting option
+  toggleDropdown(filterId);
   console.log("Filter state updated:", filterState);
 };
 
