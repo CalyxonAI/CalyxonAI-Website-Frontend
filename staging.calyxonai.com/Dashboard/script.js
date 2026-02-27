@@ -807,13 +807,13 @@ const renderDashboard = (searchStr = "") => {
   }
   userOppsFiltered = search(filteredOpportunities, searchStr);
   userOppsFiltered = userOppsFiltered.filter((opportunity) => {
-    filters = [
+    const filters = [
       [filterState.chainFilter, opportunity.chain],
       [filterState.sectorFilter, opportunity.sector],
       [filterState.seekingFilter, opportunity.seeking],
     ];
 
-    filters.filter(([filterValues, opportunityValue]) => {
+    for (const [filterValues, opportunityValue] of filters) {
       if (
         filterValues.length > 0 &&
         !opportunityValue
@@ -822,7 +822,7 @@ const renderDashboard = (searchStr = "") => {
       ) {
         return false;
       }
-    });
+    }
     return true;
   });
 
