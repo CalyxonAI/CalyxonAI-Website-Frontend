@@ -63,7 +63,9 @@ const parseReason = (reasonText) => {
 const filterState = {
   searchText: "",
   reportPeriod: "Last week",
-  filter1: [],
+  chain: [],
+  sector: [],
+  seeking: [],
 };
 
 // Search & Filter Functions
@@ -78,8 +80,9 @@ async function loadFilters() {
 
       const container = document.getElementById(`${filterType}FilterMenu`);
       if (container) {
-        container.innerHTML += `<div class="filter-option">
-                    <input type="checkbox" id="${filterId}" /><label
+        container.innerHTML += `<div class="filter-option"
+        onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
+                    <input type="radio" id="${filterId}" /><label
                       for="${filterId}"
                       >${toTitleCase(filterName)}</label
                     >
