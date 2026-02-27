@@ -807,27 +807,22 @@ const renderDashboard = (searchStr = "") => {
   }
   userOppsFiltered = search(filteredOpportunities, searchStr);
   userOppsFiltered = userOppsFiltered.filter((opportunity) => {
-    // Only filter by chain if filterState.chain is not empty
-    if (
-      filterState.chainFilter.length > 0 &&
-      !filterState.chainFilter.includes(opportunity.chain)
-    ) {
-      return false;
-    }
-    // Only filter by sector if filterState.sector is not empty
-    if (
-      filterState.sectorFilter.length > 0 &&
-      !filterState.sectorFilter.includes(opportunity.sector)
-    ) {
-      return false;
-    }
-    // Only filter by seeking if filterState.seeking is not empty
-    if (
-      filterState.seekingFilter.length > 0 &&
-      !filterState.seekingFilter.includes(opportunity.seeking)
-    ) {
-      return false;
-    }
+    filters = [
+      [filterState.chainFilter, opportunity.chain],
+      [filterState.sectorFilter, opportunity.sector],
+      [filterState.seekingFilter, opportunity.seeking],
+    ];
+
+    filters.forEach(([filterValues, opportunityValue]) => {
+      if (
+        filterValues.length > 0 &&
+        !filterValues.some((filterVal) =>
+          opportunityValue.split(",").includes(filterVal),
+        )
+      ) {
+        return false;
+      }
+    });
     return true;
   });
 
