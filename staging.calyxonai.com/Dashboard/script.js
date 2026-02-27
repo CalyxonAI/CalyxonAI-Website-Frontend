@@ -813,7 +813,7 @@ const renderDashboard = (searchStr = "") => {
       [filterState.seekingFilter, opportunity.seeking],
     ];
 
-    filters.forEach(([filterValues, opportunityValue]) => {
+    filters.filter(([filterValues, opportunityValue]) => {
       if (
         filterValues.length > 0 &&
         !opportunityValue
