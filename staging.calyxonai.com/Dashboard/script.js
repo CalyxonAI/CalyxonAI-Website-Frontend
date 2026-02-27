@@ -816,9 +816,9 @@ const renderDashboard = (searchStr = "") => {
     filters.forEach(([filterValues, opportunityValue]) => {
       if (
         filterValues.length > 0 &&
-        !filterValues.some((filterVal) =>
-          opportunityValue.split(",").includes(filterVal),
-        )
+        !opportunityValue
+          .split(",")
+          .some((oppVal) => filterValues.includes(oppVal))
       ) {
         return false;
       }
