@@ -67,224 +67,264 @@
         <!-- Search & Filter Bar -->
         <div class="search-filter-bar mb-8">
           <div class="flex flex-wrap gap-3">
-            <!-- Report Period Dropdown -->
-            <div class="filter-bar-item report-period">
-              <div class="filter-dropdown h-full">
-                <button
-                  type="button"
-                  class="filter-button h-full"
-                  onclick="toggleDropdown('reportPeriod')"
-                  id="reportPeriodButton"
-                >
-                  <span>Last week</span>
-                  <svg
-                    class="dropdown-icon"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+            <div class="flex gap-3 w-full flex-wrap">
+              <!-- Report Period Dropdown -->
+              <div class="filter-bar-item report-period">
+                <div class="filter-dropdown h-full">
+                  <button
+                    type="button"
+                    class="filter-button h-full"
+                    onclick="toggleDropdown('reportPeriod')"
+                    id="reportPeriodButton"
                   >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    ></path>
-                  </svg>
-                </button>
-                <div class="filter-dropdown-menu" id="reportPeriodMenu">
-                  <div
-                    class="filter-option"
-                    onclick="selectReportPeriod('Last week')"
-                  >
-                    <input
-                      type="radio"
-                      name="reportPeriod"
-                      id="period1"
-                      checked
-                    />
-                    <label for="period1">Last week</label>
-                  </div>
-                  <div
-                    class="filter-option"
-                    onclick="selectReportPeriod('Last 30 days')"
-                  >
-                    <input type="radio" name="reportPeriod" id="period2" />
-                    <label for="period2">Last 30 days</label>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chain Filter Dropdown -->
-            <div class="filter-bar-item filter">
-              <div class="filter-dropdown h-full">
-                <button
-                  type="button"
-                  class="filter-button h-full"
-                  onclick="toggleDropdown('chainFilter')"
-                  id="chainFilterButton"
-                >
-                  <span>Chain</span>
-                  <svg
-                    class="dropdown-icon"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    ></path>
-                  </svg>
-                </button>
-                <div class="filter-dropdown-menu" id="chainFilterMenu"></div>
-              </div>
-            </div>
-
-            <!-- Sector Filter Dropdown -->
-            <div class="filter-bar-item filter">
-              <div class="filter-dropdown h-full">
-                <button
-                  type="button"
-                  class="filter-button h-full"
-                  onclick="toggleDropdown('sectorFilter')"
-                  id="sectorFilterButton"
-                >
-                  <span>Sector</span>
-                  <svg
-                    class="dropdown-icon"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    ></path>
-                  </svg>
-                </button>
-                <div class="filter-dropdown-menu" id="sectorFilterMenu"></div>
-              </div>
-            </div>
-
-            <!-- Seeking Filter Dropdown -->
-            <div class="filter-bar-item filter">
-              <div class="filter-dropdown h-full">
-                <button
-                  type="button"
-                  class="filter-button h-full"
-                  onclick="toggleDropdown('seekingFilter')"
-                  id="seekingFilterButton"
-                >
-                  <span>Seeking</span>
-                  <svg
-                    class="dropdown-icon"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    ></path>
-                  </svg>
-                </button>
-                <div class="filter-dropdown-menu" id="seekingFilterMenu"></div>
-              </div>
-            </div>
-
-            <!-- Filter 1 -->
-            <div class="filter-bar-item filter hidden">
-              <div class="filter-dropdown">
-                <button
-                  type="button"
-                  class="filter-button"
-                  onclick="toggleDropdown('filter1')"
-                  id="filter1Button"
-                >
-                  <span>Filter 1</span>
-                  <svg
-                    class="dropdown-icon"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    ></path>
-                  </svg>
-                </button>
-                <div class="filter-dropdown-menu" id="filter1Menu">
-                  <div
-                    class="filter-option"
-                    onclick="toggleFilterOption('filter1', 'option1')"
-                  >
-                    <input type="checkbox" id="filter1_option1" />
-                    <label for="filter1_option1">Option 1</label>
-                  </div>
-                  <div
-                    class="filter-option"
-                    onclick="toggleFilterOption('filter1', 'option2')"
-                  >
-                    <input type="checkbox" id="filter1_option2" />
-                    <label for="filter1_option2">Option 2</label>
-                  </div>
-                  <div
-                    class="filter-option"
-                    onclick="toggleFilterOption('filter1', 'option3')"
-                  >
-                    <input type="checkbox" id="filter1_option3" />
-                    <label for="filter1_option3">Option 3</label>
-                  </div>
-                  <div
-                    class="filter-option"
-                    onclick="toggleFilterOption('filter1', 'option4')"
-                  >
-                    <input type="checkbox" id="filter1_option4" />
-                    <label for="filter1_option4">Option 4</label>
+                    <span>Last week</span>
+                    <svg
+                      class="dropdown-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div class="filter-dropdown-menu" id="reportPeriodMenu">
+                    <div
+                      class="filter-option"
+                      onclick="selectReportPeriod('Last week')"
+                    >
+                      <input
+                        type="radio"
+                        name="reportPeriod"
+                        id="period1"
+                        checked
+                      />
+                      <label for="period1">Last week</label>
+                    </div>
+                    <div
+                      class="filter-option"
+                      onclick="selectReportPeriod('Last 30 days')"
+                    >
+                      <input type="radio" name="reportPeriod" id="period2" />
+                      <label for="period2">Last 30 days</label>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Search Input -->
-            <div class="filter-bar-item search relative">
-              <input
-                type="text"
-                id="searchInput"
-                class="search-input"
-                placeholder="Search opportunities…"
-                maxlength="50"
-              />
-              <div
-                class="absolute right-2 top-1/2 -translate-y-1/2 font-semibold cursor-pointer"
-                style="color: var(--electric-violet)"
+              <!-- Search Input -->
+              <div class="filter-bar-item search relative">
+                <input
+                  type="text"
+                  id="searchInput"
+                  class="search-input"
+                  placeholder="Search opportunities…"
+                  maxlength="50"
+                />
+                <div
+                  class="absolute right-2 top-1/2 -translate-y-1/2 font-semibold cursor-pointer"
+                  style="color: var(--electric-violet)"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-trash"
+                  >
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                    <path d="M3 6h18"></path>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Reset All Button -->
+              <button
+                id="resetAllBtn"
+                class="reset-all-btn"
+                onclick="resetAllFilters()"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-trash"
-                >
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
-                  <path d="M3 6h18"></path>
-                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                </svg>
+                Reset all
+              </button>
+            </div>
+
+            <div class="flex gap-3 w-full flex-wrap">
+              <!-- Chain Filter Dropdown -->
+              <div class="filter-bar-item filter">
+                <div class="filter-dropdown h-full">
+                  <button
+                    type="button"
+                    class="filter-button h-full"
+                    onclick="toggleDropdown('chainFilter')"
+                    id="chainFilterButton"
+                  >
+                    <span>Chain</span>
+                    <svg
+                      class="dropdown-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div class="filter-dropdown-menu" id="chainFilterMenu">
+                    <div class="filter-actions">
+                      <button
+                        class="filter-action-btn"
+                        onclick="clearFilter('chainFilter')"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sector Filter Dropdown -->
+              <div class="filter-bar-item filter">
+                <div class="filter-dropdown h-full">
+                  <button
+                    type="button"
+                    class="filter-button h-full"
+                    onclick="toggleDropdown('sectorFilter')"
+                    id="sectorFilterButton"
+                  >
+                    <span>Sector</span>
+                    <svg
+                      class="dropdown-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div class="filter-dropdown-menu" id="sectorFilterMenu">
+                    <div class="filter-actions">
+                      <button
+                        class="filter-action-btn"
+                        onclick="clearFilter('sectorFilter')"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Seeking Filter Dropdown -->
+              <div class="filter-bar-item filter">
+                <div class="filter-dropdown h-full">
+                  <button
+                    type="button"
+                    class="filter-button h-full"
+                    onclick="toggleDropdown('seekingFilter')"
+                    id="seekingFilterButton"
+                  >
+                    <span>Seeking</span>
+                    <svg
+                      class="dropdown-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div class="filter-dropdown-menu" id="seekingFilterMenu">
+                    <div class="filter-actions">
+                      <button
+                        class="filter-action-btn"
+                        onclick="clearFilter('seekingFilter')"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Filter 1 -->
+              <div class="filter-bar-item filter hidden">
+                <div class="filter-dropdown">
+                  <button
+                    type="button"
+                    class="filter-button"
+                    onclick="toggleDropdown('filter1')"
+                    id="filter1Button"
+                  >
+                    <span>Filter 1</span>
+                    <svg
+                      class="dropdown-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div class="filter-dropdown-menu" id="filter1Menu">
+                    <div
+                      class="filter-option"
+                      onclick="toggleFilterOption('filter1', 'option1')"
+                    >
+                      <input type="checkbox" id="filter1_option1" />
+                      <label for="filter1_option1">Option 1</label>
+                    </div>
+                    <div
+                      class="filter-option"
+                      onclick="toggleFilterOption('filter1', 'option2')"
+                    >
+                      <input type="checkbox" id="filter1_option2" />
+                      <label for="filter1_option2">Option 2</label>
+                    </div>
+                    <div
+                      class="filter-option"
+                      onclick="toggleFilterOption('filter1', 'option3')"
+                    >
+                      <input type="checkbox" id="filter1_option3" />
+                      <label for="filter1_option3">Option 3</label>
+                    </div>
+                    <div
+                      class="filter-option"
+                      onclick="toggleFilterOption('filter1', 'option4')"
+                    >
+                      <input type="checkbox" id="filter1_option4" />
+                      <label for="filter1_option4">Option 4</label>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
