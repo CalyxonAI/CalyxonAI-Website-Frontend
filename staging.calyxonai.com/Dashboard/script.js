@@ -80,13 +80,13 @@ async function loadFilters() {
 
       const container = document.getElementById(`${filterType}FilterMenu`);
       if (container) {
-        container.innerHTML += `<div class="filter-option"
+        container.innerHTML = `<div class="filter-option"
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
                     <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
                       for="${filterId}"
                       >${toTitleCase(filterName)}</label
                     >
-                  </div>`;
+                  </div> ${container.innerHTML}`;
       }
     });
   }
@@ -186,6 +186,29 @@ const updateFilterBadge = (filterId) => {
     span.appendChild(badge);
   }
 };
+
+function clearFilter(filterId) {
+  document
+    .querySelectorAll(`#${filterId}Menu .filter-option input[type="checkbox"]`)
+    .forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+  filterState[filterId] = [];
+  updateFilterBadge(filterId);
+  renderDashboard();
+  resetPagination();
+}
+
+function resetAllFilters() {
+  ["chainFilter", "sectorFilter", "seekingFilter"].forEach((filterId) => {
+    clearFilter(filterId);
+    filterState[filterId] = [];
+  });
+  document.getElementById("searchInput").value = "";
+  handleSearchInput();
+  search("");
+  selectReportPeriod("Last week");
+}
 
 // Close dropdowns when clicking outside
 const closeAllDropdowns = (event) => {
