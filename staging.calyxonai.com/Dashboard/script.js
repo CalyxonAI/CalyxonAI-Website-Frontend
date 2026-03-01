@@ -80,13 +80,21 @@ async function loadFilters() {
 
       const container = document.getElementById(`${filterType}FilterMenu`);
       if (container) {
-        container.innerHTML = `<div class="filter-option"
+        container.innerHTML += `<div class="filter-option"
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
                     <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
                       for="${filterId}"
                       >${toTitleCase(filterName)}</label
                     >
-                  </div> ${container.innerHTML}`;
+                  </div>`;
+        container.innerHTML += `<div class="filter-actions">
+                      <button
+                        class="filter-action-btn"
+                        onclick="clearFilter('${filterType}Filter')"
+                      >
+                        Clear
+                      </button>
+                    </div>`;
       }
     });
   }
@@ -138,6 +146,7 @@ const selectReportPeriod = (period) => {
   toggleDropdown("reportPeriod", false);
   renderDashboard();
   resetPagination();
+  toggleResetAllBtn();
   document.getElementById("searchInput").value = "";
   console.log("Report period changed:", filterState);
 };
@@ -163,6 +172,7 @@ const toggleFilterOption = (filterId, optionId) => {
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
+  toggleResetAllBtn();
   // toggleDropdown(filterId); // Close dropdown after selecting option
   console.log("Filter state updated:", filterState);
 };
@@ -197,6 +207,7 @@ function clearFilter(filterId) {
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
+  toggleResetAllBtn();
 }
 
 function resetAllFilters() {
@@ -208,6 +219,18 @@ function resetAllFilters() {
   handleSearchInput();
   search("");
   selectReportPeriod("Last week");
+  toggleResetAllBtn();
+}
+
+function toggleResetAllBtn() {
+  const anyFilterActive = Object.values(filterState).some((filter) =>
+    Boolean(filter.length),
+  );
+  if (anyFilterActive) {
+    document.getElementById("resetAllBtn").display = "block";
+  } else {
+    document.getElementById("resetAllBtn").display = "none";
+  }
 }
 
 // Close dropdowns when clicking outside
@@ -226,6 +249,7 @@ const closeAllDropdowns = (event) => {
 
 const handleSearchInput = (event) => {
   filterState.searchText = event.target.value;
+  toggleResetAllBtn();
   console.log("Search text updated:", filterState);
 };
 
