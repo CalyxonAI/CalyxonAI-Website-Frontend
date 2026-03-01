@@ -87,7 +87,8 @@ async function loadFilters() {
                       >${toTitleCase(filterName)}</label
                     >
                   </div>`;
-        container.innerHTML += `<div class="filter-actions">
+      }
+      container.innerHTML += `<div class="filter-actions">
                       <button
                         class="filter-action-btn"
                         onclick="clearFilter('${filterType}Filter')"
@@ -95,7 +96,6 @@ async function loadFilters() {
                         Clear
                       </button>
                     </div>`;
-      }
     });
   }
 }
@@ -227,9 +227,9 @@ function toggleResetAllBtn() {
     Boolean(filter.length),
   );
   if (anyFilterActive) {
-    document.getElementById("resetAllBtn").display = "block";
+    document.getElementById("resetAllBtn").style.display = "block";
   } else {
-    document.getElementById("resetAllBtn").display = "none";
+    document.getElementById("resetAllBtn").style.display = "none";
   }
 }
 
