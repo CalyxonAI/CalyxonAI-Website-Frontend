@@ -70,7 +70,6 @@ const filterState = {
 
 // Search & Filter Functions
 async function loadFilters() {
-  const container = document.getElementById(`${filterType}FilterMenu`);
   const data = await apiRequest(getFiltersEndpoint);
   if (data?.success && Array.isArray(data?.body?.filters)) {
     const filters = data.body.filters;
@@ -79,6 +78,7 @@ async function loadFilters() {
       const filterType = filter.filter_type;
       const filterName = filter.filter_name;
 
+      const container = document.getElementById(`${filterType}FilterMenu`);
       if (container) {
         container.innerHTML += `<div class="filter-option"
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
@@ -88,15 +88,15 @@ async function loadFilters() {
                     >
                   </div>`;
       }
+      // container.innerHTML += `<div class="filter-actions">
+      //                 <button
+      //                   class="filter-action-btn"
+      //                   onclick="clearFilter('${filterType}Filter')"
+      //                 >
+      //                   Clear
+      //                 </button>
+      //               </div>`;
     });
-    container.innerHTML += `<div class="filter-actions">
-                      <button
-                        class="filter-action-btn"
-                        onclick="clearFilter('${filterType}Filter')"
-                      >
-                        Clear
-                      </button>
-                    </div>`;
   }
 }
 
