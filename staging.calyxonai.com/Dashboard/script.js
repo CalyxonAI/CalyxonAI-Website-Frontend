@@ -243,6 +243,9 @@ function updateSummary(filterId) {
     .join(", ")
     .replace("chain-", "")
     .toUpperCase();
+  summaryElement.style.display = summaryElement.innerText.length
+    ? "block"
+    : "none";
 }
 
 // Close dropdowns when clicking outside
