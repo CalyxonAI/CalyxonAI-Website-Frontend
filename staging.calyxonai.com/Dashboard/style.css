@@ -131,6 +131,8 @@ body {
 
 .filter-bar-item.filter {
   flex: 1 1;
+  display: flex;
+  width: calc((100% - 32px) / 3);
 }
 
 .filter-bar-item.search {

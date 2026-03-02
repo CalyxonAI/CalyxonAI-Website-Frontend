@@ -173,6 +173,7 @@ const toggleFilterOption = (filterId, optionId) => {
   renderDashboard();
   resetPagination();
   toggleResetAllBtn();
+  updateSummary(filterId);
   // toggleDropdown(filterId); // Close dropdown after selecting option
   console.log("Filter state updated:", filterState);
 };
@@ -205,6 +206,7 @@ function clearFilter(filterId) {
     });
   filterState[filterId] = [];
   updateFilterBadge(filterId);
+  updateSummary(filterId);
   renderDashboard();
   resetPagination();
   toggleResetAllBtn();
@@ -213,7 +215,6 @@ function clearFilter(filterId) {
 function resetAllFilters() {
   ["chainFilter", "sectorFilter", "seekingFilter"].forEach((filterId) => {
     clearFilter(filterId);
-    filterState[filterId] = [];
   });
   document.getElementById("searchInput").value = "";
   handleSearchInput();
@@ -234,6 +235,14 @@ function toggleResetAllBtn() {
   } else {
     document.getElementById("resetAllBtn").style.display = "none";
   }
+}
+
+function updateSummary(filterId) {
+  const summaryElement = document.getElementById(`${filterId}Summary`);
+  summaryElement.innerText = filterState[filterId]
+    .join(", ")
+    .replace("chain-", "")
+    .toUpperCase();
 }
 
 // Close dropdowns when clicking outside
