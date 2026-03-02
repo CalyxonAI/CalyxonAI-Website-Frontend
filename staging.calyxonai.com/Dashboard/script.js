@@ -84,7 +84,7 @@ async function loadFilters() {
         onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
                     <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
                       for="${filterId}"
-                      >${toTitleCase(filterName)}</label
+                      >${filterName}</label
                     >
                   </div>`;
       }
