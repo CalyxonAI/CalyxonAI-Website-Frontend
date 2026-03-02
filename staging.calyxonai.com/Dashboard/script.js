@@ -241,7 +241,7 @@ function updateSummary(filterId) {
   const summaryElement = document.getElementById(`${filterId}Summary`);
   summaryElement.innerText = filterState[filterId]
     .join(", ")
-    .replaceAll("chain-", "")
+    .replace(/(^|(?<=, ))[^-]+-/g, "")
     .toUpperCase();
   summaryElement.style.display = summaryElement.innerText.length
     ? "block"
