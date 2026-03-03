@@ -3,6 +3,7 @@ const HOME_URL = "[[homeURL]]";
 
 const getAvailCategoriesEndpoint = "[[getAvailCategoriesEndpoint]]";
 const getOpportunitiesEndpoint = "[[getOpportunitiesEndpoint]]";
+const getFiltersEndpoint = "[[getFiltersEndpoint]]";
 const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
@@ -62,10 +63,43 @@ const parseReason = (reasonText) => {
 const filterState = {
   searchText: "",
   reportPeriod: "Last week",
-  filter1: [],
+  chainFilter: [],
+  sectorFilter: [],
+  seekingFilter: [],
 };
 
 // Search & Filter Functions
+async function loadFilters() {
+  const data = await apiRequest(getFiltersEndpoint);
+  if (data?.success && Array.isArray(data?.body?.filters)) {
+    const filters = data.body.filters;
+    filters.forEach((filter) => {
+      const filterId = filter.filter_text_id;
+      const filterType = filter.filter_type;
+      const filterName = filter.filter_name;
+
+      const container = document.getElementById(`${filterType}FilterMenu`);
+      if (container) {
+        container.innerHTML += `<div class="filter-option"
+        onclick="toggleFilterOption('${filterType}Filter', '${filterId}')">
+                    <input type="checkbox" id="${filterType}Filter_${filterId}" /><label
+                      for="${filterId}"
+                      >${filterName}</label
+                    >
+                  </div>`;
+      }
+      // container.innerHTML += `<div class="filter-actions">
+      //                 <button
+      //                   class="filter-action-btn"
+      //                   onclick="clearFilter('${filterType}Filter')"
+      //                 >
+      //                   Clear
+      //                 </button>
+      //               </div>`;
+    });
+  }
+}
+
 const toggleDropdown = (dropdownId, open = null) => {
   const menu = document.getElementById(`${dropdownId}Menu`);
   const button = document.getElementById(`${dropdownId}Button`);
@@ -112,31 +146,35 @@ const selectReportPeriod = (period) => {
   toggleDropdown("reportPeriod", false);
   renderDashboard();
   resetPagination();
+  toggleResetAllBtn();
   document.getElementById("searchInput").value = "";
   console.log("Report period changed:", filterState);
 };
 
 const toggleFilterOption = (filterId, optionId) => {
   const checkbox = document.getElementById(`${filterId}_${optionId}`);
-  checkbox.checked = !checkbox.checked;
+  // checkbox.checked = !checkbox.checked;
 
   // Update filter state
   const filterKey = filterId;
-  if (checkbox.checked) {
-    if (!filterState[filterKey].includes(optionId)) {
-      filterState[filterKey].push(optionId);
-    }
+  // if (checkbox.checked) {
+  if (!filterState[filterKey].includes(optionId)) {
+    filterState[filterKey].push(optionId);
+    checkbox.checked = true;
   } else {
     filterState[filterKey] = filterState[filterKey].filter(
       (id) => id !== optionId,
     );
+    checkbox.checked = false;
   }
 
   // Update button badge
   updateFilterBadge(filterId);
   renderDashboard();
   resetPagination();
-  toggleDropdown(filterId); // Close dropdown after selecting option
+  toggleResetAllBtn();
+  updateSummary(filterId);
+  // toggleDropdown(filterId); // Close dropdown after selecting option
   console.log("Filter state updated:", filterState);
 };
 
@@ -160,6 +198,56 @@ const updateFilterBadge = (filterId) => {
   }
 };
 
+function clearFilter(filterId) {
+  document
+    .querySelectorAll(`#${filterId}Menu .filter-option input[type="checkbox"]`)
+    .forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+  filterState[filterId] = [];
+  updateFilterBadge(filterId);
+  updateSummary(filterId);
+  renderDashboard();
+  resetPagination();
+  toggleResetAllBtn();
+}
+
+function resetAllFilters() {
+  ["chainFilter", "sectorFilter", "seekingFilter"].forEach((filterId) => {
+    clearFilter(filterId);
+  });
+  document.getElementById("searchInput").value = "";
+  handleSearchInput();
+  search("");
+  selectReportPeriod("Last week");
+  toggleResetAllBtn();
+}
+
+function toggleResetAllBtn() {
+  const anyFilterActive = Object.values(filterState).some((filter) => {
+    if (filter == "Last week") {
+      return false;
+    }
+    return Boolean(filter.length);
+  });
+  if (anyFilterActive) {
+    document.getElementById("resetAllBtn").style.display = "block";
+  } else {
+    document.getElementById("resetAllBtn").style.display = "none";
+  }
+}
+
+function updateSummary(filterId) {
+  const summaryElement = document.getElementById(`${filterId}Summary`);
+  summaryElement.innerText = filterState[filterId]
+    .join(", ")
+    .replace(/(^|(?<=, ))[^-]+-/g, "")
+    .toUpperCase();
+  summaryElement.style.display = summaryElement.innerText.length
+    ? "block"
+    : "none";
+}
+
 // Close dropdowns when clicking outside
 const closeAllDropdowns = (event) => {
   if (!event.target.closest(".filter-dropdown")) {
@@ -176,6 +264,7 @@ const closeAllDropdowns = (event) => {
 
 const handleSearchInput = (event) => {
   filterState.searchText = event.target.value;
+  toggleResetAllBtn();
   console.log("Search text updated:", filterState);
 };
 
@@ -183,21 +272,10 @@ function search(
   userOpps = userOpportunities,
   searchStr = filterState.searchText,
 ) {
-  // let passedOpps = 0;
   if (searchStr == "") return userOpps;
   currentPage = 1;
 
   let passedOpps = [];
-
-  // document
-  //   .getElementById("opportunitiesByCategory")
-  //   .querySelectorAll(":scope > div")
-  // .forEach((category) => {
-  //   let passCategory = false;
-
-  //   if (searchStr == "") passCategory = true;
-
-  // category.querySelectorAll("[opportunityID]")
   userOpps.forEach((opportunity) => {
     passOpportunity = false;
 
@@ -209,32 +287,9 @@ function search(
     if (passOpportunity) {
       passedOpps.push(opportunity);
     }
-
-    // renderDashboard(passedOpps);
-    // ? opportunity.classList.remove("hidden")
-    // : opportunity.classList.add("hidden");
-
-    // if (passOpportunity) {
-    //   passedOpps += 1;
-    // }
-
-    // passCategory = passOpportunity || passCategory;
   });
 
   return passedOpps;
-
-  // passCategory
-  //   ? category.classList.remove("hidden")
-  //   : category.classList.add("hidden");
-
-  // if (passCategory) {
-  // }
-  //   });
-
-  // updateDashboardStats(
-  //   Number(document.getElementById("totalOpportunities").innerText),
-  //   passedOpps,
-  // );
 }
 
 // Pagination
@@ -642,6 +697,9 @@ const loadOpportunitiesForUser = async (categories) => {
                 : "Contact details couldn't be suggested",
               sources: sources,
               tags: opp.tags || [],
+              chain: opp.filter_chain,
+              sector: opp.filter_sector,
+              seeking: opp.filter_seeking,
             };
           } catch (err) {}
         })
@@ -811,6 +869,25 @@ const renderDashboard = (searchStr = "") => {
     }
   }
   userOppsFiltered = search(filteredOpportunities, searchStr);
+  userOppsFiltered = userOppsFiltered.filter((opportunity) => {
+    const filters = [
+      [filterState.chainFilter, opportunity.chain],
+      [filterState.sectorFilter, opportunity.sector],
+      [filterState.seekingFilter, opportunity.seeking],
+    ];
+
+    for (const [filterValues, opportunityValue] of filters) {
+      if (
+        filterValues.length > 0 &&
+        !opportunityValue
+          .split(",")
+          .some((oppVal) => filterValues.includes(oppVal))
+      ) {
+        return false;
+      }
+    }
+    return true;
+  });
 
   renderPagination(userOppsFiltered.length);
   updateDashboardStats(filteredOpportunities.length, userOppsFiltered.length);
@@ -1085,6 +1162,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
+    await loadFilters();
     await loadOpportunitiesForUser(categories.split(","));
     // renderPagination();
   } catch (error) {
