@@ -858,7 +858,7 @@ const renderDashboard = (searchStr = "") => {
   document.getElementById("opportunityDetailsView").classList.remove("active");
   let filteredOpportunities = userOpportunities;
   // If report period is 'Last week', filter to only the latest detectedAgo opportunities
-  if (filterState.reportPeriod.toLowerCase() === "last week") {
+  if (filterState.reportPeriod.toLowerCase() === "latest report") {
     // Find the latest detectedAgo value
     let maxTime = null;
     filteredOpportunities.forEach((opp) => {
