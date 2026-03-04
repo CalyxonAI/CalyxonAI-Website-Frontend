@@ -62,7 +62,7 @@ const parseReason = (reasonText) => {
 // Search & Filter State
 const filterState = {
   searchText: "",
-  reportPeriod: "Last week",
+  reportPeriod: "Latest Report",
   chainFilter: [],
   sectorFilter: [],
   seekingFilter: [],
