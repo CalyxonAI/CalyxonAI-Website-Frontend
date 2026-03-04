@@ -78,6 +78,14 @@ async function loadFilters() {
       const filterType = filter.filter_type;
       const filterName = filter.filter_name;
 
+      if (filterType === "period") {
+        if ((filterId = "period-week")) {
+          document.querySelector("label[for='period1']").innerText = filterName;
+        } else if ((filterId = "period-month")) {
+          document.querySelector("label[for='period2']").innerText = filterName;
+        }
+      }
+
       const container = document.getElementById(`${filterType}FilterMenu`);
       if (container) {
         container.innerHTML += `<div class="filter-option"
