@@ -227,7 +227,7 @@ function resetAllFilters() {
   document.getElementById("searchInput").value = "";
   handleSearchInput({ target: document.getElementById("searchInput") });
   search("");
-  selectReportPeriod("Last week");
+  selectReportPeriod("Latest Report");
   toggleResetAllBtn();
 }
 
