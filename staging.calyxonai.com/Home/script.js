@@ -455,6 +455,8 @@ try {
 } catch (err) {}
 
 function notAuthenticated() {
+  const joinBetaBtn = document.getElementById("joinBeta");
+  const joinBetaBtn1 = document.getElementById("joinBeta1");
   const authButtons = document.getElementById("authButtons");
   const authButtonsMobile = document.getElementById("authButtonsMobile");
 
@@ -476,6 +478,22 @@ function notAuthenticated() {
     hideElement(Authenticated);
     showElement(notAuthenticated);
   }
+
+  joinBetaBtn.innerHTML = `<button
+            onclick="openModal()"
+            class="btn-primary text-sm font-semibold px-6 py-2 inline-flex items-center gap-2"
+            style="border-radius: 10px"
+          >
+            Join Beta
+          </button>`;
+
+  joinBetaBtn1.innerHTML = `<button
+            onclick="openModal()"
+            class="btn-primary text-sm font-semibold px-6 py-2 inline-flex items-center gap-2"
+            style="border-radius: 10px"
+          >
+            Join Beta
+          </button>`;
 }
 
 async function getUser() {
@@ -504,3 +522,95 @@ const handleLogout = async () => {
 };
 
 getUser();
+
+const opportunities = [
+  {
+    tags: ["Wallet", "Payments", "Partnership"],
+    tagColors: ["blue", "blue", "green"],
+    title: "Stablecoin ecosystem seeking wallet integrations",
+    summary:
+      "Payments-focused ecosystem looking for wallet support and distribution.",
+    outreach: "Propose native wallet integration for payment flows.",
+  },
+  {
+    tags: ["Infra", "RPC", "Integration"],
+    tagColors: ["blue", "blue", "green"],
+    title: "Support new L2 validator expansion",
+    summary:
+      "Layer-2 network expanding validator infrastructure ahead of governance activity.",
+    outreach: "Offer RPC infrastructure and validator hosting support.",
+  },
+  {
+    tags: ["Security", "Audit", "Partnership"],
+    tagColors: ["blue", "blue", "green"],
+    title: "Protocol preparing pre-launch audit round",
+    summary:
+      "DeFi team preparing for launch and seeking external security support.",
+    outreach: "Offer pre-launch audit and security review.",
+  },
+  {
+    tags: ["Oracle", "Data", "Integration"],
+    tagColors: ["blue", "blue", "green"],
+    title: "Derivatives protocol expanding oracle providers",
+    summary: "Protocol evaluating new data infrastructure for pricing feeds.",
+    outreach: "Offer oracle and price feed support.",
+  },
+];
+
+let currentOpportunityIndex = 0;
+
+function renderOpportunity(index) {
+  const opp = opportunities[index];
+  const cardContent = document.getElementById("cardContent");
+
+  const tagsHtml = opp.tags
+    .map((tag, i) => {
+      const colorClass =
+        opp.tagColors[i] === "green" ? "tag-green" : "tag-blue";
+      return `<span class="tag-chip ${colorClass}">${tag}</span>`;
+    })
+    .join(" ");
+
+  cardContent.innerHTML = `
+                <div class="flex flex-wrap gap-2" style="min-height: 28px;">
+                    ${tagsHtml}
+                </div>
+
+                <div class="space-y-2" style="flex: 1;">
+                    <h3 class="text-lg md:text-xl font-semibold leading-tight" style="min-height: 56px; display: flex; align-items: center;">
+                        ${opp.title}
+                    </h3>
+
+                    <p class="text-sm leading-relaxed" style="color: var(--text-muted); min-height: 40px;">
+                        ${opp.summary}
+                    </p>
+                </div>
+
+                <div style="height: 1px; background: linear-gradient(90deg, transparent 0%, var(--border-subtle) 50%, transparent 100%); flex-shrink: 0;"></div>
+
+                <div class="space-y-2" style="flex-shrink: 0;">
+                    <div class="text-xs font-medium tracking-wide uppercase" style="color: var(--accent-green); height: 16px;">
+                        Suggested Outreach
+                    </div>
+                    <p class="text-sm leading-relaxed" style="min-height: 40px;">
+                        ${opp.outreach}
+                    </p>
+                </div>
+            `;
+
+  cardContent.classList.add("fade-transition");
+  setTimeout(() => {
+    cardContent.classList.remove("fade-transition");
+  }, 600);
+}
+
+function rotateOpportunity() {
+  currentOpportunityIndex =
+    (currentOpportunityIndex + 1) % opportunities.length;
+  renderOpportunity(currentOpportunityIndex);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  renderOpportunity(0);
+  setInterval(rotateOpportunity, 4000);
+});
