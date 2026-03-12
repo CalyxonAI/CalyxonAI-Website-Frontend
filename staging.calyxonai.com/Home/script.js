@@ -480,7 +480,7 @@ function notAuthenticated() {
   }
 
   joinBetaBtn.innerHTML = `<button
-            onclick="openModal()"
+            onclick="window.location.href = '/?isAuth=true&isLogin=false'"
             class="btn-primary text-sm font-semibold px-6 py-2 inline-flex items-center gap-2"
             style="border-radius: 10px"
           >
@@ -488,7 +488,7 @@ function notAuthenticated() {
           </button>`;
 
   joinBetaBtn1.innerHTML = `<button
-            onclick="openModal()"
+            onclick="window.location.href = '/?isAuth=true&isLogin=false'"
             class="btn-primary text-sm font-semibold px-6 py-2 inline-flex items-center gap-2"
             style="border-radius: 10px"
           >
