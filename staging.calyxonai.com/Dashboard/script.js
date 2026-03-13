@@ -788,7 +788,7 @@ const updateDashboardStats = (
         <p class="text-sm text-gray-400">Filtered Opportunities</p>
         <p
           class="text-2xl font-bold"
-          style="color: var(--sun-glow)"
+          style="color: #7dd3fc"
           id="filteredOpportunities"
         >
           ${filteredOpps}
@@ -812,7 +812,7 @@ const updateDashboardStats = (
             <p class="text-xs text-gray-400 mb-1">Filtered Opportunities</p>
             <p
               class="text-2xl font-bold"
-              style="color: var(--sun-glow)"
+              style="color: #7dd3fc"
               id="filteredOpportunitiesMobile"
             >
               ${filteredOpps} <!-- <span class="text-base">/${totalOpps}</span> -->
@@ -1123,7 +1123,7 @@ const renderOpportunityDetails = (oppId) => {
                 .map(
                   (source) => `
                 <div>
-                  <a href="${source.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium transition-colors inline-flex items-center gap-2" style="color: rgb(125, 211, 252)" onmouseover="this.style.color='#FFCB85'" onmouseout="this.style.color='#2FD6A2'">
+                  <a href="${source.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium transition-colors inline-flex items-center gap-2" style="color: rgb(125, 211, 252)" onmouseover="this.style.color='#2FD6A2'" onmouseout="this.style.color='#7DD3FC'">
                     ${source.label}
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
