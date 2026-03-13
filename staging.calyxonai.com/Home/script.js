@@ -433,7 +433,7 @@ const initCategories = () => {
     label.className = "flex gap-3 cursor-pointer group";
     label.innerHTML = `
       <input type="checkbox" name="categories" value="${category_id}" class="custom-checkbox w-5 h-5" />
-      <span class="text-sm group-hover:text-purple-400">${category_name}</span>
+      <span class="text-sm group-hover:text-emerald-400">${category_name}</span>
     `;
     grid.appendChild(label);
   });
