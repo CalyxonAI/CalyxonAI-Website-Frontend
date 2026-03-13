@@ -1012,7 +1012,7 @@ const createOpportunityCard = (opp) => {
             <a
               href="#/opportunity?id=${opp.id}"
               class="inline-flex items-center text-sm font-semibold transition-colors hover:opacity-80"
-              style="color: var(--sun-glow)"
+              style="color: var(--link-blue)"
             >
               👉 View full opportunity & outreach guidance
             </a>
@@ -1057,7 +1057,7 @@ const renderOpportunityDetails = (oppId) => {
 
           <!-- Meta Row -->
           <div class="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-gray-800">
-            <span class="text-xs ${confidenceClass} font-semibold">Confidence: ${
+            <span class="text-sm ${confidenceClass} font-semibold">Confidence: ${
               opportunity.confidence
             }% •</span>
             ${opportunity.tags
@@ -1123,7 +1123,7 @@ const renderOpportunityDetails = (oppId) => {
                 .map(
                   (source) => `
                 <div>
-                  <a href="${source.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium transition-colors inline-flex items-center gap-2" style="color: #FFB454;" onmouseover="this.style.color='#FFCB85'" onmouseout="this.style.color='#FFB454'">
+                  <a href="${source.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium transition-colors inline-flex items-center gap-2" style="color: rgb(125, 211, 252)" onmouseover="this.style.color='#FFCB85'" onmouseout="this.style.color='#2FD6A2'">
                     ${source.label}
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
