@@ -10,7 +10,7 @@
     <div class="flex items-center justify-between h-16 md:h-20">
       <!-- Logo -->
       <div class="flex-shrink-0">
-        <a href="index.html#hero" class="block">
+        <a href="/#hero" class="block">
           <span class="logo">
             <span class="logo-main">Calyxon</span
             ><span class="logo-ai">AI</span>
@@ -33,7 +33,10 @@
           Dashboard
         </a>
         <div id="authButtons" class="flex items-center space-x-6">
-          <div id="notAuthenticated" class="hidden flex gap-4 items-center">
+          <div
+            id="notAuthenticated"
+            class="hidden flex gap-4 items-center ml-0"
+          >
             <button
               onclick="window.location.href = '/?isAuth=true&isLogin=true'"
               class="text-sm font-medium hover:text-purple-400 transition-colors"
@@ -48,7 +51,7 @@
               Sign Up
             </button>
           </div>
-          <div id="Authenticated" class="flex gap-4 items-center">
+          <div id="Authenticated" class="flex gap-4 items-center ml-0">
             <button
               onclick="openSettingsModal()"
               class="text-sm font-medium hover:text-purple-400 transition-colors"
@@ -93,7 +96,7 @@
     <div id="mobileMenu" class="hidden md:hidden pb-4">
       <div class="flex flex-col space-y-3">
         <a
-          href="index.html"
+          href="/#hero"
           class="text-sm font-medium hover:text-emerald-400 transition-colors text-center"
         >
           Home

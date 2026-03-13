@@ -233,7 +233,7 @@ function resetAllFilters() {
 
 function toggleResetAllBtn() {
   const anyFilterActive = Object.values(filterState).some((filter) => {
-    if (filter == "Last week") {
+    if (filter == "Latest Report") {
       return false;
     }
     return Boolean(filter.length);
