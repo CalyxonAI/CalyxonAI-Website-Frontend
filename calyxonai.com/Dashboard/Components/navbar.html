@@ -1,18 +1,20 @@
-<!-- Navigation Bar -->
 <header
-  class="fixed top-0 left-0 right-0 z-50 bg-opacity-95"
-  style="background-color: rgba(10, 10, 15, 0.95); backdrop-filter: blur(10px)"
+  class="fixed top-0 left-0 right-0 z-50"
+  style="
+    background-color: rgba(11, 18, 23, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #2a343c;
+  "
 >
   <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 md:h-20">
       <!-- Logo -->
       <div class="flex-shrink-0">
-        <a href="/" class="block">
-          <img
-            src="/assets/icon-horizontal.ico"
-            alt="Calyxon AI logo"
-            class="h-5 md:h-6"
-          />
+        <a href="/#hero" class="block">
+          <span class="logo">
+            <span class="logo-main">Calyxon</span
+            ><span class="logo-ai">AI</span>
+          </span>
         </a>
       </div>
 
@@ -20,41 +22,51 @@
       <div class="hidden md:flex items-center space-x-6">
         <a
           href="/"
-          class="text-sm font-medium hover:text-purple-400 transition-colors"
+          class="text-sm font-medium hover:text-emerald-400 transition-colors"
         >
           Home
         </a>
         <a
           href="#"
-          class="text-sm font-medium hover:text-purple-400 transition-colors"
+          class="text-sm font-medium text-emerald-400 transition-colors"
         >
           Dashboard
         </a>
-        <div id="authButtons" class="flex items-center">
-          <div id="notAuthenticated" class="hidden flex gap-4 items-center">
+        <div id="authButtons" class="flex items-center space-x-6">
+          <div
+            id="notAuthenticated"
+            class="hidden flex gap-4 items-center"
+            style="margin-left: 0px"
+          >
             <button
               onclick="window.location.href = '/?isAuth=true&isLogin=true'"
-              class="text-sm font-medium hover:text-purple-400 transition-colors"
+              class="text-sm font-medium hover:text-emerald-400 transition-colors"
             >
               Log In
             </button>
             <button
               onclick="window.location.href = '/?isAuth=true&isLogin=false'"
-              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
+              class="btn-primary text-sm font-semibold px-6 py-2"
+              style="border-radius: 10px"
             >
               Sign Up
             </button>
           </div>
-          <div id="Authenticated" class="flex gap-4 items-center">
+          <div
+            id="Authenticated"
+            class="flex gap-4 items-center"
+            style="margin-left: 0px"
+          >
             <button
               onclick="openSettingsModal()"
-              class="text-sm font-medium hover:text-purple-400 transition-colors"
+              class="text-sm font-medium hover:text-emerald-400 transition-colors"
             >
               Settings
             </button>
             <button
               onclick="handleLogout()"
-              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full"
+              class="btn-primary text-sm font-semibold px-6 py-2"
+              style="border-radius: 10px"
             >
               Log Out
             </button>
@@ -66,7 +78,7 @@
       <div class="md:hidden">
         <button
           onclick="toggleMobileMenu()"
-          class="text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-lg p-2"
+          class="text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded-lg p-2"
         >
           <svg
             class="h-6 w-6"
@@ -89,14 +101,14 @@
     <div id="mobileMenu" class="hidden md:hidden pb-4">
       <div class="flex flex-col space-y-3">
         <a
-          href="/"
-          class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+          href="/#hero"
+          class="text-sm font-medium hover:text-emerald-400 transition-colors text-center"
         >
           Home
         </a>
         <a
-          href="#"
-          class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+          href="#/dashboard"
+          class="text-sm font-medium hover:text-emerald-400 transition-colors text-center"
         >
           Dashboard
         </a>
@@ -104,13 +116,14 @@
           <div id="notAuthenticatedMobile" class="hidden">
             <button
               onclick="window.location.href = '/?isAuth=true&isLogin=true'"
-              class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+              class="text-sm font-medium hover:text-emerald-400 transition-colors text-center"
             >
               Log In
             </button>
             <button
               onclick="window.location.href = '/?isAuth=true&isLogin=false'"
-              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
+              class="btn-primary text-sm font-semibold px-6 py-2 text-center"
+              style="border-radius: 10px"
             >
               Sign Up
             </button>
@@ -118,13 +131,14 @@
           <div id="authenticatedMobile">
             <button
               onclick="openSettingsModal()"
-              class="text-sm font-medium hover:text-purple-400 transition-colors text-center"
+              class="text-sm font-medium hover:text-emerald-400 transition-colors text-center"
             >
               Settings
             </button>
             <button
               onclick="handleLogout()"
-              class="btn-primary text-sm font-semibold px-6 py-2 rounded-full text-center"
+              class="btn-primary text-sm font-semibold px-6 py-2 text-center"
+              style="border-radius: 10px"
             >
               Log Out
             </button>
