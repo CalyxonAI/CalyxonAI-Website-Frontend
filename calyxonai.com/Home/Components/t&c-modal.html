@@ -1,4 +1,3 @@
-<!-- Terms and Conditions Modal -->
 <div
   id="termsModal"
   class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop"
@@ -15,23 +14,17 @@
       onclick="closeTermsModal()"
     ></div>
 
-    <!-- Modal Content -->
     <div
-      class="modal-content inline-block align-bottom rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+      class="modal-content inline-block align-bottom text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto"
     >
-      <div class="p-6 md:p-8">
-        <!-- Modal Header -->
+      <div class="modal-inner">
         <div class="flex items-center justify-between mb-6">
-          <h3
-            id="termsModalTitle"
-            class="text-2xl md:text-3xl font-bold"
-            style="color: var(--neo-mint)"
-          >
+          <h3 id="termsModalTitle" class="text-2xl md:text-3xl font-bold">
             Terms and Conditions
           </h3>
           <button
             onclick="closeTermsModal()"
-            class="text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-lg p-2"
+            class="text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 rounded-lg p-2"
             aria-label="Close modal"
           >
             <svg
@@ -50,144 +43,414 @@
           </button>
         </div>
 
-        <!-- Terms Content -->
-        <div class="mb-5">
-          <textarea
-            readonly
-            class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-            style="
-              background: rgba(245, 247, 250, 0.05);
-              border-color: rgba(139, 92, 246, 0.3);
-              color: var(--soft-white);
-            "
-            rows="10"
-          >
-Terms & Conditions — Calyxon AI
+        <div
+          class="mb-5 px-4 py-3 rounded-lg border overflow-y-auto max-h-96"
+          style="
+            background: rgba(245, 247, 250, 0.05);
+            border-color: rgba(125, 211, 252, 0.3);
+            color: var(--text-primary);
+          "
+        >
+          <div class="text-sm space-y-4">
+            <p class="font-semibold">Terms & Conditions — Calyxon AI</p>
 
-(A service operated by Neovia Ltd, Cyprus · Registration Number ΗΕ 476226)
-Effective Date: December 1st 2025
+            <p>
+              A service operated by Neovia Ltd (Cyprus · Registration Number ΗΕ
+              476226)<br />
+              Effective Date: 1 January 2026
+            </p>
 
-1. Introduction
-Welcome to Calyxon AI, a platform operated by Neovia Ltd, a Cyprus-registered company (ΗΕ 476226).
-By accessing or using the Calyxon AI website, platform, reports, or services ("Services"), you agree to be bound by these Terms & Conditions.
+            <p class="font-bold">1. Parties, Scope, and Acceptance</p>
+            <p>
+              Calyxon AI is a website and online service (the "Service")
+              operated by Neovia Ltd, a company incorporated in Cyprus with
+              registration number ΗΕ 476226 ("Neovia", "we", "us", "our").
+              References to "Calyxon AI" refer to Neovia operating the Service
+              under that brand name.<br />
+              By accessing or using the Service (including any website,
+              dashboards, reports, signals, alerts, summaries, exports, or other
+              outputs), you ("you", "User") agree to these Terms & Conditions
+              (the "Terms"). If you do not agree, do not use the Service.<br />
+              The Service is intended for business and professional users. If
+              you use the Service as a consumer, some provisions may not apply
+              to the extent prohibited by mandatory law; otherwise these Terms
+              apply to the fullest extent permitted.
+            </p>
 
-If you do not agree with these Terms, you must not use the Services.
+            <p class="font-bold">2. Definitions</p>
+            <p>
+              "Outputs" means any results, reports, signals, alerts, rankings,
+              summaries, insights, or information generated or presented by the
+              Service.<br />
+              "User Inputs" means any data, text, files, prompts, lists, URLs,
+              instructions, or other content you submit to the Service.
+            </p>
 
-2. No Financial, Investment, or Legal Advice
-Calyxon AI and Neovia Ltd are not financial advisors, are not investment advisors,
-do not provide any regulated financial, investment, or legal advice, do not provide recommendations on purchasing, selling, or holding any assets.
+            <p class="font-bold">
+              3. No Financial, Investment, Legal, Tax, or Business Advice; No
+              Reliance
+            </p>
+            <p>
+              The Service and all Outputs are provided for informational and
+              research purposes only. Neovia and Calyxon AI are not financial
+              advisors, investment advisors, brokers, dealers, intermediaries,
+              legal advisors, tax advisors, auditors, or fiduciaries, and do not
+              provide regulated financial services.<br />
+              The Service does not constitute an offer, solicitation,
+              endorsement, or recommendation to buy, sell, hold, or transact in
+              any asset (including tokens, securities, or other instruments),
+              nor to enter into any partnership, commercial arrangement, or
+              transaction. Neovia does not vet, verify, or guarantee the
+              legitimacy, suitability, solvency, compliance status, or
+              performance of any third party referenced by the Service.<br />
+              You agree you will not rely on the Service or Outputs as the basis
+              for any investment, legal, tax, compliance, financial, or business
+              decision. You are solely responsible for conducting your own
+              independent due diligence and obtaining professional advice as
+              appropriate (including legal, tax, regulatory, and
+              technical/security reviews).<br />
+              Any actions you take, investments you make, partnerships you
+              pursue, contracts you sign, or business decisions you implement
+              based on your use of the Service are entirely at your own risk and
+              responsibility.
+            </p>
 
-All content, signals, reports, insights, summaries, or information provided through Calyxon AI are for informational and research purposes only, should not be interpreted as investment advice, should not be relied upon when making financial decisions.
+            <p class="font-bold">4. Eligibility and Account Registration</p>
+            <p>
+              You must be at least 18 years old and have legal capacity to enter
+              into contracts.<br />
+              You are responsible for maintaining the confidentiality of your
+              credentials and for all activity under your account. Notify us
+              promptly of suspected unauthorized access.
+            </p>
 
-You acknowledge that Calyxon AI uses automated systems to analyze publicly available information and may use AI-based inference. Neovia Ltd does not guarantee accuracy, completeness, or reliability of any such information.
+            <p class="font-bold">5. Acceptable Use and Restrictions</p>
+            <p>You agree not to:</p>
+            <ul class="list-disc ml-6 space-y-1">
+              <li>
+                Reverse engineer, decompile, or attempt to discover source code
+                or underlying models/systems (except where such restriction is
+                prohibited by law).
+              </li>
+              <li>
+                Scrape, harvest, or extract data from the Service (including via
+                bots) except where expressly permitted in writing.
+              </li>
+              <li>
+                Resell, sublicense, distribute, publish, or make available
+                Outputs or access to the Service to third parties without our
+                written consent.
+              </li>
+              <li>
+                Use the Service to create or improve a competing product or
+                service.
+              </li>
+              <li>
+                Infringe intellectual property rights, privacy rights, or other
+                rights.
+              </li>
+              <li>
+                Use the Service for unlawful, deceptive, or harmful purposes.
+              </li>
+            </ul>
+            <p>
+              We may monitor usage for security, abuse prevention, and
+              compliance, and may suspend or terminate access for violations.
+            </p>
 
-You agree that any decisions you make based on Calyxon AI's information are solely your responsibility.
+            <p class="font-bold">6. User Inputs; Data You Provide</p>
+            <p>
+              You represent and warrant that you have all necessary rights,
+              permissions, and lawful basis to submit User Inputs and to allow
+              us to process them to provide the Service.<br />
+              Unless expressly agreed in writing, you will not submit special
+              category personal data (as defined under GDPR), financial account
+              credentials, highly confidential information, or any data you are
+              not legally permitted to share.<br />
+              You grant Neovia a limited, non-exclusive, worldwide license to
+              host, process, reproduce, and use User Inputs solely to provide,
+              maintain, and improve the Service, and for security, compliance,
+              and abuse prevention.
+            </p>
 
-Neovia Ltd shall not be liable for:
-financial losses,
-investment losses,
-business partnership outcomes,
-missed opportunities,
-or any damages resulting from your use of the Services.
+            <p class="font-bold">7. Outputs, AI Limitations, and Disclaimers</p>
+            <p>
+              The Service may use automated collection, third-party sources, and
+              AI/ML techniques. Outputs may be incomplete, inaccurate, outdated,
+              misleading, or erroneous, and may reflect limitations in data
+              sources or inference methods.<br />
+              We do not warrant that Outputs are accurate, complete, current, or
+              fit for any particular purpose, nor that the Service will be
+              uninterrupted, secure, or error-free.
+            </p>
 
-3. Eligibility
-By using the Services, you confirm that:
-you are at least 18 years old, you have legal capacity to enter into agreements, you are not restricted from using such services under applicable laws.
+            <p class="font-bold">8. Intellectual Property</p>
+            <p>
+              The Service, including all software, models, interfaces, design,
+              branding, databases, and Outputs (other than User Inputs), are
+              owned by Neovia or its licensors and are protected by intellectual
+              property laws.<br />
+              Subject to these Terms, Neovia grants you a limited, revocable,
+              non-transferable, non-exclusive license to access and use the
+              Service and Outputs for your internal business purposes during
+              your subscription term.<br />
+              If you provide suggestions or feedback, you grant Neovia a
+              perpetual, royalty-free right to use it without restriction.
+            </p>
 
-4. Use of the Services
-You agree not to:
-misuse the platform,
-reverse-engineer or attempt to access underlying code or systems,
-scrape data for competitive use,
-resell or redistribute Calyxon AI content,
-violate any applicable laws or regulations.
-Violation of these rules may result in suspension or termination of your access.
+            <p class="font-bold">9. Third-Party Services and Data Sources</p>
+            <p>
+              The Service may reference or link to third-party websites, tools,
+              or data sources. Neovia does not control and is not responsible
+              for third-party content, availability, security, legality, or
+              accuracy.<br />
+              Your use of third-party services is at your own risk and may be
+              subject to third-party terms.
+            </p>
 
-5. Accuracy of Information and No Warranties
-Calyxon AI relies on automated data collection, machine learning, external news feeds, and other sources outside of Neovia Ltd's control.
+            <p class="font-bold">10. Privacy and Data Protection</p>
+            <p>
+              We process personal data in accordance with applicable Cyprus data
+              protection law and the EU GDPR. Details are set out in our
+              separate Privacy Policy, which users must review and accept when
+              signing up for the Service.<br />
+              The Privacy Policy is available on our website and forms part of
+              the Service documentation. Where required by law, you are
+              responsible for providing any necessary notices to, and obtaining
+              any necessary consents from, individuals whose personal data you
+              submit as User Inputs.
+            </p>
 
-Therefore, Neovia Ltd:
-does not guarantee that any information provided is accurate, complete, current, or reliable, provides all Services "as is" and "as available", does not guarantee uninterrupted access, error-free functionality, or consistent availability. You use the Services at your own risk.
+            <p class="font-bold">
+              11. Sanctions, Compliance, and Prohibited Use
+            </p>
+            <p>
+              You represent and warrant that neither you nor any person who
+              controls you, nor (where applicable) your beneficial owners, are
+              subject to applicable sanctions or located in a comprehensively
+              sanctioned jurisdiction, and that you will not use the Service in
+              violation of sanctions, AML, or other applicable laws.<br />
+              We may suspend or terminate access if we reasonably believe your
+              use may violate laws or expose us to regulatory or legal risk.
+            </p>
 
-6. Limitation of Liability
-To the fullest extent permitted by Cyprus and international law:
-Neovia Ltd, its directors, employees, agents, and contractors shall not be liable for:
-direct or indirect financial loss,
-loss of business, revenue, or opportunities,
-investment losses,
-business partnership outcomes,
-inaccuracies in information or third-party data, technical failures or service interruptions.
+            <p class="font-bold">
+              12. Fees, Subscriptions, Renewals, and Cancellations
+            </p>
+            <p>
+              If you subscribe to a paid plan, you agree to pay the fees
+              displayed at the time of purchase. Fees are exclusive of
+              applicable taxes unless stated otherwise.<br />
+              Subscriptions renew automatically for the same billing period
+              unless cancelled before the renewal date.<br />
+              You may cancel at any time; cancellation takes effect at the end
+              of the then-current billing period unless otherwise stated at
+              checkout.<br />
+              To the fullest extent permitted by law, fees are non-refundable
+              and we do not provide credits for partial periods, unused usage,
+              or downgrades, except where mandatory law requires otherwise or
+              where we expressly agree in writing.<br />
+              If payment fails or is overdue, we may suspend or terminate
+              access. You remain responsible for all charges incurred, including
+              reasonable costs of collection where permitted by law.<br />
+              We may change prices with prior notice; changes apply from the
+              next renewal or as otherwise disclosed.
+            </p>
 
-If liability is ever established, it is strictly limited to the subscription fees paid by you during the preceding three (3) months.
+            <p class="font-bold">13. Beta / Early Access</p>
+            <p>
+              Portions of the Service may be provided as beta, trial, pilot, or
+              early access features. Such features may be modified, suspended,
+              or discontinued at any time and may be less reliable. To the
+              fullest extent permitted by law, beta features are provided "as
+              is" and "as available."
+            </p>
 
-7. Accounts and Security
-You are responsible for:
-maintaining confidentiality of your login credentials, providing accurate account information, all activity conducted under your account.
+            <p class="font-bold">14. Termination and Suspension</p>
+            <p>
+              We may suspend or terminate your access immediately if you breach
+              these Terms, misuse the Service, engage in scraping/competitive
+              use, or create risk to the Service, Neovia, or other users.<br />
+              Upon termination, your right to access the Service ceases
+              immediately. Sections intended by nature to survive termination
+              (including IP, disclaimers, limitation of liability, indemnity,
+              governing law) will survive.
+            </p>
 
-Neovia Ltd is not responsible for unauthorized access caused by your negligence.
+            <p class="font-bold">15. Limitation of Liability</p>
+            <p>
+              To the fullest extent permitted by applicable law, Neovia, its
+              directors, officers, employees, agents, and contractors will not
+              be liable for any indirect, incidental, special, consequential,
+              exemplary, or punitive damages, or any loss of profits, revenue,
+              data, business, goodwill, opportunities, or anticipated savings,
+              arising out of or related to the Service or these Terms.<br />
+              Without limiting the above, Neovia is not liable for investment
+              losses, token or asset price movements, failed negotiations,
+              partnership outcomes, missed opportunities, smart contract
+              vulnerabilities, third-party misconduct, or decisions you make
+              based on Outputs.<br />
+              To the fullest extent permitted by law, Neovia's total aggregate
+              liability arising out of or relating to the Service or these Terms
+              is limited to the total subscription fees paid by you to Neovia in
+              the three (3) months preceding the event giving rise to the
+              claim.<br />
+              You acknowledge that the fees reflect the allocation of risk and
+              the limitations in this section.
+            </p>
 
-8. Intellectual Property
-All content, code, design, branding, analytics, reports, and platform features are the intellectual property of Neovia Ltd.
+            <p class="font-bold">16. Indemnity</p>
+            <p>
+              You agree to defend, indemnify, and hold harmless Neovia and its
+              directors, officers, employees, contractors, and agents from and
+              against any claims, damages, liabilities, losses, and expenses
+              (including reasonable legal fees) arising out of or related to:
+              (a) your use of the Service; (b) your User Inputs; (c) your breach
+              of these Terms; or (d) your violation of any law or third-party
+              right.
+            </p>
 
-Users may not:
-copy or redistribute the content,
-use Calyxon AI branding without permission,
-create derivative works based on the Services.
+            <p class="font-bold">17. Governing Law and Jurisdiction</p>
+            <p>
+              These Terms are governed by the laws of the Republic of Cyprus.
+              The courts of Cyprus have exclusive jurisdiction over disputes
+              arising from or relating to these Terms or the Service.
+            </p>
 
-9. Data Protection and Privacy
-Neovia Ltd processes user data in accordance with Cyprus Data Protection Law, and the EU General Data Protection Regulation (GDPR).
+            <p class="font-bold">18. Changes to These Terms</p>
+            <p>
+              We may update these Terms from time to time. Updated Terms are
+              effective when posted on the Service. Continued use after posting
+              constitutes acceptance.
+            </p>
 
-User data is collected only for legitimate business and operational purposes, such as product improvement, communication, and service delivery.
+            <p class="font-bold">19. Miscellaneous</p>
+            <ul class="list-disc ml-6 space-y-1">
+              <li>
+                Severability: If any provision is held invalid or unenforceable,
+                the remaining provisions remain in effect.
+              </li>
+              <li>
+                Assignment: You may not assign these Terms without our written
+                consent. We may assign these Terms as part of a merger,
+                acquisition, restructuring, or sale of assets.
+              </li>
+              <li>
+                No waiver: Failure to enforce a provision is not a waiver.
+              </li>
+              <li>
+                Entire agreement: These Terms constitute the entire agreement
+                regarding the Service and supersede prior communications on the
+                subject.
+              </li>
+            </ul>
 
-No sensitive or financial data is collected unless provided voluntarily.
+            <p class="font-bold">20. Contact</p>
+            <p>
+              Neovia Ltd (operator of Calyxon AI)<br />
+              Cyprus · Registration Number: ΗΕ 476226<br />
+              Email: info@calyxonai.com
+            </p>
 
-10. Third-Party Links and Data Sources
+            <hr class="my-6 border-gray-600" />
 
-Calyxon AI may reference or link to third-party sites or data sources beyond Neovia Ltd's control.
-Neovia Ltd is not responsible for:
-accuracy or reliability of third-party information,
-external websites' content or policies,
-damages arising from use of such third-party information.
+            <p class="font-semibold">Risk Disclosure — Calyxon AI</p>
 
-11. Subscription Fees and Payments
-(Applies when pricing tiers launch)
+            <p>Last updated: 1 January 2026</p>
 
-By subscribing, you agree to:
+            <p>
+              This Risk Disclosure is provided to help users understand key
+              risks associated with using information and automated outputs in
+              the Web3 ecosystem. It forms part of the Service documentation and
+              should be read together with the Terms & Conditions and Privacy
+              Policy.
+            </p>
 
-pay the stated subscription fees,
-accept automatic renewals unless cancelled,
-acknowledge that refunds are not guaranteed once data or reports have been delivered.
-Neovia Ltd may adjust pricing with prior notice.
+            <p class="font-bold">1. No Advice; Research Tool Only</p>
+            <p>
+              Calyxon AI is a research and information tool. It does not provide
+              financial, investment, legal, tax, compliance, or business advice.
+              You must conduct independent due diligence and seek professional
+              advice where appropriate.
+            </p>
 
-12. Termination
-Neovia Ltd may suspend or terminate your access to the Services if:
-you violate these Terms,
-you misuse or interfere with the platform,
-fraudulent or competitive scraping behavior is detected.
-Upon termination, access to reports, dashboards, and Services may be removed immediately.
+            <p class="font-bold">2. Web3 Market and Counterparty Risks</p>
+            <ul class="list-disc ml-6 space-y-1">
+              <li>
+                Volatility: Token and digital asset prices can be extremely
+                volatile and may rapidly lose value.
+              </li>
+              <li>
+                Scams and fraud: Web3 ecosystems may involve impersonation,
+                phishing, rug pulls, and other fraudulent activity.
+              </li>
+              <li>
+                Counterparty risk: Projects, DAOs, and companies may be
+                insolvent, non-compliant, or misrepresent capabilities and
+                intentions.
+              </li>
+              <li>
+                Regulatory uncertainty: Laws and regulatory approaches vary by
+                jurisdiction and can change rapidly, impacting legality and
+                viability of activities.
+              </li>
+            </ul>
 
-13. Governing Law and Jurisdiction
-These Terms are governed by the laws of the Republic of Cyprus.
-Any disputes will be resolved exclusively in the competent courts of Cyprus.
+            <p class="font-bold">3. Technical and Security Risks</p>
+            <ul class="list-disc ml-6 space-y-1">
+              <li>
+                Smart contract and protocol risk: Bugs, exploits, governance
+                attacks, and design flaws can cause losses.
+              </li>
+              <li>
+                Operational security: Compromised keys, wallets, accounts, or
+                devices can lead to theft or loss of assets.
+              </li>
+              <li>
+                Third-party platform risk: Exchanges, bridges, custodians, and
+                other infrastructure may fail, be hacked, or restrict access.
+              </li>
+            </ul>
 
-14. Changes to Terms
-Neovia Ltd may update or modify these Terms at any time.
-Updates become effective when posted on the website.
-Continued use of the Services constitutes acceptance of the updated Terms.
+            <p class="font-bold">4. Data and AI Limitations</p>
+            <ul class="list-disc ml-6 space-y-1">
+              <li>
+                Incomplete or inaccurate data: Third-party sources may be wrong,
+                outdated, biased, incomplete, or removed without notice.
+              </li>
+              <li>
+                Model limitations: Automated methods may produce errors, false
+                positives/negatives, or misleading outputs.
+              </li>
+              <li>
+                Context: Outputs may omit material facts required for an
+                informed decision.
+              </li>
+            </ul>
 
-15. Contact Information
-Neovia Ltd (Owner of Calyxon AI)
-Registration Number: ΗΕ 476226
-Jurisdiction: Cyprus
-Email: info@calyxonai.com</textarea
-          >
+            <p class="font-bold">5. User Responsibility</p>
+            <p>
+              You are solely responsible for any decisions, actions,
+              transactions, partnerships, or other outcomes resulting from your
+              use of the Service. You should verify critical information
+              independently, implement appropriate controls, and maintain risk
+              management procedures suitable for your organisation.
+            </p>
+
+            <p class="font-bold">6. Limitation</p>
+            <p>
+              To the fullest extent permitted by law, Neovia Ltd and Calyxon AI
+              disclaim liability for losses arising from reliance on Outputs or
+              participation in any opportunity, partnership, investment, or
+              transaction referenced by the Service.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Privacy Policy Modal -->
 <div
   id="privacyModal"
   class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop"
@@ -204,23 +467,17 @@ Email: info@calyxonai.com</textarea
       onclick="closePrivacyModal()"
     ></div>
 
-    <!-- Modal Content -->
     <div
-      class="modal-content inline-block align-bottom rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+      class="modal-content inline-block align-bottom text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto"
     >
-      <div class="p-6 md:p-8">
-        <!-- Modal Header -->
+      <div class="modal-inner">
         <div class="flex items-center justify-between mb-6">
-          <h3
-            id="privacyModalTitle"
-            class="text-2xl md:text-3xl font-bold"
-            style="color: var(--neo-mint)"
-          >
+          <h3 id="privacyModalTitle" class="text-2xl md:text-3xl font-bold">
             Privacy Policy
           </h3>
           <button
             onclick="closePrivacyModal()"
-            class="text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-lg p-2"
+            class="text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 rounded-lg p-2"
             aria-label="Close modal"
           >
             <svg
@@ -239,13 +496,12 @@ Email: info@calyxonai.com</textarea
           </button>
         </div>
 
-        <!-- Privacy Policy Content -->
         <div
           class="mb-5 px-4 py-3 rounded-lg border overflow-y-auto max-h-96"
           style="
             background: rgba(245, 247, 250, 0.05);
-            border-color: rgba(139, 92, 246, 0.3);
-            color: var(--soft-white);
+            border-color: rgba(125, 211, 252, 0.3);
+            color: var(--text-primary);
           "
         >
           <div class="text-sm space-y-4">

@@ -1,0 +1,49 @@
+html {
+  overflow-y: scroll;
+}
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+:root {
+  --bg-primary: #1f1f1f;
+  --bg-surface: #262626;
+  --accent-blue: #7dd3fc;
+  --accent-green: #2fd6a2;
+  --text-primary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  background: #28b890;
+  color: #0a0a0f;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #22a380;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(47, 214, 162, 0.3);
+}
+
+.logo {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.logo-main {
+  color: #e6e6e6;
+}
+
+.logo-ai {
+  color: #2fd6a2;
+}

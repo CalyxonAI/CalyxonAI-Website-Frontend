@@ -1,53 +1,128 @@
-<!-- How It Works Section -->
-<section
-  id="how-it-works"
-  class="py-16 md:py-24 px-4"
-  style="
-    background: linear-gradient(
-      180deg,
-      rgba(10, 10, 15, 1) 0%,
-      rgba(20, 10, 30, 0.5) 50%,
-      rgba(10, 10, 15, 1) 100%
-    );
-  "
->
-  <div class="container mx-auto max-w-6xl">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-5xl font-bold mb-4">
-        How It
-        <span
+<section id="how-it-works" class="py-24 md:py-32">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          From Activity to Actionable Lead
+        </h2>
+        <p class="text-lg" style="color: var(--text-muted)">
+          Calyxon AI turns early operational signals into structured partnership
+          opportunities
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8"
+      >
+        <div class="step-card space-y-5">
+          <div class="text-sm font-medium" style="color: var(--text-muted)">
+            STEP 1
+          </div>
+          <div
+            class="w-14 h-14 mx-auto rounded-full flex items-center justify-center"
+            style="background: rgba(125, 211, 252, 0.12)"
+          >
+            <svg
+              class="w-7 h-7"
+              style="color: var(--accent-blue)"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Early Operational Activity</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+            GitHub commits, governance proposals, ecosystem discussions,
+            deployment activity
+          </p>
+        </div>
+
+        <div class="flex justify-center flex-shrink-0">
+          <svg
+            class="w-8 h-8 text-gray-600 hidden md:block"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            ></path>
+          </svg>
+        </div>
+
+        <div class="step-card space-y-5">
+          <div class="text-sm font-medium" style="color: var(--text-muted)">
+            STEP 2
+          </div>
+          <div
+            class="w-14 h-14 mx-auto rounded-full flex items-center justify-center"
+            style="background: rgba(125, 211, 252, 0.12)"
+          >
+            <svg
+              class="w-7 h-7"
+              style="color: var(--accent-blue)"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Structured Opportunity</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+            Identify the opportunity owner, intent, and partnership ask,
+            structured for BD qualification
+          </p>
+        </div>
+
+        <div class="flex justify-center flex-shrink-0">
+          <svg
+            class="w-8 h-8 text-gray-600 hidden md:block"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            ></path>
+          </svg>
+        </div>
+
+        <div
+          class="step-card space-y-5"
           style="
-            background: linear-gradient(to right, #a8ffce, #8b5cf6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
+            background: rgba(47, 214, 162, 0.08);
+            border-color: rgba(47, 214, 162, 0.2);
           "
-          >Works</span
         >
-      </h2>
-      <p class="text-lg text-gray-400">
-        An AI-driven process for identifying high-value Web3 opportunities
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-      <!-- Step 1: Collect -->
-      <div
-        class="feature-card p-8 rounded-2xl"
-        style="
-          background: rgba(245, 247, 250, 0.03);
-          border: 1px solid rgba(139, 92, 246, 0.25);
-        "
-      >
-        <div class="flex flex-col items-center mb-6">
+          <div class="text-sm font-medium" style="color: var(--accent-green)">
+            STEP 3
+          </div>
           <div
-            class="w-16 h-16 rounded-full flex items-center justify-center"
-            style="background: rgba(139, 92, 246, 0.2)"
+            class="w-14 h-14 mx-auto rounded-full flex items-center justify-center"
+            style="background: rgba(47, 214, 162, 0.12)"
           >
             <svg
-              class="w-8 h-8"
-              style="color: #8b5cf6"
+              class="w-7 h-7"
+              style="color: var(--accent-green)"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -56,181 +131,19 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
               ></path>
             </svg>
           </div>
-        </div>
-        <h3 class="text-2xl font-bold mb-4 text-center" style="color: white">
-          Data Collection
-        </h3>
-        <p class="text-gray-300 leading-relaxed mb-4 text-left">
-          Calyxon AI continuously monitors thousands of sources across the Web3
-          ecosystem.
-        </p>
-        <ul class="text-sm text-gray-400 space-y-2 text-left">
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>GitHub repositories & commits</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Social media & community forums</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Protocol announcements & updates</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>On-chain activity, deployments & events</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Funding and partnership agreements</span>
-          </li>
-        </ul>
-        <div
-          class="mt-6 pt-4 border-t"
-          style="border-color: rgba(139, 92, 246, 0.2)"
-        >
-          <p class="text-xs font-mono" style="color: #a8ffce">
-            → 1000+ sources scanned daily
-          </p>
-        </div>
-      </div>
-
-      <!-- Step 2: Analyze -->
-      <div
-        class="feature-card p-8 rounded-2xl"
-        style="
-          background: rgba(245, 247, 250, 0.03);
-          border: 1px solid rgba(139, 92, 246, 0.25);
-        "
-      >
-        <div class="flex flex-col items-center mb-6">
-          <div
-            class="w-16 h-16 rounded-full flex items-center justify-center"
-            style="background: rgba(168, 255, 206, 0.15)"
-          >
-            <svg
-              class="w-8 h-8"
-              style="color: #a8ffce"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M13 10V3L4 14h7v7l9-11h-7z"
-              ></path>
-            </svg>
-          </div>
-        </div>
-        <h3 class="text-2xl font-bold mb-4 text-center" style="color: white">
-          Opportunity Detection
-        </h3>
-        <p class="text-gray-300 leading-relaxed mb-4 text-left">
-          Our powerful AI models identify the best Web3 partnership
-          opportunities for your business.
-        </p>
-        <ul class="text-sm text-gray-400 space-y-2 text-left">
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Detects partnership or integration readiness</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Identifies intent, momentum, and ecosystem alignment</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Evaluates relevance to your business</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Ranks priority and potential impact</span>
-          </li>
-        </ul>
-        <div
-          class="mt-6 pt-4 border-t"
-          style="border-color: rgba(139, 92, 246, 0.2)"
-        >
-          <p class="text-xs font-mono" style="color: #ffb454">
-            → 97% noise reduction
-          </p>
-        </div>
-      </div>
-
-      <!-- Step 3: Deliver -->
-      <div
-        class="feature-card p-8 rounded-2xl"
-        style="
-          background: rgba(245, 247, 250, 0.03);
-          border: 1px solid rgba(139, 92, 246, 0.25);
-        "
-      >
-        <div class="flex flex-col items-center mb-6">
-          <div
-            class="w-16 h-16 rounded-full flex items-center justify-center"
-            style="background: rgba(255, 180, 84, 0.15)"
-          >
-            <svg
-              class="w-8 h-8"
-              style="color: #ffb454"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              ></path>
-            </svg>
-          </div>
-        </div>
-        <h3 class="text-2xl font-bold mb-4 text-center" style="color: white">
-          Insight Delivery
-        </h3>
-        <p class="text-gray-300 leading-relaxed mb-4 text-left">
-          Receive curated intelligence reports daily or weekly, delivered
-          directly to your team.
-        </p>
-        <ul class="text-sm text-gray-400 space-y-2 text-left">
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Best opportunities for your business</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Why they matter to you</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Recommended outreach actions</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Contact Information</span>
-          </li>
-          <li class="flex items-start">
-            <span class="mr-2">•</span>
-            <span>Links to relevant source information</span>
-          </li>
-        </ul>
-        <div
-          class="mt-6 pt-4 border-t"
-          style="border-color: rgba(139, 92, 246, 0.2)"
-        >
-          <p class="text-xs font-mono" style="color: #8b5cf6">
-            → 15+ hours saved weekly
+          <h3 class="text-lg font-semibold">Actionable BD Lead</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+            Delivered with context, timing, relevance tags, and guided outreach
+            approach
           </p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<div class="section-divider"></div>
