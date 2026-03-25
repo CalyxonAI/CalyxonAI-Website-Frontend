@@ -756,7 +756,7 @@ const formatTimeAgo = (timestamp) => {
   //   return `${diffHours} hour${diffHours !== 1 ? "s" : ""} ago`;
   // if (diffDays === 1) return "1 day ago";
   // if (diffDays < 30) return `${diffDays} days ago`;
-  return time.toLocaleDateString();
+  return time.toLocaleDateString("en-US");
 };
 
 const updateDashboardStats = (
