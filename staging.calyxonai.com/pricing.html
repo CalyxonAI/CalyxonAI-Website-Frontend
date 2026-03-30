@@ -397,6 +397,14 @@
       class="min-h-screen flex items-center justify-center pt-28 pb-16 relative z-10"
     >
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Checkout status banner -->
+        <div id="checkout-status" class="hidden mb-8">
+          <div
+            id="checkout-status-inner"
+            class="rounded-xl px-4 py-3 text-sm font-medium text-center border"
+          ></div>
+        </div>
+
         <!-- Page heading -->
         <div class="text-center mb-10">
           <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">
@@ -596,10 +604,10 @@
       src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
     ></script>
     <script>
-      const STRIPE_CHECKOUT_URLS = {
-        annual: "https://buy.stripe.com/test_4gMdR90SX0i646r9j70x200",
-        monthly: "https://buy.stripe.com/test_4gMdR90SX0i646r9j70x200",
-      };
+      const CHECKOUT_SESSION_ENDPOINT =
+        "/api/private/billing/createCheckoutSession";
+      const LOGIN_URL =
+        "https://staging.calyxonai.com/?isAuth=true&isLogin=true";
 
       let selectedPlan = "annual";
 
@@ -644,24 +652,75 @@
         }
       }
 
-      function getCheckoutUrl(plan) {
-        return STRIPE_CHECKOUT_URLS[plan] || "";
-      }
-
-      function handleCTA() {
+      async function handleCTA() {
         const checkbox = document.getElementById("terms-checkbox");
         if (!checkbox.checked) return;
 
-        const checkoutUrl = getCheckoutUrl(selectedPlan);
-        if (!checkoutUrl) {
-          console.error("Stripe Checkout URL is not configured.");
-          return;
-        }
+        const btn = document.getElementById("cta-btn");
+        btn.disabled = true;
+        btn.style.cursor = "progress";
 
-        window.location.href = checkoutUrl;
+        try {
+          const response = await fetch(CHECKOUT_SESSION_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ plan: selectedPlan }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data?.success) {
+            const errorCode = data?.body?.errorCode;
+            if (errorCode === "ERR_AUTH_003") {
+              window.location.href = LOGIN_URL;
+              return;
+            }
+            console.error("Checkout session error:", data);
+            return;
+          }
+
+          const checkoutUrl = data?.body?.url;
+          if (!checkoutUrl) {
+            console.error("Checkout session URL missing.");
+            return;
+          }
+
+          window.location.href = checkoutUrl;
+        } catch (err) {
+          console.error("Checkout request failed:", err);
+        } finally {
+          btn.disabled = false;
+          toggleCTA();
+        }
       }
 
       document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const status = params.get("after");
+        const banner = document.getElementById("checkout-status");
+        const bannerInner = document.getElementById("checkout-status-inner");
+
+        if (status && banner && bannerInner) {
+          if (status === "success") {
+            bannerInner.textContent =
+              "Success! Your payment was received. You can close this page now.";
+            bannerInner.style.background = "rgba(47, 214, 162, 0.12)";
+            bannerInner.style.borderColor = "rgba(47, 214, 162, 0.35)";
+            bannerInner.style.color = "#9ff4da";
+          } else if (status === "error") {
+            bannerInner.textContent =
+              "Payment not completed. Please try again or contact support.";
+            bannerInner.style.background = "rgba(248, 113, 113, 0.12)";
+            bannerInner.style.borderColor = "rgba(248, 113, 113, 0.35)";
+            bannerInner.style.color = "#fecaca";
+          }
+
+          if (status === "success" || status === "error") {
+            banner.classList.remove("hidden");
+          }
+        }
+
         toggleCTA();
       });
     </script>
