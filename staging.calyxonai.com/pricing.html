@@ -3,12 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pricing | CalyxonAI</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23212121'/><text y='.9em' font-size='82' font-family='Arial Black,sans-serif' font-weight='900' fill='%232fbf9a' x='10'>C</text></svg>"
-    />
+    <title>Pricing — Calyxon AI</title>
     <meta name="description" content="Calyxon AI pricing information" />
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,48 +15,655 @@
       rel="stylesheet"
     />
 
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-CHBYZLVG38"
-    ></script>
-    <script>
-      if (window.location.hostname === "staging.calyxonai.com") {
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          dataLayer.push(arguments);
-        }
-        gtag("js", new Date());
-
-        gtag("config", "G-CHBYZLVG38");
-      }
-    </script>
-
-    <script type="text/javascript">
-      if (window.location.hostname === "staging.calyxonai.com") {
-        (function (c, l, a, r, i, t, y) {
-          c[a] =
-            c[a] ||
-            function () {
-              (c[a].q = c[a].q || []).push(arguments);
-            };
-          t = l.createElement(r);
-          t.async = 1;
-          t.src = "https://www.clarity.ms/tag/" + i;
-          y = l.getElementsByTagName(r)[0];
-          y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "vc09iuqpuu");
-      }
-    </script>
-
     <style>
-      [[style]]
+      html {
+        overflow-y: scroll;
+      }
+
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      :root {
+        --bg-primary: #0b1217;
+        --bg-surface: #1a2228;
+        --accent-green: #2fd6a2;
+        --accent-green-hover: #28b890;
+        --accent-blue: #7dd3fc;
+        --text-primary: #e6e6e6;
+        --text-muted: #a6b3bd;
+        --border-subtle: #2a343c;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+      }
+
+      /* Navbar */
+      .btn-primary {
+        background: #28b890;
+        color: #0a0a0f;
+        transition: all 0.2s ease;
+      }
+      .btn-primary:hover {
+        background: #22a380;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(47, 214, 162, 0.3);
+      }
+      .logo {
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+      .logo-main {
+        color: #e6e6e6;
+      }
+      .logo-ai {
+        color: #2fd6a2;
+      }
+
+      /* Toggle */
+      .toggle-wrapper {
+        display: inline-flex;
+        align-items: center;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 4px;
+        gap: 4px;
+      }
+      .toggle-btn {
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--text-muted);
+        background: transparent;
+        border: none;
+        position: relative;
+      }
+      .toggle-btn.active {
+        background: var(--accent-green);
+        color: #0a0a0f;
+        font-weight: 600;
+      }
+      .save-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(47, 214, 162, 0.15);
+        color: var(--accent-green);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-left: 6px;
+        border: 1px solid rgba(47, 214, 162, 0.25);
+        letter-spacing: 0.02em;
+      }
+
+      /* Pricing card */
+      .pricing-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 480px;
+        width: 100%;
+        position: relative;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      }
+      .pricing-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-green),
+          var(--accent-blue)
+        );
+        border-radius: 20px 20px 0 0;
+      }
+
+      .plan-name {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-green);
+      }
+
+      .price-amount {
+        font-size: 56px;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--text-primary);
+        letter-spacing: -0.03em;
+      }
+      .price-period {
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+      .price-billing-note {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 6px;
+        min-height: 20px;
+      }
+
+      /* Feature list */
+      .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 0;
+        font-size: 14px;
+        color: var(--text-primary);
+        border-bottom: 1px solid rgba(42, 52, 60, 0.6);
+      }
+      .feature-list li:last-child {
+        border-bottom: none;
+      }
+      .feature-check {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        border-radius: 50%;
+        background: rgba(47, 214, 162, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+      .feature-check svg {
+        width: 10px;
+        height: 10px;
+        stroke: var(--accent-green);
+      }
+
+      /* CTA button */
+      .cta-btn {
+        width: 100%;
+        padding: 15px;
+        background: var(--accent-green);
+        color: #0a0a0f;
+        font-weight: 700;
+        font-size: 15px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        letter-spacing: 0.01em;
+      }
+      .cta-btn:hover {
+        background: var(--accent-green-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(47, 214, 162, 0.35);
+      }
+
+      .legal-text {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-align: center;
+        line-height: 1.6;
+      }
+      .legal-text a {
+        color: var(--text-muted);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .legal-text a:hover {
+        color: var(--accent-green);
+      }
+
+      /* Page background subtle glow */
+      .bg-glow {
+        position: fixed;
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(
+          ellipse,
+          rgba(47, 214, 162, 0.06) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Divider */
+      .card-divider {
+        border: none;
+        border-top: 1px solid var(--border-subtle);
+        margin: 24px 0;
+      }
     </style>
   </head>
   <body>
-    [[navbar]] [[body]] [[footer]]
+    <div class="bg-glow"></div>
+
+    <!-- Navbar -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50"
+      style="
+        background: rgba(22, 26, 30, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      "
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <div class="flex-shrink-0">
+            <a href="/" class="block">
+              <span class="logo"
+                ><span class="logo-main">Calyxon</span
+                ><span class="logo-ai">AI</span></span
+              >
+            </a>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="/"
+              class="text-sm font-medium transition-colors"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >Home</a
+            >
+            <a
+              href="/#product"
+              class="text-sm font-medium transition-colors"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >Product</a
+            >
+            <a
+              href="/#where-opportunities-form"
+              class="text-sm font-medium transition-colors"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >How It Works</a
+            >
+            <a href="#" class="text-sm font-medium" style="color: #2fd6a2"
+              >Pricing</a
+            >
+            <div class="flex items-center space-x-8">
+              <a
+                href="/"
+                class="text-sm font-medium transition-colors"
+                style="color: var(--text-primary)"
+                onmouseover="this.style.color = '#2FD6A2'"
+                onmouseout="this.style.color = 'var(--text-primary)'"
+                >Log In</a
+              >
+              <a
+                href="/"
+                class="btn-primary text-sm font-semibold px-6 py-2 inline-block"
+                style="border-radius: 10px"
+                >Sign Up</a
+              >
+            </div>
+          </div>
+          <div class="md:hidden">
+            <button
+              onclick="toggleMobileMenu()"
+              class="text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 rounded-lg p-2"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden pb-4">
+          <div class="flex flex-col space-y-3">
+            <a
+              href="/"
+              class="text-sm font-medium transition-colors"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >Home</a
+            >
+            <a
+              href="/#product"
+              class="text-sm font-medium transition-colors"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >Product</a
+            >
+            <a
+              href="/#where-opportunities-form"
+              class="text-sm font-medium transition-colors"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >How It Works</a
+            >
+            <a href="#" class="text-sm font-medium" style="color: #2fd6a2"
+              >Pricing</a
+            >
+            <a
+              href="/"
+              class="text-sm font-medium transition-colors text-center"
+              style="color: var(--text-primary)"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = 'var(--text-primary)'"
+              >Log In</a
+            >
+            <a
+              href="/"
+              class="btn-primary text-sm font-semibold px-6 py-2 text-center inline-block"
+              style="border-radius: 10px"
+              >Sign Up</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main
+      class="min-h-screen flex items-center justify-center pt-28 pb-16 relative z-10"
+    >
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page heading -->
+        <div class="text-center mb-10">
+          <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+            Stop Searching. Start Closing.
+          </h1>
+          <p class="text-lg" style="color: var(--text-muted)">
+            Join BD teams using Calyxon AI to identify and act on partnership
+            opportunities earlier.
+          </p>
+        </div>
+
+        <!-- Toggle -->
+        <div class="flex justify-center mb-8">
+          <div class="toggle-wrapper">
+            <button
+              class="toggle-btn"
+              id="btn-monthly"
+              onclick="setToggle('monthly')"
+            >
+              Monthly
+            </button>
+            <button
+              class="toggle-btn active"
+              id="btn-annual"
+              onclick="setToggle('annual')"
+            >
+              Annual <span class="save-badge">Save 2 months</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pricing card -->
+        <div class="flex justify-center">
+          <div class="pricing-card">
+            <div class="plan-name mb-4">Growth Plan</div>
+
+            <!-- Price -->
+            <div class="flex items-end gap-2 mb-1">
+              <span class="price-amount" id="price-amount">$1,499</span>
+              <span class="price-period mb-3">/mo</span>
+            </div>
+            <p class="price-billing-note" id="billing-note">Billed annually</p>
+
+            <hr class="card-divider" />
+
+            <!-- Features -->
+            <ul class="feature-list mb-6">
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                Actionable BD &amp; partnership leads, delivered weekly
+              </li>
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                Early-stage opportunities before they go mainstream
+              </li>
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                Suggested outreach angle for every opportunity
+              </li>
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                Tailored to your company profile
+              </li>
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                Filter by opportunity type, chain, sector and ICP
+              </li>
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                Competitor exclusions
+              </li>
+              <li>
+                <span class="feature-check"
+                  ><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline></svg
+                ></span>
+                14-day free trial
+              </li>
+            </ul>
+            <!-- CTA -->
+            <button
+              id="cta-btn"
+              onclick="handleCTA()"
+              class="cta-btn mb-4"
+              style="opacity: 0.5; cursor: not-allowed"
+            >
+              Start 14-Day Free Trial
+            </button>
+
+            <!-- Checkbox -->
+            <div class="flex items-start gap-3 mb-3">
+              <input
+                type="checkbox"
+                id="terms-checkbox"
+                onchange="toggleCTA()"
+                style="
+                  margin-top: 3px;
+                  accent-color: #2fd6a2;
+                  width: 15px;
+                  height: 15px;
+                  min-width: 15px;
+                  cursor: pointer;
+                "
+              />
+              <label
+                for="terms-checkbox"
+                class="legal-text"
+                style="text-align: left; cursor: pointer"
+              >
+                I agree to the <a href="#">Terms of Service</a>,
+                <a href="#">Privacy Policy</a> and
+                <a href="#">Cookie Policy</a>.
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="py-12 border-t relative z-10"
+      style="border-color: rgba(255, 255, 255, 0.05); background: #0c1117"
+    >
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+        >
+          <a href="index.html" class="block">
+            <span class="logo"
+              ><span class="logo-main">Calyxon</span
+              ><span class="logo-ai">AI</span></span
+            >
+          </a>
+          <div class="flex items-center gap-6 text-sm" style="color: #6b7280">
+            <a
+              href="#"
+              onclick="
+                openTermsModal();
+                return false;
+              "
+              class="transition-colors"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = '#6b7280'"
+              >Terms and Conditions</a
+            >
+            <a
+              href="#"
+              onclick="
+                openPrivacyModal();
+                return false;
+              "
+              class="transition-colors"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = '#6b7280'"
+              >Privacy Policy</a
+            >
+            <a
+              href="mailto:info@calyxonai.com"
+              class="transition-colors"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = '#6b7280'"
+              >info@calyxonai.com</a
+            >
+            <a
+              href="mailto:support@calyxonai.com"
+              class="transition-colors"
+              onmouseover="this.style.color = '#2FD6A2'"
+              onmouseout="this.style.color = '#6b7280'"
+              >support@calyxonai.com</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
     <script>
-      [[script]];
+      const STRIPE_CHECKOUT_URLS = {
+        annual: "https://buy.stripe.com/test_4gMdR90SX0i646r9j70x200",
+        monthly: "https://buy.stripe.com/test_4gMdR90SX0i646r9j70x200",
+      };
+
+      let selectedPlan = "annual";
+
+      function toggleMobileMenu() {
+        document.getElementById("mobileMenu").classList.toggle("hidden");
+      }
+
+      function setToggle(plan) {
+        const priceEl = document.getElementById("price-amount");
+        const noteEl = document.getElementById("billing-note");
+        const btnMonthly = document.getElementById("btn-monthly");
+        const btnAnnual = document.getElementById("btn-annual");
+
+        selectedPlan = plan;
+
+        if (plan === "annual") {
+          priceEl.textContent = "$1,499";
+          noteEl.textContent = "Billed annually";
+          btnAnnual.classList.add("active");
+          btnMonthly.classList.remove("active");
+        } else {
+          priceEl.textContent = "$1,799";
+          noteEl.textContent = "Billed monthly";
+          btnMonthly.classList.add("active");
+          btnAnnual.classList.remove("active");
+        }
+      }
+
+      function toggleCTA() {
+        const checkbox = document.getElementById("terms-checkbox");
+        const btn = document.getElementById("cta-btn");
+        if (checkbox.checked) {
+          btn.style.opacity = "1";
+          btn.style.cursor = "pointer";
+          btn.disabled = false;
+          btn.setAttribute("aria-disabled", "false");
+        } else {
+          btn.style.opacity = "0.5";
+          btn.style.cursor = "not-allowed";
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+        }
+      }
+
+      function getCheckoutUrl(plan) {
+        return STRIPE_CHECKOUT_URLS[plan] || "";
+      }
+
+      function handleCTA() {
+        const checkbox = document.getElementById("terms-checkbox");
+        if (!checkbox.checked) return;
+
+        const checkoutUrl = getCheckoutUrl(selectedPlan);
+        if (!checkoutUrl) {
+          console.error("Stripe Checkout URL is not configured.");
+          return;
+        }
+
+        window.location.href = checkoutUrl;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        toggleCTA();
+      });
     </script>
   </body>
 </html>
