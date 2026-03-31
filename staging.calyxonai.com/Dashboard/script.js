@@ -7,6 +7,7 @@ const getFiltersEndpoint = "[[getFiltersEndpoint]]";
 const logoutEndpoint = "[[logoutEndpoint]]";
 const getUserEndpoint = "[[getUserEndpoint]]";
 const editUserEndpoint = "[[editUserEndpoint]]";
+const getSubscriptionStatusEndpoint = "[[getSubscriptionStatusEndpoint]]";
 
 const opportunitiesPerPage = 20;
 currentPage = 1;
@@ -448,6 +449,7 @@ const openSettingsModal = () => {
   showElement(modal);
   document.body.style.overflow = "hidden";
   loadUserSettings();
+  loadSubscriptionStatus();
   hideElement(document.getElementById("settingsSuccessMessage"));
   hideElement(document.getElementById("settingsErrorMessage"));
   validateSettingsForm();
@@ -483,6 +485,36 @@ const loadUserSettings = () => {
     } catch (error) {
       console.error("Error parsing saved user data:", error);
     }
+  }
+};
+
+const formatSubscriptionLabel = (data) => {
+  if (!data?.subscribed) return "No active subscription";
+  const plan = data.plan_interval
+    ? `${data.plan_interval.charAt(0).toUpperCase()}${data.plan_interval.slice(
+        1,
+      )}`
+    : "Active";
+  const status = data.status ? ` (${data.status})` : "";
+  return `${plan}${status}`;
+};
+
+const loadSubscriptionStatus = async () => {
+  const subscriptionInput = document.getElementById("settingsSubscription");
+  const upgradeButton = document.getElementById("settingsUpgradeButton");
+  if (!subscriptionInput) return;
+
+  try {
+    const data = await apiRequest(getSubscriptionStatusEndpoint);
+    if (!data?.success) return;
+
+    subscriptionInput.value = formatSubscriptionLabel(data.body);
+
+    if (upgradeButton) {
+      upgradeButton.textContent = data.body.subscribed ? "Manage" : "Upgrade";
+    }
+  } catch (error) {
+    subscriptionInput.value = "Unavailable";
   }
 };
 

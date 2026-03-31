@@ -64,6 +64,17 @@
         color: #2fd6a2;
       }
 
+      .nav-link {
+        color: var(--text-primary);
+        transition: color 0.2s;
+      }
+      .nav-link:hover {
+        color: #2fd6a2;
+      }
+      .nav-link-active {
+        color: #2fd6a2;
+      }
+
       /* Toggle */
       .toggle-wrapper {
         display: inline-flex;
@@ -94,15 +105,19 @@
       .save-badge {
         display: inline-flex;
         align-items: center;
-        background: rgba(47, 214, 162, 0.15);
-        color: var(--accent-green);
+        background: rgba(0, 0, 0, 0.15);
+        color: rgba(10, 10, 15, 0.7);
         font-size: 11px;
         font-weight: 600;
         padding: 2px 8px;
         border-radius: 20px;
         margin-left: 6px;
-        border: 1px solid rgba(47, 214, 162, 0.25);
-        letter-spacing: 0.02em;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+      .toggle-btn:not(.active) .save-badge {
+        background: rgba(125, 211, 252, 0.15);
+        color: #7dd3fc;
+        border: 1px solid rgba(125, 211, 252, 0.25);
       }
 
       /* Pricing card */
@@ -157,6 +172,11 @@
         margin-top: 6px;
         min-height: 20px;
       }
+      .price-saving-note {
+        font-size: 12px;
+        color: #7dd3fc;
+        margin-top: 4px;
+      }
 
       /* Feature list */
       .feature-list {
@@ -181,7 +201,7 @@
         height: 18px;
         min-width: 18px;
         border-radius: 50%;
-        background: rgba(47, 214, 162, 0.15);
+        background: rgba(47, 214, 162, 0.25);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -191,27 +211,31 @@
         width: 10px;
         height: 10px;
         stroke: var(--accent-green);
+        stroke-width: 3;
       }
 
       /* CTA button */
       .cta-btn {
         width: 100%;
         padding: 15px;
-        background: var(--accent-green);
+        background: #2fd6a2;
         color: #0a0a0f;
         font-weight: 700;
         font-size: 15px;
         border-radius: 12px;
         border: none;
-        cursor: pointer;
+        cursor: not-allowed;
         transition: all 0.2s ease;
-        text-decoration: none;
         display: block;
         text-align: center;
-        letter-spacing: 0.01em;
+        opacity: 0.5;
       }
-      .cta-btn:hover {
-        background: var(--accent-green-hover);
+      .cta-btn.enabled {
+        opacity: 1;
+        cursor: pointer;
+      }
+      .cta-btn.enabled:hover {
+        background: #28b890;
         transform: translateY(-1px);
         box-shadow: 0 8px 24px rgba(47, 214, 162, 0.35);
       }
@@ -219,7 +243,6 @@
       .legal-text {
         font-size: 11px;
         color: var(--text-muted);
-        text-align: center;
         line-height: 1.6;
       }
       .legal-text a {
@@ -254,6 +277,15 @@
         border-top: 1px solid var(--border-subtle);
         margin: 24px 0;
       }
+
+      .footer-link {
+        color: #6b7280;
+        transition: color 0.2s;
+        text-decoration: none;
+      }
+      .footer-link:hover {
+        color: #2fd6a2;
+      }
     </style>
   </head>
   <body>
@@ -279,48 +311,50 @@
             </a>
           </div>
           <div class="hidden md:flex items-center space-x-8">
-            <a
-              href="/"
-              class="text-sm font-medium transition-colors"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
-              >Home</a
-            >
-            <a
-              href="/#product"
-              class="text-sm font-medium transition-colors"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
-              >Product</a
-            >
-            <a
-              href="/#where-opportunities-form"
-              class="text-sm font-medium transition-colors"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
+            <a href="/" class="text-sm font-medium nav-link">Home</a>
+            <a href="/#product" class="text-sm font-medium nav-link">Product</a>
+            <a href="/#where-opportunities-form" class="text-sm font-medium nav-link"
               >How It Works</a
             >
-            <a href="#" class="text-sm font-medium" style="color: #2fd6a2"
+            <a href="/pricing" class="text-sm font-medium nav-link-active"
               >Pricing</a
             >
-            <div class="flex items-center space-x-8">
-              <a
-                href="/"
-                class="text-sm font-medium transition-colors"
-                style="color: var(--text-primary)"
-                onmouseover="this.style.color = '#2FD6A2'"
-                onmouseout="this.style.color = 'var(--text-primary)'"
-                >Log In</a
+            <div id="authButtons" class="flex items-center space-x-8">
+              <div
+                id="notAuthenticated"
+                class="hidden flex gap-4 items-center"
+                style="margin-left: 0px"
               >
-              <a
-                href="/"
-                class="btn-primary text-sm font-semibold px-6 py-2 inline-block"
-                style="border-radius: 10px"
-                >Sign Up</a
+                <button
+                  onclick="window.location.href = '/?isAuth=true&isLogin=true'"
+                  class="text-sm font-medium nav-link"
+                >
+                  Log In
+                </button>
+                <button
+                  onclick="window.location.href = '/?isAuth=true&isLogin=false'"
+                  class="btn-primary text-sm font-semibold px-6 py-2"
+                  style="border-radius: 10px"
+                >
+                  Sign Up
+                </button>
+              </div>
+              <div
+                id="Authenticated"
+                class="flex gap-4 items-center"
+                style="margin-left: 0px"
               >
+                <a href="/dashboard" class="text-sm font-medium nav-link"
+                  >Dashboard</a
+                >
+                <button
+                  onclick="handleLogout()"
+                  class="btn-primary text-sm font-semibold px-6 py-2 text-center"
+                  style="border-radius: 10px"
+                >
+                  Log Out
+                </button>
+              </div>
             </div>
           </div>
           <div class="md:hidden">
@@ -346,47 +380,43 @@
         </div>
         <div id="mobileMenu" class="hidden md:hidden pb-4">
           <div class="flex flex-col space-y-3">
-            <a
-              href="/"
-              class="text-sm font-medium transition-colors"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
-              >Home</a
-            >
-            <a
-              href="/#product"
-              class="text-sm font-medium transition-colors"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
-              >Product</a
-            >
-            <a
-              href="/#where-opportunities-form"
-              class="text-sm font-medium transition-colors"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
+            <a href="/" class="text-sm font-medium nav-link">Home</a>
+            <a href="/#product" class="text-sm font-medium nav-link">Product</a>
+            <a href="/#where-opportunities-form" class="text-sm font-medium nav-link"
               >How It Works</a
             >
-            <a href="#" class="text-sm font-medium" style="color: #2fd6a2"
+            <a href="/pricing" class="text-sm font-medium nav-link-active"
               >Pricing</a
             >
-            <a
-              href="/"
-              class="text-sm font-medium transition-colors text-center"
-              style="color: var(--text-primary)"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = 'var(--text-primary)'"
-              >Log In</a
-            >
-            <a
-              href="/"
-              class="btn-primary text-sm font-semibold px-6 py-2 text-center inline-block"
-              style="border-radius: 10px"
-              >Sign Up</a
-            >
+            <div id="authButtonsMobile" class="flex flex-col space-y-3">
+              <div id="notAuthenticatedMobile" class="hidden">
+                <button
+                  onclick="window.location.href = '/?isAuth=true&isLogin=true'"
+                  class="text-sm font-medium nav-link text-center"
+                >
+                  Log In
+                </button>
+                <button
+                  onclick="window.location.href = '/?isAuth=true&isLogin=false'"
+                  class="btn-primary text-sm font-semibold px-6 py-2 text-center"
+                  style="border-radius: 10px"
+                >
+                  Sign Up
+                </button>
+              </div>
+              <div id="authenticatedMobile">
+                <a href="/dashboard" class="text-sm font-medium nav-link text-center"
+                  >Dashboard</a
+                >
+                <button
+                  onclick="handleLogout()"
+                  class="btn-primary text-sm font-semibold px-6 py-2 text-center"
+                  style="border-radius: 10px"
+                >
+                  Log Out
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </nav>
@@ -447,6 +477,9 @@
               <span class="price-period mb-3">/mo</span>
             </div>
             <p class="price-billing-note" id="billing-note">Billed annually</p>
+            <p class="price-saving-note" id="saving-note">
+              Annual plan saves you 2 months vs monthly billing
+            </p>
 
             <hr class="card-divider" />
 
@@ -507,13 +540,12 @@
               id="cta-btn"
               onclick="handleCTA()"
               class="cta-btn mb-4"
-              style="opacity: 0.5; cursor: not-allowed"
             >
               Start 14-Day Free Trial
             </button>
 
             <!-- Checkbox -->
-            <div class="flex items-start gap-3 mb-3">
+            <div id="terms-wrapper" class="flex items-start gap-3 mb-3">
               <input
                 type="checkbox"
                 id="terms-checkbox"
@@ -564,9 +596,7 @@
                 openTermsModal();
                 return false;
               "
-              class="transition-colors"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = '#6b7280'"
+              class="footer-link"
               >Terms and Conditions</a
             >
             <a
@@ -575,23 +605,26 @@
                 openPrivacyModal();
                 return false;
               "
-              class="transition-colors"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = '#6b7280'"
+              class="footer-link"
               >Privacy Policy</a
             >
             <a
+              href="#"
+              onclick="
+                openCookieModal();
+                return false;
+              "
+              class="footer-link"
+              >Cookie Policy</a
+            >
+            <a
               href="mailto:info@calyxonai.com"
-              class="transition-colors"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = '#6b7280'"
+              class="footer-link"
               >info@calyxonai.com</a
             >
             <a
               href="mailto:support@calyxonai.com"
-              class="transition-colors"
-              onmouseover="this.style.color = '#2FD6A2'"
-              onmouseout="this.style.color = '#6b7280'"
+              class="footer-link"
               >support@calyxonai.com</a
             >
           </div>
@@ -606,10 +639,29 @@
     <script>
       const CHECKOUT_SESSION_ENDPOINT =
         "/api/private/billing/createCheckoutSession";
+      const GET_SUBSCRIPTION_STATUS_ENDPOINT =
+        "/api/private/billing/getSubscriptionStatus";
+      const GET_USER_ENDPOINT = "/api/private/user/getUser";
+      const LOGOUT_ENDPOINT = "/api/private/user/logout";
       const LOGIN_URL =
         "https://staging.calyxonai.com/?isAuth=true&isLogin=true";
+      const HOME_URL = "https://staging.calyxonai.com";
 
       let selectedPlan = "annual";
+      let isSubscribed = false;
+
+      const showElement = (element) =>
+        element && element.classList.remove("hidden");
+      const hideElement = (element) => element && element.classList.add("hidden");
+
+      const apiRequest = async (endpoint, options = {}) => {
+        const response = await fetch(endpoint, {
+          credentials: "include",
+          ...options,
+        });
+        const data = await response.json();
+        return { response, data };
+      };
 
       function toggleMobileMenu() {
         document.getElementById("mobileMenu").classList.toggle("hidden");
@@ -618,6 +670,7 @@
       function setToggle(plan) {
         const priceEl = document.getElementById("price-amount");
         const noteEl = document.getElementById("billing-note");
+        const savingEl = document.getElementById("saving-note");
         const btnMonthly = document.getElementById("btn-monthly");
         const btnAnnual = document.getElementById("btn-annual");
 
@@ -626,11 +679,20 @@
         if (plan === "annual") {
           priceEl.textContent = "$1,499";
           noteEl.textContent = "Billed annually";
+          if (savingEl) {
+            savingEl.textContent =
+              "Annual plan saves you 2 months vs monthly billing";
+            savingEl.style.display = "block";
+          }
           btnAnnual.classList.add("active");
           btnMonthly.classList.remove("active");
         } else {
           priceEl.textContent = "$1,799";
           noteEl.textContent = "Billed monthly";
+          if (savingEl) {
+            savingEl.textContent = "Monthly plan billed month-to-month";
+            savingEl.style.display = "block";
+          }
           btnMonthly.classList.add("active");
           btnAnnual.classList.remove("active");
         }
@@ -639,26 +701,109 @@
       function toggleCTA() {
         const checkbox = document.getElementById("terms-checkbox");
         const btn = document.getElementById("cta-btn");
+        if (isSubscribed) {
+          btn.classList.remove("enabled");
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          return;
+        }
         if (checkbox.checked) {
-          btn.style.opacity = "1";
-          btn.style.cursor = "pointer";
+          btn.classList.add("enabled");
           btn.disabled = false;
           btn.setAttribute("aria-disabled", "false");
         } else {
-          btn.style.opacity = "0.5";
-          btn.style.cursor = "not-allowed";
+          btn.classList.remove("enabled");
           btn.disabled = true;
           btn.setAttribute("aria-disabled", "true");
+        }
+      }
+
+      function setSubscribedState(subscription) {
+        const btn = document.getElementById("cta-btn");
+        const termsWrapper = document.getElementById("terms-wrapper");
+
+        if (subscription?.subscribed) {
+          isSubscribed = true;
+          btn.textContent = "Already Subscribed";
+          btn.classList.remove("enabled");
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          if (termsWrapper) termsWrapper.classList.add("hidden");
+          return;
+        }
+
+        isSubscribed = false;
+        btn.textContent = "Start 14-Day Free Trial";
+        if (termsWrapper) termsWrapper.classList.remove("hidden");
+        toggleCTA();
+      }
+
+      function notAuthenticated() {
+        const authButtons = document.getElementById("authButtons");
+        const authButtonsMobile = document.getElementById("authButtonsMobile");
+
+        if (authButtons) {
+          const notAuthed = authButtons.querySelector("#notAuthenticated");
+          const authed = authButtons.querySelector("#Authenticated");
+          hideElement(authed);
+          showElement(notAuthed);
+        }
+
+        if (authButtonsMobile) {
+          const notAuthed = authButtonsMobile.querySelector(
+            "#notAuthenticatedMobile",
+          );
+          const authed = authButtonsMobile.querySelector("#authenticatedMobile");
+          hideElement(authed);
+          showElement(notAuthed);
+        }
+      }
+
+      async function getUser() {
+        try {
+          const { response, data } = await apiRequest(GET_USER_ENDPOINT);
+          if (!response.ok || !data?.success) {
+            notAuthenticated();
+            return false;
+          }
+          return true;
+        } catch (error) {
+          notAuthenticated();
+          return false;
+        }
+      }
+
+      const handleLogout = async () => {
+        try {
+          await apiRequest(LOGOUT_ENDPOINT);
+        } catch (error) {
+          console.error("Logout error:", error);
+        } finally {
+          notAuthenticated();
+          window.location.href = HOME_URL;
+        }
+      };
+
+      async function loadSubscriptionStatus() {
+        try {
+          const { response, data } = await apiRequest(
+            GET_SUBSCRIPTION_STATUS_ENDPOINT,
+          );
+          if (!response.ok || !data?.success) return;
+          setSubscribedState(data.body);
+        } catch (error) {
+          console.error("Subscription status error:", error);
         }
       }
 
       async function handleCTA() {
         const checkbox = document.getElementById("terms-checkbox");
         if (!checkbox.checked) return;
+        if (isSubscribed) return;
 
         const btn = document.getElementById("cta-btn");
         btn.disabled = true;
-        btn.style.cursor = "progress";
+        btn.classList.remove("enabled");
 
         try {
           const response = await fetch(CHECKOUT_SESSION_ENDPOINT, {
@@ -721,7 +866,15 @@
           }
         }
 
-        toggleCTA();
+        (async () => {
+          const authed = await getUser();
+          if (authed) {
+            await loadSubscriptionStatus();
+          } else {
+            setSubscribedState({ subscribed: false });
+          }
+          toggleCTA();
+        })();
       });
     </script>
   </body>
