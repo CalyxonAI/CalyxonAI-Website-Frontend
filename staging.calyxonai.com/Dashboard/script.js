@@ -495,13 +495,20 @@ const formatSubscriptionLabel = (data) => {
         1,
       )}`
     : "Active";
-  const status = data.status ? ` (${data.status})` : "";
-  return `${plan}${status}`;
+  return plan;
+};
+
+const formatSubscriptionEndDate = (value) => {
+  if (!value) return "Subscription end date: --";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Subscription end date: --";
+  return `Subscription end date: ${date.toLocaleDateString("en-US")}`;
 };
 
 const loadSubscriptionStatus = async () => {
   const subscriptionInput = document.getElementById("settingsSubscription");
   const upgradeButton = document.getElementById("settingsUpgradeButton");
+  const subscriptionEnd = document.getElementById("settingsSubscriptionEnd");
   if (!subscriptionInput) return;
 
   try {
@@ -509,12 +516,20 @@ const loadSubscriptionStatus = async () => {
     if (!data?.success) return;
 
     subscriptionInput.value = formatSubscriptionLabel(data.body);
+    if (subscriptionEnd) {
+      subscriptionEnd.textContent = formatSubscriptionEndDate(
+        data.body.current_period_end,
+      );
+    }
 
     if (upgradeButton) {
       upgradeButton.textContent = data.body.subscribed ? "Manage" : "Upgrade";
     }
   } catch (error) {
     subscriptionInput.value = "Unavailable";
+    if (subscriptionEnd) {
+      subscriptionEnd.textContent = "Subscription end date: --";
+    }
   }
 };
 
