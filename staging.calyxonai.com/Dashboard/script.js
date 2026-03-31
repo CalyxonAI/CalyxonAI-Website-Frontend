@@ -506,10 +506,18 @@ const formatSubscriptionEndDate = (value) => {
   return `Subscription end date: ${date.toLocaleDateString("en-US")}`;
 };
 
+const formatSubscriptionStartDate = (value) => {
+  if (!value) return "Subscription start date: --";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Subscription start date: --";
+  return `Subscription start date: ${date.toLocaleDateString("en-US")}`;
+};
+
 const loadSubscriptionStatus = async () => {
   const subscriptionInput = document.getElementById("settingsSubscription");
   const upgradeButton = document.getElementById("settingsUpgradeButton");
   const subscriptionEnd = document.getElementById("settingsSubscriptionEnd");
+  const subscriptionStart = document.getElementById("settingsSubscriptionStart");
   if (!subscriptionInput) return;
 
   try {
@@ -522,14 +530,22 @@ const loadSubscriptionStatus = async () => {
         data.body.current_period_end,
       );
     }
+    if (subscriptionStart) {
+      subscriptionStart.textContent = formatSubscriptionStartDate(
+        data.body.subscription_start_date,
+      );
+    }
 
     if (upgradeButton) {
-      upgradeButton.textContent = data.body.subscribed ? "Manage" : "Upgrade";
+      upgradeButton.textContent = "Change Plan";
     }
   } catch (error) {
     subscriptionInput.value = "Unavailable";
     if (subscriptionEnd) {
       subscriptionEnd.textContent = "Subscription end date: --";
+    }
+    if (subscriptionStart) {
+      subscriptionStart.textContent = "Subscription start date: --";
     }
   }
 };
