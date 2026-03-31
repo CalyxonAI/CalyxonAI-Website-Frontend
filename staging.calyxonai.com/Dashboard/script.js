@@ -490,6 +490,7 @@ const loadUserSettings = () => {
 
 const formatSubscriptionLabel = (data) => {
   if (!data?.subscribed) return "No active subscription";
+  if (data.plan_name) return data.plan_name;
   const plan = data.plan_interval
     ? `${data.plan_interval.charAt(0).toUpperCase()}${data.plan_interval.slice(
         1,

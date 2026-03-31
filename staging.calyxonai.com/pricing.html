@@ -810,7 +810,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
-            body: JSON.stringify({ plan: selectedPlan }),
+            body: JSON.stringify({ plan: selectedPlan, planName: "Growth" }),
           });
 
           const data = await response.json();
