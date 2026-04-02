@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Calyxon AI</title>
+    <meta name="description" content="Calyxon AI privacy policy" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        overflow-y: scroll;
+      }
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      :root {
+        --bg-primary: #0b1217;
+        --bg-surface: #1a2228;
+        --accent-green: #2fd6a2;
+        --accent-green-hover: #28b890;
+        --text-primary: #e6e6e6;
+        --text-muted: #a6b3bd;
+        --border-subtle: #2a343c;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+      }
+
+      .btn-primary {
+        background: #28b890;
+        color: #0a0a0f;
+        transition: all 0.2s ease;
+      }
+      .btn-primary:hover {
+        background: #22a380;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(47, 214, 162, 0.3);
+      }
+
+      .logo {
+        font-weight: 600;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+      .logo-main {
+        color: #e6e6e6;
+      }
+      .logo-ai {
+        color: #2fd6a2;
+      }
+
+      .nav-link {
+        color: var(--text-primary);
+        transition: color 0.2s;
+      }
+      .nav-link:hover {
+        color: #2fd6a2;
+      }
+
+      .content-box {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 48px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .content-box h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: var(--text-primary);
+      }
+
+      .content-box h2 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-top: 32px;
+        margin-bottom: 16px;
+        color: var(--text-primary);
+      }
+
+      .content-box p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        color: var(--text-muted);
+      }
+
+      .content-box ul,
+      .content-box ol {
+        margin-left: 24px;
+        margin-bottom: 16px;
+      }
+
+      .content-box li {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+      }
+
+      .footer-link {
+        color: #6b7280;
+        transition: color 0.2s;
+        text-decoration: none;
+      }
+      .footer-link:hover {
+        color: #2fd6a2;
+      }
+
+      .last-updated {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50"
+      style="
+        background: rgba(22, 26, 30, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      "
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <div class="flex-shrink-0">
+            <a href="index.html"
+              ><span class="logo"
+                ><span class="logo-main">Calyxon</span
+                ><span class="logo-ai">AI</span></span
+              ></a
+            >
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="text-sm font-medium nav-link">Home</a>
+            <a href="index.html#product" class="text-sm font-medium nav-link"
+              >Product</a
+            >
+            <a
+              href="index.html#where-opportunities-form"
+              class="text-sm font-medium nav-link"
+              >How It Works</a
+            >
+            <a href="pricing.html" class="text-sm font-medium nav-link"
+              >Pricing</a
+            >
+            <a href="dashboard.html" class="text-sm font-medium nav-link"
+              >Log In</a
+            >
+            <a
+              href="index.html#signup"
+              class="btn-primary text-sm font-semibold px-6 py-2 inline-block"
+              style="border-radius: 10px"
+              >Sign Up</a
+            >
+          </div>
+          <div class="md:hidden">
+            <button
+              onclick="toggleMobileMenu()"
+              class="text-gray-300 hover:text-white rounded-lg p-2"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden pb-4">
+          <div class="flex flex-col space-y-3">
+            <a href="index.html" class="text-sm font-medium nav-link">Home</a>
+            <a href="index.html#product" class="text-sm font-medium nav-link"
+              >Product</a
+            >
+            <a
+              href="index.html#where-opportunities-form"
+              class="text-sm font-medium nav-link"
+              >How It Works</a
+            >
+            <a href="pricing.html" class="text-sm font-medium nav-link"
+              >Pricing</a
+            >
+            <a
+              href="dashboard.html"
+              class="text-sm font-medium nav-link text-center"
+              >Log In</a
+            >
+            <a
+              href="index.html#signup"
+              class="btn-primary text-sm font-semibold px-6 py-2 text-center inline-block"
+              style="border-radius: 10px"
+              >Sign Up</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="min-h-screen pt-28 pb-16">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="content-box">
+          <h1>Privacy Policy</h1>
+          <p class="last-updated">Last updated: March 31, 2026</p>
+
+          <h2>1. Introduction</h2>
+          <p>
+            Calyxon AI ("we," "our," or "us") is committed to protecting your
+            privacy. This Privacy Policy explains how we collect, use, disclose,
+            and safeguard your information when you use our service.
+          </p>
+
+          <h2>2. Information We Collect</h2>
+          <p>
+            We collect information that you provide directly to us, including:
+          </p>
+          <ul>
+            <li>Account information (name, email address, company name)</li>
+            <li>
+              Payment information (processed securely through third-party
+              payment processors)
+            </li>
+            <li>Profile information and preferences</li>
+            <li>Communications with us</li>
+            <li>Usage data and analytics</li>
+          </ul>
+
+          <h2>3. How We Use Your Information</h2>
+          <p>We use the information we collect to:</p>
+          <ul>
+            <li>Provide, maintain, and improve our services</li>
+            <li>Process your transactions and send related information</li>
+            <li>
+              Send you technical notices, updates, security alerts, and support
+              messages
+            </li>
+            <li>
+              Respond to your comments, questions, and customer service requests
+            </li>
+            <li>
+              Communicate with you about products, services, offers, and events
+            </li>
+            <li>
+              Monitor and analyze trends, usage, and activities in connection
+              with our services
+            </li>
+            <li>
+              Detect, investigate, and prevent fraudulent transactions and other
+              illegal activities
+            </li>
+          </ul>
+
+          <h2>4. Information Sharing and Disclosure</h2>
+          <p>We may share your information in the following circumstances:</p>
+          <ul>
+            <li>
+              With vendors, consultants, and other service providers who need
+              access to such information to carry out work on our behalf
+            </li>
+            <li>
+              In response to a request for information if we believe disclosure
+              is in accordance with, or required by, any applicable law or legal
+              process
+            </li>
+            <li>
+              If we believe your actions are inconsistent with our user
+              agreements or policies, or to protect the rights, property, and
+              safety of Calyxon AI or others
+            </li>
+            <li>
+              In connection with, or during negotiations of, any merger, sale of
+              company assets, financing, or acquisition of all or a portion of
+              our business by another company
+            </li>
+            <li>With your consent or at your direction</li>
+          </ul>
+
+          <h2>5. Data Security</h2>
+          <p>
+            We implement appropriate technical and organizational measures to
+            protect the security of your personal information. However, please
+            note that no method of transmission over the Internet or electronic
+            storage is 100% secure.
+          </p>
+
+          <h2>6. Data Retention</h2>
+          <p>
+            We retain your information for as long as your account is active or
+            as needed to provide you services. We will retain and use your
+            information as necessary to comply with our legal obligations,
+            resolve disputes, and enforce our agreements.
+          </p>
+
+          <h2>7. Your Rights and Choices</h2>
+          <p>You have the right to:</p>
+          <ul>
+            <li>Access, update, or delete your personal information</li>
+            <li>Object to processing of your personal information</li>
+            <li>Request restriction of processing your personal information</li>
+            <li>Request transfer of your personal information</li>
+            <li>
+              Withdraw consent at any time where we relied on consent to process
+              your personal information
+            </li>
+          </ul>
+
+          <h2>8. Cookies and Tracking Technologies</h2>
+          <p>
+            We use cookies and similar tracking technologies to track activity
+            on our service and hold certain information. You can instruct your
+            browser to refuse all cookies or to indicate when a cookie is being
+            sent. For more information, please see our Cookies Policy.
+          </p>
+
+          <h2>9. International Data Transfers</h2>
+          <p>
+            Your information may be transferred to and maintained on computers
+            located outside of your state, province, country, or other
+            governmental jurisdiction where data protection laws may differ from
+            those in your jurisdiction.
+          </p>
+
+          <h2>10. Children's Privacy</h2>
+          <p>
+            Our service is not directed to individuals under the age of 18. We
+            do not knowingly collect personal information from children under
+            18. If you become aware that a child has provided us with personal
+            information, please contact us.
+          </p>
+
+          <h2>11. Changes to This Privacy Policy</h2>
+          <p>
+            We may update our Privacy Policy from time to time. We will notify
+            you of any changes by posting the new Privacy Policy on this page
+            and updating the "Last updated" date.
+          </p>
+
+          <h2>12. Contact Us</h2>
+          <p>
+            If you have any questions about this Privacy Policy, please contact
+            us at:
+          </p>
+          <p>Email: info@calyxonai.com</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="py-12 border-t"
+      style="border-color: rgba(255, 255, 255, 0.05); background: #0c1117"
+    >
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+        >
+          <a href="index.html"
+            ><span class="logo"
+              ><span class="logo-main">Calyxon</span
+              ><span class="logo-ai">AI</span></span
+            ></a
+          >
+          <div class="flex items-center gap-6 text-sm">
+            <a href="user-terms.html" class="footer-link">User Terms</a>
+            <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+            <a href="cookies-policy.html" class="footer-link">Cookies Policy</a>
+            <a href="mailto:info@calyxonai.com" class="footer-link"
+              >info@calyxonai.com</a
+            >
+            <a href="mailto:support@calyxonai.com" class="footer-link"
+              >support@calyxonai.com</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMobileMenu() {
+        document.getElementById("mobileMenu").classList.toggle("hidden");
+      }
+    </script>
+  </body>
+</html>
