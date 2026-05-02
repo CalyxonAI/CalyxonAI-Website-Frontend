@@ -47,20 +47,22 @@ const apiRequest = async (endpoint, options = {}, errorElementId) => {
     });
     const data = await response.json();
     if (!response.ok) {
+      errorElement = document.getElementById(errorElementId);
       if (["404", "502"].includes(response.status)) {
         alert("The Server is down; Please wait until server is back up");
         setElementText(
-          document.getElementById(errorElementId),
+          errorElement,
           `ERROR: Server Down; Please try after few seconds`,
         );
       } else {
         setElementText(
-          document.getElementById(errorElementId),
-          `ERROR: ${data.body.errorCode} ${data.body.error}` ||
-            `HTTP ${response.status}`,
+          errorElement,
+          `${data.body.error}` || `HTTP ${response.status}`,
         );
+        errorElement.style.color = "Red";
+        errorElement.style.fontWeight = "700";
       }
-      showElement("settingsErrorMessage");
+      showElement(errorElementId);
       throw Error(
         `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
           `HTTP ${response.status}`,
