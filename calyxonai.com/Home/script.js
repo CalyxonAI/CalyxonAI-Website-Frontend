@@ -39,7 +39,7 @@ const toggleMobileMenu = () => {
 };
 
 // API Helper
-const apiRequest = async (endpoint, options = {}) => {
+const apiRequest = async (endpoint, options = {}, errorElementId) => {
   try {
     const response = await fetch(endpoint, {
       headers: { "Content-Type": "application/json" },
@@ -47,20 +47,22 @@ const apiRequest = async (endpoint, options = {}) => {
     });
     const data = await response.json();
     if (!response.ok) {
+      errorElement = document.getElementById(errorElementId);
       if (["404", "502"].includes(response.status)) {
         alert("The Server is down; Please wait until server is back up");
         setElementText(
-          document.getElementById("settingsErrorMessage").querySelector("p"),
+          errorElement,
           `ERROR: Server Down; Please try after few seconds`,
         );
       } else {
         setElementText(
-          document.getElementById("settingsErrorMessage").querySelector("p"),
-          `ERROR: ${data.body.errorCode} ${data.body.error}` ||
-            `HTTP ${response.status}`,
+          errorElement,
+          `${data.body.error}` || `HTTP ${response.status}`,
         );
+        errorElement.style.color = "Red";
+        errorElement.style.fontWeight = "700";
       }
-      showElement("settingsErrorMessage");
+      showElement(errorElementId);
       throw Error(
         `ERROR (HTTP ${response.status}): ${data.body.errorCode} ${data.body.error}` ||
           `HTTP ${response.status}`,
@@ -175,10 +177,14 @@ const handleLoginSubmit = async (e) => {
   if (!email) return;
 
   try {
-    await apiRequest(sendOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email }),
-    });
+    await apiRequest(
+      sendOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email }),
+      },
+      "loginError",
+    );
   } catch (error) {
     showLoginError(`ERROR: ${error.message}`);
     return;
@@ -202,11 +208,15 @@ const verifyLoginOtp = async () => {
   }
 
   try {
-    await apiRequest(verifyOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email, otp }),
-      credentials: "include",
-    });
+    await apiRequest(
+      verifyOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email, otp }),
+        credentials: "include",
+      },
+      "loginError",
+    );
   } catch (error) {
     showLoginError(`ERROR: ${error.message}`);
     return;
@@ -216,11 +226,15 @@ const verifyLoginOtp = async () => {
   try {
     const form = $("loginForm");
     const dataObj = Object.fromEntries(new FormData(form));
-    await apiRequest(loginEndpoint, {
-      method: "POST",
-      body: JSON.stringify(dataObj),
-      credentials: "include",
-    });
+    await apiRequest(
+      loginEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(dataObj),
+        credentials: "include",
+      },
+      "loginError",
+    );
   } catch (error) {
     showLoginError(error.message);
     return;
@@ -251,10 +265,14 @@ const handleSignupSubmit = async (e) => {
   }
 
   try {
-    await apiRequest(sendOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email }),
-    });
+    await apiRequest(
+      sendOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email }),
+      },
+      "signupError",
+    );
   } catch (error) {
     showSignupError(error.message);
     return;
@@ -278,11 +296,15 @@ const verifySignupOtp = async () => {
   }
 
   try {
-    await apiRequest(verifyOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email, otp }),
-      credentials: "include",
-    });
+    await apiRequest(
+      verifyOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email, otp }),
+        credentials: "include",
+      },
+      "signupError",
+    );
   } catch (error) {
     showSignupError(`ERROR: ${error.message}`);
     return;
@@ -297,11 +319,15 @@ const verifySignupOtp = async () => {
     data.set("name", `${firstName} ${lastName}`.trim());
     const dataObj = Object.fromEntries(data);
     dataObj.categories = data.getAll("categories").join(",");
-    await apiRequest(signupEndpoint, {
-      method: "POST",
-      body: JSON.stringify(dataObj),
-      credentials: "include",
-    });
+    await apiRequest(
+      signupEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(dataObj),
+        credentials: "include",
+      },
+      "signupError",
+    );
   } catch (error) {
     showSignupError(error.message);
     return;
@@ -520,6 +546,10 @@ const handleLogout = async () => {
     window.location.href = HOME_URL;
   }
 };
+
+// Expose handlers used by inline HTML onclick attributes.
+window.toggleMobileMenu = toggleMobileMenu;
+window.handleLogout = handleLogout;
 
 getUser();
 
