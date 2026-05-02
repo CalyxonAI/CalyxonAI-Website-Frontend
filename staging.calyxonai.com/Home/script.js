@@ -255,11 +255,14 @@ const handleSignupSubmit = async (e) => {
   }
 
   try {
-    await apiRequest(sendOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email }),
-      errorElementId="signupError"
-    });
+    await apiRequest(
+      sendOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email }),
+      },
+      "signupError",
+    );
   } catch (error) {
     showSignupError(error.message);
     return;
@@ -283,11 +286,15 @@ const verifySignupOtp = async () => {
   }
 
   try {
-    await apiRequest(verifyOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email, otp }),
-      credentials: "include"
-    }, "signupError");
+    await apiRequest(
+      verifyOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email, otp }),
+        credentials: "include",
+      },
+      "signupError",
+    );
   } catch (error) {
     showSignupError(`ERROR: ${error.message}`);
     return;
@@ -302,11 +309,15 @@ const verifySignupOtp = async () => {
     data.set("name", `${firstName} ${lastName}`.trim());
     const dataObj = Object.fromEntries(data);
     dataObj.categories = data.getAll("categories").join(",");
-    await apiRequest(signupEndpoint, {
-      method: "POST",
-      body: JSON.stringify(dataObj),
-      credentials: "include"      
-    }, "signupError");
+    await apiRequest(
+      signupEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(dataObj),
+        credentials: "include",
+      },
+      "signupError",
+    );
   } catch (error) {
     showSignupError(error.message);
     return;
