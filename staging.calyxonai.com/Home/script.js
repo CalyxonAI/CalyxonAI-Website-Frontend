@@ -39,11 +39,7 @@ const toggleMobileMenu = () => {
 };
 
 // API Helper
-const apiRequest = async (
-  endpoint,
-  options = {},
-  errorElementId = "loginError",
-) => {
+const apiRequest = async (endpoint, options = {}, errorElementId) => {
   try {
     const response = await fetch(endpoint, {
       headers: { "Content-Type": "application/json" },
@@ -179,10 +175,14 @@ const handleLoginSubmit = async (e) => {
   if (!email) return;
 
   try {
-    await apiRequest(sendOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email }),
-    });
+    await apiRequest(
+      sendOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email }),
+      },
+      "loginError",
+    );
   } catch (error) {
     showLoginError(`ERROR: ${error.message}`);
     return;
@@ -206,11 +206,15 @@ const verifyLoginOtp = async () => {
   }
 
   try {
-    await apiRequest(verifyOTPEndpoint, {
-      method: "POST",
-      body: JSON.stringify({ email, otp }),
-      credentials: "include",
-    });
+    await apiRequest(
+      verifyOTPEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify({ email, otp }),
+        credentials: "include",
+      },
+      "loginError",
+    );
   } catch (error) {
     showLoginError(`ERROR: ${error.message}`);
     return;
@@ -220,11 +224,15 @@ const verifyLoginOtp = async () => {
   try {
     const form = $("loginForm");
     const dataObj = Object.fromEntries(new FormData(form));
-    await apiRequest(loginEndpoint, {
-      method: "POST",
-      body: JSON.stringify(dataObj),
-      credentials: "include",
-    });
+    await apiRequest(
+      loginEndpoint,
+      {
+        method: "POST",
+        body: JSON.stringify(dataObj),
+        credentials: "include",
+      },
+      "loginError",
+    );
   } catch (error) {
     showLoginError(error.message);
     return;
