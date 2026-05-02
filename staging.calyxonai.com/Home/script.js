@@ -286,9 +286,8 @@ const verifySignupOtp = async () => {
     await apiRequest(verifyOTPEndpoint, {
       method: "POST",
       body: JSON.stringify({ email, otp }),
-      credentials: "include",
-      errorElementId="signupError"
-    });
+      credentials: "include"
+    }, "signupError");
   } catch (error) {
     showSignupError(`ERROR: ${error.message}`);
     return;
@@ -306,9 +305,8 @@ const verifySignupOtp = async () => {
     await apiRequest(signupEndpoint, {
       method: "POST",
       body: JSON.stringify(dataObj),
-      credentials: "include",
-      errorElementId="signupError"
-    });
+      credentials: "include"      
+    }, "signupError");
   } catch (error) {
     showSignupError(error.message);
     return;
