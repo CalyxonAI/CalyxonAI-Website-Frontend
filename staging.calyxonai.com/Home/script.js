@@ -528,6 +528,10 @@ const handleLogout = async () => {
   }
 };
 
+// Expose handlers used by inline HTML onclick attributes.
+window.toggleMobileMenu = toggleMobileMenu;
+window.handleLogout = handleLogout;
+
 getUser();
 
 const opportunities = [
