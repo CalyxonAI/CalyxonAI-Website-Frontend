@@ -39,7 +39,11 @@ const toggleMobileMenu = () => {
 };
 
 // API Helper
-const apiRequest = async (endpoint, options = {}) => {
+const apiRequest = async (
+  endpoint,
+  options = {},
+  errorElementId = "loginError",
+) => {
   try {
     const response = await fetch(endpoint, {
       headers: { "Content-Type": "application/json" },
@@ -50,12 +54,12 @@ const apiRequest = async (endpoint, options = {}) => {
       if (["404", "502"].includes(response.status)) {
         alert("The Server is down; Please wait until server is back up");
         setElementText(
-          document.getElementById("settingsErrorMessage").querySelector("p"),
+          document.getElementById(errorElementId),
           `ERROR: Server Down; Please try after few seconds`,
         );
       } else {
         setElementText(
-          document.getElementById("settingsErrorMessage").querySelector("p"),
+          document.getElementById(errorElementId),
           `ERROR: ${data.body.errorCode} ${data.body.error}` ||
             `HTTP ${response.status}`,
         );
@@ -254,6 +258,7 @@ const handleSignupSubmit = async (e) => {
     await apiRequest(sendOTPEndpoint, {
       method: "POST",
       body: JSON.stringify({ email }),
+      errorElementId="signupError"
     });
   } catch (error) {
     showSignupError(error.message);
@@ -282,6 +287,7 @@ const verifySignupOtp = async () => {
       method: "POST",
       body: JSON.stringify({ email, otp }),
       credentials: "include",
+      errorElementId="signupError"
     });
   } catch (error) {
     showSignupError(`ERROR: ${error.message}`);
@@ -301,6 +307,7 @@ const verifySignupOtp = async () => {
       method: "POST",
       body: JSON.stringify(dataObj),
       credentials: "include",
+      errorElementId="signupError"
     });
   } catch (error) {
     showSignupError(error.message);
